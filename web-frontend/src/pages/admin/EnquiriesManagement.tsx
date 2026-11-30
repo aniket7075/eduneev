@@ -343,7 +343,7 @@ const EnquiriesManagement: React.FC = () => {
         }}
         title={enquiry ? "Click to quickly change Status & Remarks" : undefined}
       >
-        {info.label} {enquiry ? '✏️' : ''}
+        {info.label}
       </span>
     );
   };
@@ -884,7 +884,7 @@ const EnquiriesManagement: React.FC = () => {
               }}
               title="View, Print & Download QR Code for parents to submit online enquiries"
             >
-              <QrCode size={19} /> Enquiry Form QR Code 📲
+              <QrCode size={19} /> Enquiry Form QR Code
             </button>
             <button 
               className="btn-primary" 
@@ -1168,13 +1168,13 @@ const EnquiriesManagement: React.FC = () => {
                     className="input-field"
                     style={{ width: '100%', fontWeight: 700, background: STATUS_COLORS[statusForm.status]?.bg || 'white', color: STATUS_COLORS[statusForm.status]?.text || '#0F172A' }}
                   >
-                    <option value="pending">🟡 Pending</option>
-                    <option value="interested">🟢 Interested</option>
-                    <option value="not_interested">🔴 Not Interested</option>
-                    <option value="contacted">🔵 Contacted</option>
-                    <option value="visited">🟣 Visited School</option>
-                    <option value="enrolled">✅ Enrolled / Fixed</option>
-                    <option value="lost">⚪ Lost</option>
+                    <option value="pending">Pending</option>
+                    <option value="interested">Interested</option>
+                    <option value="not_interested">Not Interested</option>
+                    <option value="contacted">Contacted</option>
+                    <option value="visited">Visited School</option>
+                    <option value="enrolled">Enrolled / Fixed</option>
+                    <option value="lost">Lost</option>
                   </select>
                 </div>
 
@@ -1340,13 +1340,13 @@ const EnquiriesManagement: React.FC = () => {
                     <div className="form-group">
                       <label>Enquiry Status</label>
                       <select name="status" value={form.status} onChange={handleInputChange} className="input-field" style={{ background: 'white' }}>
-                        <option value="pending">🟡 Pending</option>
-                        <option value="interested">🟢 Interested</option>
-                        <option value="not_interested">🔴 Not Interested</option>
-                        <option value="contacted">🔵 Contacted</option>
-                        <option value="visited">🟣 Visited School</option>
-                        <option value="enrolled">✅ Enrolled / Fixed</option>
-                        <option value="lost">⚪ Lost</option>
+                        <option value="pending">Pending</option>
+                        <option value="interested">Interested</option>
+                        <option value="not_interested">Not Interested</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="visited">Visited School</option>
+                        <option value="enrolled">Enrolled / Fixed</option>
+                        <option value="lost">Lost</option>
                       </select>
                     </div>
                     <div className="form-group">
@@ -1510,13 +1510,13 @@ const EnquiriesManagement: React.FC = () => {
                         className="input-field" 
                         style={{ background: 'white', fontWeight: 700 }}
                       >
-                        <option value="pending">🟡 Pending</option>
-                        <option value="interested">🟢 Interested</option>
-                        <option value="not_interested">🔴 Not Interested</option>
-                        <option value="contacted">🔵 Contacted</option>
-                        <option value="visited">🟣 Visited School</option>
-                        <option value="enrolled">✅ Enrolled / Fixed</option>
-                        <option value="lost">⚪ Lost</option>
+                        <option value="pending">Pending</option>
+                        <option value="interested">Interested</option>
+                        <option value="not_interested">Not Interested</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="visited">Visited School</option>
+                        <option value="enrolled">Enrolled / Fixed</option>
+                        <option value="lost">Lost</option>
                       </select>
                     </div>
                     <div className="form-group">
@@ -1575,7 +1575,7 @@ const EnquiriesManagement: React.FC = () => {
                       <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span>Admission Number <span style={{color: 'red'}}>*</span></span>
                         <span style={{ fontSize: '0.75rem', color: '#0D9488', fontWeight: 700, background: '#CCFBF1', padding: '2px 8px', borderRadius: '12px' }}>
-                          ⚡ Auto Prefix
+                          Auto Prefix
                         </span>
                       </label>
                       <input type="text" name="admissionNumber" value={convertForm.admissionNumber} onChange={handleConvertInputChange} required className="input-field" />
@@ -1694,7 +1694,7 @@ const EnquiriesManagement: React.FC = () => {
                       <DollarSign size={18} color="#4F46E5" /> 4. FOR OFFICE USE ONLY (Fee & Receipt)
                     </h3>
                     <div style={{ background: 'white', padding: '4px 12px', borderRadius: '8px', border: '1px solid #C7D2FE', fontSize: '0.75rem', fontWeight: 700, color: '#3730A3', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span>🎓 {convertForm.grade} Structure (from DB):</span>
+                      <span>{convertForm.grade} Structure (from DB):</span>
                       <span style={{ color: '#1E40AF', fontWeight: 800 }}>
                         Total: {convertForm.totalFee ? `₹${Number(convertForm.totalFee).toLocaleString('en-IN')}` : '₹0'}
                       </span>
@@ -1744,11 +1744,11 @@ const EnquiriesManagement: React.FC = () => {
                         style={{ background: 'white' }}
                       >
                         <option value="">-- No Discount --</option>
-                        <option value="Early Bird Concession">🐣 Early Bird Concession</option>
-                        <option value="Sibling Concession">👨‍👩‍👧 Sibling Concession</option>
-                        <option value="Staff Child Concession">🏫 Staff Child Concession</option>
-                        <option value="Management Discretion">⭐ Management Discretion</option>
-                        <option value="Referral Concession">🤝 Referral Concession</option>
+                        <option value="Early Bird Concession">Early Bird Concession</option>
+                        <option value="Sibling Concession">Sibling Concession</option>
+                        <option value="Staff Child Concession">Staff Child Concession</option>
+                        <option value="Management Discretion">Management Discretion</option>
+                        <option value="Referral Concession">Referral Concession</option>
                         <option value="Other">Other Concession</option>
                       </select>
                     </div>
@@ -1845,7 +1845,7 @@ const EnquiriesManagement: React.FC = () => {
                             gap: '3px'
                           }}
                         >
-                          ⚡ Auto-Format
+                          Auto-Format
                         </button>
                       </label>
                       <input type="text" name="receiptNo" value={convertForm.receiptNo} onChange={handleConvertInputChange} className="input-field" style={{ background: 'white', fontWeight: 700 }} />
@@ -1946,8 +1946,9 @@ const EnquiriesManagement: React.FC = () => {
                   <button 
                     className="btn-secondary"
                     onClick={() => { setIsDetailsModalOpen(false); openStatusModal(selectedEnquiry); }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                   >
-                    ✏️ Edit Status & Remarks
+                    <Edit3 size={15} /> Edit Status & Remarks
                   </button>
                   {selectedEnquiry.status?.toLowerCase() !== 'enrolled' && (
                     <button 
@@ -1996,7 +1997,7 @@ const EnquiriesManagement: React.FC = () => {
                     <div style={{ width: '220px', height: '220px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Generating QR...</div>
                   )}
                   <div style={{ marginTop: '0.75rem', fontWeight: 800, color: '#4F46E5', fontSize: '0.85rem' }}>
-                    📲 EduNeev Public Form
+                    EduNeev Public Form
                   </div>
                 </div>
 
@@ -2026,7 +2027,7 @@ const EnquiriesManagement: React.FC = () => {
                   className="btn-primary"
                   style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', background: '#4F46E5', padding: '0.7rem', fontWeight: 800, fontSize: '0.85rem' }}
                 >
-                  <Printer size={16} /> Print Standee 🖨️
+                  <Printer size={16} /> Print Standee
                 </button>
               </div>
             </div>

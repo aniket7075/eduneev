@@ -244,10 +244,10 @@ const HealthRecordsManagement: React.FC = () => {
                   marginBottom: '0.75rem'
                 }}
               >
-                <option value="ALL">🏫 All Classes ({students.length} Total)</option>
+                <option value="ALL">All Classes ({students.length} Total)</option>
                 {availableClasses.map(cls => (
                   <option key={cls.name} value={cls.name}>
-                    🎓 {cls.name} ({getStudentCountForClass(cls.name)} Students)
+                    {cls.name} ({getStudentCountForClass(cls.name)} Students)
                   </option>
                 ))}
               </select>
@@ -437,7 +437,7 @@ const HealthRecordsManagement: React.FC = () => {
                           fontWeight: 800,
                           border: '1px solid #BBF7D0'
                         }}>
-                          🎓 Class: {selectedStudent.class_name || selectedStudent.grade || 'Preschool'}
+                          Class: {selectedStudent.class_name || selectedStudent.grade || 'Preschool'}
                         </span>
                       </div>
                       <span style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: 600, display: 'block', marginTop: '0.25rem' }}>

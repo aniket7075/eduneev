@@ -476,10 +476,10 @@ const ProgressDashboardManagement: React.FC = () => {
                   marginBottom: '0.75rem'
                 }}
               >
-                <option value="ALL">🏫 All Classes ({students.length} Total)</option>
+                <option value="ALL">All Classes ({students.length} Total)</option>
                 {availableClasses.map(cls => (
                   <option key={cls.name} value={cls.name}>
-                    🎓 {cls.name} ({getStudentCountForClass(cls.name)} Students)
+                    {cls.name} ({getStudentCountForClass(cls.name)} Students)
                   </option>
                 ))}
               </select>
@@ -677,7 +677,7 @@ const ProgressDashboardManagement: React.FC = () => {
                       border: activeTab === 'milestones' ? 'none' : '1px solid #CBD5E1'
                     }}
                   >
-                    🌟 Developmental Milestones ({totalSkillsCount})
+                    Developmental Milestones ({totalSkillsCount})
                   </button>
 
                   <button
@@ -693,7 +693,7 @@ const ProgressDashboardManagement: React.FC = () => {
                       border: activeTab === 'exams' ? 'none' : '1px solid #CBD5E1'
                     }}
                   >
-                    📝 Assessments & Exams ({examsList.length})
+                    Assessments & Exams ({examsList.length})
                   </button>
 
                   <button

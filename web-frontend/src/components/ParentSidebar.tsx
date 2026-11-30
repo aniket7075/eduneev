@@ -85,7 +85,7 @@ const ParentSidebar: React.FC = () => {
 
       <div className="parent-sidebar-footer">
         <div className="parent-child-card">
-          <div className="parent-child-avatar">👶</div>
+          <div className="parent-child-avatar"><Baby size={20} color="#0D9488" /></div>
           <div className="parent-child-info">
             <div className="parent-child-name">{childName}</div>
             <div className="parent-child-sub">{childClass}</div>

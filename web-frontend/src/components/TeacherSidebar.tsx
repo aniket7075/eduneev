@@ -83,7 +83,7 @@ const TeacherSidebar: React.FC = () => {
       <div className="teacher-sidebar-logo">
         <img src="/logopre.png" alt="EduNeev Kids Preschool Logo" />
         <div style={{ fontSize: '0.7rem', fontWeight: 800, color: isDaycare ? '#0891B2' : '#059669', marginTop: '2px', letterSpacing: '0.5px' }}>
-          {isDaycare ? '🧸 DAYCARE PORTAL' : 'TEACHER PORTAL'}
+          {isDaycare ? 'DAYCARE PORTAL' : 'TEACHER PORTAL'}
         </div>
       </div>
 
@@ -103,7 +103,7 @@ const TeacherSidebar: React.FC = () => {
 
       <div className="teacher-sidebar-footer">
         <div className="teacher-info-card">
-          <div className="teacher-avatar">👩‍🏫</div>
+          <div className="teacher-avatar"><Users size={20} color="#4F46E5" /></div>
           <div className="teacher-info">
             <div className="teacher-name">{teacherName}</div>
             <div className="teacher-sub">{assignedClass}</div>

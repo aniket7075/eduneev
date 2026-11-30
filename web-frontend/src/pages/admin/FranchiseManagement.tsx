@@ -442,13 +442,13 @@ const FranchiseManagement: React.FC = () => {
               onClick={() => setIsDemandModalOpen(true)}
               title="Order Uniforms, Shoes, Books & Kits"
             >
-              <PackageCheck size={18} /> 📦 Order Uniforms & Kits
+              <PackageCheck size={18} /> Order Uniforms & Kits
             </button>
 
             {isSuperAdmin ? (
               <>
                 <button className="btn-secondary" style={{ background: '#059669', color: 'white', border: 'none', display: 'flex', alignItems: 'center', gap: '0.4rem' }} onClick={() => setIsDispatchModalOpen(true)}>
-                  <Send size={18} /> Dispatch Items 📦
+                  <Send size={18} /> Dispatch Items
                 </button>
                 <button className="btn-secondary" style={{ background: '#10B981', color: 'white', border: 'none' }} onClick={() => setIsPushModalOpen(true)}>
                   <CloudUpload size={20} style={{ marginRight: '0.5rem' }} /> Global Push
@@ -466,7 +466,7 @@ const FranchiseManagement: React.FC = () => {
                   setIsSubmitRoyaltyProofOpen(true);
                 }}
               >
-                <CloudUpload size={18} /> 📤 Pay Royalty Proof
+                <CloudUpload size={18} /> Pay Royalty Proof
               </button>
             )}
           </div>
@@ -479,7 +479,7 @@ const FranchiseManagement: React.FC = () => {
             <div>
               <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#4F46E5', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Franchise Branch Selector</span>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 900, color: '#0F172A', margin: 0 }}>
-                {selectedBranchFilter === 'ALL' ? '🌐 All Branches (Head Office Combined View)' : `📍 ${selectedBranchFilter}`}
+                {selectedBranchFilter === 'ALL' ? 'All Branches (Head Office Combined View)' : selectedBranchFilter}
               </h3>
             </div>
           </div>
@@ -502,11 +502,11 @@ const FranchiseManagement: React.FC = () => {
                 boxShadow: '0 2px 8px rgba(99, 102, 241, 0.15)'
               }}
             >
-              {isSuperAdmin && <option value="ALL">🌐 All Branches (Combined View)</option>}
+              {isSuperAdmin && <option value="ALL">All Branches (Combined View)</option>}
               {branches
                 .filter((b: any) => isSuperAdmin || b.name?.toLowerCase().includes(userBranchName.toLowerCase().replace(' branch', '')))
                 .map(b => (
-                  <option key={b.id} value={b.name}>📍 {b.name}</option>
+                  <option key={b.id} value={b.name}>{b.name}</option>
                 ))}
             </select>
           </div>
@@ -523,7 +523,7 @@ const FranchiseManagement: React.FC = () => {
               marginBottom: '-0.6rem'
             }}
           >
-            🏢 Franchise Branches Overview
+            Franchise Branches Overview
           </button>
           <button 
             onClick={() => setActiveTab('royalty')}
@@ -534,7 +534,7 @@ const FranchiseManagement: React.FC = () => {
               marginBottom: '-0.6rem'
             }}
           >
-            💰 Royalty & Revenue Management
+            Royalty & Revenue Management
           </button>
           <button 
             onClick={() => setActiveTab('kits')}
@@ -545,7 +545,7 @@ const FranchiseManagement: React.FC = () => {
               marginBottom: '-0.6rem'
             }}
           >
-            👗 Dress Code & Kit Distribution Tracker
+            Dress Code & Kit Distribution Tracker
           </button>
         </div>
 
@@ -625,11 +625,11 @@ const FranchiseManagement: React.FC = () => {
                             <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 900, color: 'var(--text-main)' }}>{branch.name}</h3>
                             {isMainHQ && (
                               <span style={{ background: '#FEF3C7', color: '#B45309', padding: '3px 10px', borderRadius: '12px', fontSize: '0.75rem', fontWeight: 900, border: '1px solid #FCD34D', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                                👑 Main HQ & Head Office
+                                Main HQ & Head Office
                               </span>
                             )}
                           </div>
-                          <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: 600 }}>📍 {branch.city}, {branch.state}</p>
+                          <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: 600 }}>{branch.city}, {branch.state}</p>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           <div style={{ background: '#F5F3FF', color: '#8B5CF6', padding: '0.5rem 1rem', borderRadius: '0.75rem', fontWeight: 800, fontSize: '0.9rem' }}>
@@ -670,11 +670,11 @@ const FranchiseManagement: React.FC = () => {
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem', borderTop: '1px solid var(--border)', paddingTop: '1rem' }}>
                         <div>
                           <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Enrolled Students</p>
-                          <p style={{ margin: '0.25rem 0 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#2563EB' }}>🎓 {branch.student_count || 0} Students</p>
+                          <p style={{ margin: '0.25rem 0 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#2563EB' }}>{branch.student_count || 0} Students</p>
                         </div>
                         <div>
                           <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Dress Code Required</p>
-                          <p style={{ margin: '0.25rem 0 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#EC4899' }}>👗 {(parseInt(branch.student_count) || 0) * 2} Sets</p>
+                          <p style={{ margin: '0.25rem 0 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#EC4899' }}>{(parseInt(branch.student_count) || 0) * 2} Sets</p>
                         </div>
                         <div 
                           onClick={() => openBranchStaffModal(branch)}
@@ -685,7 +685,7 @@ const FranchiseManagement: React.FC = () => {
                             <p style={{ margin: 0, fontSize: '0.75rem', color: '#166534', fontWeight: 800, textTransform: 'uppercase' }}>Staff / Teachers</p>
                             <span style={{ fontSize: '0.65rem', color: '#15803D', fontWeight: 700, textDecoration: 'underline' }}>Manage ↗</span>
                           </div>
-                          <p style={{ margin: '0.25rem 0 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#059669' }}>👩‍🏫 {branch.teacher_count || 0} Staff</p>
+                          <p style={{ margin: '0.25rem 0 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#059669' }}>{branch.teacher_count || 0} Staff</p>
                         </div>
                         <div>
                           <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Monthly Rev</p>
@@ -721,7 +721,7 @@ const FranchiseManagement: React.FC = () => {
               <div style={{ background: 'linear-gradient(135deg, #EEF2FF, #E0E7FF)', border: '1px solid #C7D2FE', borderRadius: '1rem', padding: '1.25rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', fontWeight: 900, color: '#4338CA', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                    👑 Super Admin Franchise Agreement
+                    Super Admin Franchise Agreement
                   </span>
                   <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#1E1B4B', margin: '0.2rem 0' }}>
                     Your Branch Royalty Share: <span style={{ color: '#4F46E5' }}>{displayBranches[0]?.royalty_percentage || 10}%</span>
@@ -747,7 +747,7 @@ const FranchiseManagement: React.FC = () => {
                   }}
                   style={{ background: '#4F46E5', padding: '0.6rem 1.25rem', fontSize: '0.9rem', fontWeight: 800 }}
                 >
-                  📤 Submit Royalty Payment Proof
+                  Submit Royalty Payment Proof
                 </button>
               </div>
             )}
@@ -798,7 +798,7 @@ const FranchiseManagement: React.FC = () => {
                     return (
                       <tr key={b.id}>
                         <td>
-                          <div style={{ fontWeight: 800, color: '#1E293B', fontSize: '1rem' }}>📍 {b.name}</div>
+                          <div style={{ fontWeight: 800, color: '#1E293B', fontSize: '1rem' }}>{b.name}</div>
                           <div style={{ fontSize: '0.75rem', color: '#64748B' }}>{b.city || b.address || 'Branch'}</div>
                         </td>
                         <td style={{ fontWeight: 800, color: '#059669', fontSize: '1.05rem' }}>
@@ -825,14 +825,14 @@ const FranchiseManagement: React.FC = () => {
                                   }}
                                   style={{ padding: '0.4rem 0.85rem', fontSize: '0.8rem', background: '#F1F5F9', color: '#1E293B', fontWeight: 800 }}
                                 >
-                                  ✏️ Set Royalty %
+                                  Set Royalty %
                                 </button>
                                 <button 
                                   className="btn-primary"
                                   onClick={handleMarkPaidLive}
                                   style={{ padding: '0.4rem 0.85rem', fontSize: '0.8rem', background: '#059669' }}
                                 >
-                                  Mark Paid ✅
+                                  Mark Paid
                                 </button>
                               </>
                             ) : (
@@ -877,7 +877,7 @@ const FranchiseManagement: React.FC = () => {
                   onClick={() => setIsSubmitRoyaltyProofOpen(true)}
                   style={{ background: '#4F46E5', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                 >
-                  <CloudUpload size={16} /> Submit Royalty Proof 📤
+                  <CloudUpload size={16} /> Submit Royalty Proof
                 </button>
               </div>
 
@@ -933,7 +933,7 @@ const FranchiseManagement: React.FC = () => {
                                 style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#F8FAFC', padding: '0.4rem 0.6rem', borderRadius: '8px', border: '1px solid #CBD5E1', width: 'fit-content' }}
                               >
                                 <img src={p.proof_url} alt="Proof" style={{ width: '36px', height: '36px', objectFit: 'cover', borderRadius: '6px' }} />
-                                <span style={{ fontSize: '0.75rem', color: '#2563EB', fontWeight: 800, textDecoration: 'underline' }}>View Screenshot 🔍</span>
+                                <span style={{ fontSize: '0.75rem', color: '#2563EB', fontWeight: 800, textDecoration: 'underline' }}>View Screenshot</span>
                               </div>
                             ) : (
                               <span style={{ fontSize: '0.75rem', color: '#94A3B8' }}>No proof attached</span>
@@ -945,7 +945,7 @@ const FranchiseManagement: React.FC = () => {
                               color: isApproved ? '#166534' : isRejected ? '#991B1B' : '#92400E',
                               padding: '4px 10px', borderRadius: '12px', fontWeight: 900, fontSize: '0.75rem'
                             }}>
-                              {isApproved ? 'APPROVED ✅' : isRejected ? 'REJECTED ❌' : 'PENDING APPROVAL ⏳'}
+                              {isApproved ? 'APPROVED' : isRejected ? 'REJECTED' : 'PENDING APPROVAL'}
                             </span>
                           </td>
                           {isSuperAdmin && (
@@ -964,7 +964,7 @@ const FranchiseManagement: React.FC = () => {
                                     }}
                                     style={{ background: '#059669', color: 'white', border: 'none', padding: '0.35rem 0.7rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' }}
                                   >
-                                    Agree & Approve ✅
+                                    Agree & Approve
                                   </button>
                                   <button 
                                     onClick={async () => {
@@ -978,7 +978,7 @@ const FranchiseManagement: React.FC = () => {
                                     }}
                                     style={{ background: '#EF4444', color: 'white', border: 'none', padding: '0.35rem 0.7rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' }}
                                   >
-                                    Reject ❌
+                                    Reject
                                   </button>
                                 </div>
                               ) : (
@@ -986,7 +986,7 @@ const FranchiseManagement: React.FC = () => {
                                   onClick={() => { setSelectedProofForVerify(p); setIsVerifyProofModalOpen(true); }}
                                   style={{ background: '#EEF2FF', color: '#4F46E5', border: '1px solid #C7D2FE', padding: '0.35rem 0.7rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' }}
                                 >
-                                  Inspect Proof 👁️
+                                  Inspect Proof
                                 </button>
                               )}
                             </td>
@@ -1004,7 +1004,7 @@ const FranchiseManagement: React.FC = () => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
                 <div>
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#1E293B', margin: 0 }}>
-                    📈 Franchise Revenue History & Settlements Ledger
+                    Franchise Revenue History & Settlements Ledger
                   </h3>
                   <p style={{ fontSize: '0.8rem', color: '#64748B', margin: '0.2rem 0 0 0' }}>
                     Historical month-by-month record of revenues collected and franchise royalty payouts
@@ -1075,10 +1075,10 @@ const FranchiseManagement: React.FC = () => {
                           return (
                             <tr key={idx}>
                               <td style={{ fontWeight: 800, color: '#0F172A' }}>
-                                📅 {r.month_name?.trim() || `Month ${r.period_month}`} {r.period_year}
+                                {r.month_name?.trim() || `Month ${r.period_month}`} {r.period_year}
                               </td>
                               <td>
-                                <div style={{ fontWeight: 700, color: '#1E293B' }}>📍 {r.school_name}</div>
+                                <div style={{ fontWeight: 700, color: '#1E293B' }}>{r.school_name}</div>
                                 <div style={{ fontSize: '0.75rem', color: '#64748B' }}>{r.city || 'Pune'}</div>
                               </td>
                               <td style={{ fontWeight: 800, color: isNil ? '#94A3B8' : '#059669', fontSize: '0.95rem' }}>
@@ -1101,7 +1101,7 @@ const FranchiseManagement: React.FC = () => {
                                   fontWeight: 800,
                                   fontSize: '0.75rem'
                                 }}>
-                                  {isSettled ? 'SETTLED ✅' : isNil ? 'NO REVENUE' : 'PENDING ⏳'}
+                                  {isSettled ? 'SETTLED' : isNil ? 'NO REVENUE' : 'PENDING'}
                                 </span>
                               </td>
                               <td>
@@ -1132,7 +1132,7 @@ const FranchiseManagement: React.FC = () => {
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <button onClick={() => setIsDemandModalOpen(true)} className="btn-primary" style={{ background: '#4F46E5', fontSize: '0.85rem' }}>
-                    <PackageCheck size={16} /> Demand Supplies from Head Office 📦
+                    <PackageCheck size={16} /> Demand Supplies from Head Office
                   </button>
                   {isSuperAdmin && (
                     <button onClick={() => setIsDispatchModalOpen(true)} className="btn-primary" style={{ background: '#059669', fontSize: '0.85rem' }}>
@@ -1178,11 +1178,11 @@ const FranchiseManagement: React.FC = () => {
                       return (
                         <tr key={b.id || i} style={{ borderBottom: '1px solid #F1F5F9' }}>
                           <td style={{ padding: '1rem', fontWeight: 800, color: '#0F172A' }}>
-                            📍 {b.name}
+                            {b.name}
                             <span style={{ display: 'block', fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>{b.city || 'Pune'}</span>
                           </td>
                           <td style={{ padding: '1rem', fontWeight: 900, color: '#2563EB' }}>
-                            🎓 {studentCount} Students
+                            {studentCount} Students
                           </td>
                           <td style={{ padding: '1rem' }}>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
@@ -1196,7 +1196,7 @@ const FranchiseManagement: React.FC = () => {
                                   </span>
                                 ) : (
                                   <span style={{ background: '#D1FAE5', color: '#059669', padding: '2px 8px', borderRadius: '10px', fontSize: '0.72rem', fontWeight: 800 }}>
-                                    In Stock ✅
+                                    In Stock
                                   </span>
                                 )}
                               </div>
@@ -1214,7 +1214,7 @@ const FranchiseManagement: React.FC = () => {
                                   </span>
                                 ) : (
                                   <span style={{ background: '#D1FAE5', color: '#059669', padding: '2px 8px', borderRadius: '10px', fontSize: '0.72rem', fontWeight: 800 }}>
-                                    In Stock ✅
+                                    In Stock
                                   </span>
                                 )}
                               </div>
@@ -1232,7 +1232,7 @@ const FranchiseManagement: React.FC = () => {
                                   </span>
                                 ) : (
                                   <span style={{ background: '#D1FAE5', color: '#059669', padding: '2px 8px', borderRadius: '10px', fontSize: '0.72rem', fontWeight: 800 }}>
-                                    In Stock ✅
+                                    In Stock
                                   </span>
                                 )}
                               </div>
@@ -1262,14 +1262,14 @@ const FranchiseManagement: React.FC = () => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                 <div>
                   <h2 style={{ fontSize: '1.25rem', color: '#0F172A', margin: 0, fontWeight: 900, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    🏭 Central Head Office Inventory Stock Matrix (Real-Time Subtraction)
+                    Central Head Office Inventory Stock Matrix (Real-Time Subtraction)
                   </h2>
                   <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748B' }}>
                     When Head Office dispatches uniform or shoe orders, stock automatically subtracts (-) per size in real-time.
                   </p>
                 </div>
                 <span style={{ background: '#ECFDF5', border: '1px solid #A7F3D0', color: '#047857', padding: '0.3rem 0.8rem', borderRadius: '12px', fontSize: '0.75rem', fontWeight: 800 }}>
-                  ⚡ Auto (-) Deduct Sync Active
+                  Auto (-) Deduct Sync Active
                 </span>
               </div>
 
@@ -1283,7 +1283,7 @@ const FranchiseManagement: React.FC = () => {
                           {inv.item_category}
                         </span>
                         <span style={{ fontSize: '0.75rem', fontWeight: 800, color: avail > 20 ? '#059669' : avail > 5 ? '#D97706' : '#DC2626' }}>
-                          {avail > 20 ? 'In Stock 🟢' : avail > 5 ? 'Low Stock 🟡' : 'Refill Needed 🔴'}
+                          {avail > 20 ? 'In Stock' : avail > 5 ? 'Low Stock' : 'Refill Needed'}
                         </span>
                       </div>
                       <h4 style={{ margin: '0.3rem 0 0.5rem 0', fontSize: '1rem', color: '#0F172A', fontWeight: 800 }}>{inv.size_label}</h4>
@@ -1306,7 +1306,7 @@ const FranchiseManagement: React.FC = () => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <div>
                   <h2 style={{ fontSize: '1.25rem', color: '#0F172A', margin: 0, fontWeight: 900, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    🏫 Franchise Branches Inventory Stock Matrix (Super Admin Branch Inspection)
+                    Franchise Branches Inventory Stock Matrix (Super Admin Branch Inspection)
                   </h2>
                   <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748B' }}>
                     Inspect exact uniform and shoe size quantities currently available locally at each franchise branch.
@@ -1320,7 +1320,7 @@ const FranchiseManagement: React.FC = () => {
                       onChange={(e) => setSelectedBranchStockFilter(e.target.value)}
                       style={{ padding: '0.35rem 0.75rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.85rem', fontWeight: 800, color: '#0F172A', background: 'white' }}
                     >
-                      <option value="ALL">All Franchise Branches 📍</option>
+                      <option value="ALL">All Franchise Branches</option>
                       {branches.map(b => (
                         <option key={b.id} value={b.name}>{b.name}</option>
                       ))}
@@ -1335,7 +1335,7 @@ const FranchiseManagement: React.FC = () => {
                   .map((b: any) => (
                     <div key={b.id} style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '1rem', borderRadius: '10px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: '0.75rem', fontWeight: 900, color: '#2563EB' }}>📍 {b.branch_name || b.school_name}</span>
+                        <span style={{ fontSize: '0.75rem', fontWeight: 900, color: '#2563EB' }}>{b.branch_name || b.school_name}</span>
                         <span style={{ fontSize: '0.7rem', fontWeight: 900, color: b.item_category === 'UNIFORM' ? '#4F46E5' : '#059669' }}>{b.item_category}</span>
                       </div>
                       <h4 style={{ margin: '0.4rem 0 0.2rem 0', fontSize: '0.95rem', color: '#0F172A', fontWeight: 800 }}>{b.size_label}</h4>
@@ -1378,14 +1378,14 @@ const FranchiseManagement: React.FC = () => {
                           <h4 style={{ margin: 0, fontSize: '0.95rem', color: '#0F172A', fontWeight: 800 }}>{item.item} ({item.qty} Qty)</h4>
                           {item.added_by && (
                             <span style={{ background: '#EFF6FF', color: '#1D4ED8', padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 800, border: '1px solid #BFDBFE' }}>
-                              ⚡ Added by {item.added_by}
+                              Added by {item.added_by}
                             </span>
                           )}
                         </div>
                         <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.8rem', color: '#64748B' }}>
                           Branch: <strong>{item.branch}</strong> • 
                           <span style={{ color: '#2563EB', fontWeight: 700, marginLeft: '0.35rem' }}>
-                            🕒 {item.formatted_time || item.date}
+                            {item.formatted_time || item.date}
                           </span>
                           {item.notes && <span style={{ display: 'block', color: '#4F46E5', fontSize: '0.75rem', fontWeight: 600, marginTop: '0.2rem' }}>Note: {item.notes}</span>}
                         </p>
@@ -1400,7 +1400,7 @@ const FranchiseManagement: React.FC = () => {
                           }}
                           style={{ background: '#EEF2FF', color: '#4F46E5', border: '1px solid #C7D2FE', padding: '0.35rem 0.65rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' }}
                         >
-                          📋 Inspect Size Manifest 🔍
+                          Inspect Size Manifest
                         </button>
                       )}
                       <span style={{ background: item.status.includes('Delivered') ? '#D1FAE5' : item.status.includes('DEMANDED') ? '#FEF3C7' : '#E0F2FE', color: item.status.includes('Delivered') ? '#059669' : item.status.includes('DEMANDED') ? '#D97706' : '#0284C7', padding: '4px 12px', borderRadius: '12px', fontWeight: 800, fontSize: '0.8rem' }}>
@@ -1419,7 +1419,7 @@ const FranchiseManagement: React.FC = () => {
                           }}
                           style={{ background: '#059669', color: 'white', border: 'none', padding: '0.35rem 0.65rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' }}
                         >
-                          Mark Delivered ✅
+                          Mark Delivered
                         </button>
                       )}
                     </div>
@@ -1436,7 +1436,7 @@ const FranchiseManagement: React.FC = () => {
           <div className="modal-overlay">
             <div className="modal-content" style={{ maxWidth: '500px' }}>
               <div className="modal-header">
-                <h2>Submit Royalty Payment Proof 📤</h2>
+                <h2>Submit Royalty Payment Proof</h2>
                 <button className="icon-btn" onClick={() => setIsSubmitRoyaltyProofOpen(false)}><X size={20} /></button>
               </div>
               <form onSubmit={async (e) => {
@@ -1529,7 +1529,7 @@ const FranchiseManagement: React.FC = () => {
 
                 <div className="modal-actions" style={{ marginTop: '1.25rem' }}>
                   <button type="button" className="btn-secondary" onClick={() => setIsSubmitRoyaltyProofOpen(false)}>Cancel</button>
-                  <button type="submit" className="btn-primary" style={{ background: '#4F46E5' }}>Submit Proof 📤</button>
+                  <button type="submit" className="btn-primary" style={{ background: '#4F46E5' }}>Submit Proof</button>
                 </div>
               </form>
             </div>
@@ -1541,7 +1541,7 @@ const FranchiseManagement: React.FC = () => {
           <div className="modal-overlay">
             <div className="modal-content" style={{ maxWidth: '580px', background: 'white' }}>
               <div className="modal-header">
-                <h2>Inspect Payment Proof & Cheque 👁️</h2>
+                <h2>Inspect Payment Proof & Cheque</h2>
                 <button className="icon-btn" onClick={() => setIsVerifyProofModalOpen(false)}><X size={20} /></button>
               </div>
 
@@ -1549,7 +1549,7 @@ const FranchiseManagement: React.FC = () => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', background: '#F8FAFC', padding: '0.85rem 1rem', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #E2E8F0' }}>
                   <div>
                     <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 800 }}>FRANCHISE BRANCH</span>
-                    <h3 style={{ margin: '0.2rem 0 0 0', fontSize: '1.1rem', color: '#0F172A', fontWeight: 900 }}>📍 {selectedProofForVerify.branch_name}</h3>
+                    <h3 style={{ margin: '0.2rem 0 0 0', fontSize: '1.1rem', color: '#0F172A', fontWeight: 900 }}>{selectedProofForVerify.branch_name}</h3>
                     <span style={{ fontSize: '0.8rem', color: '#4F46E5', fontWeight: 700 }}>{selectedProofForVerify.payment_method} • {selectedProofForVerify.ref_number}</span>
                   </div>
                   <div style={{ textAlign: 'right' }}>
@@ -1578,7 +1578,7 @@ const FranchiseManagement: React.FC = () => {
                     }}
                     style={{ background: '#FEE2E2', color: '#991B1B', border: '1px solid #FCA5A5' }}
                   >
-                    Reject Payment Proof ❌
+                    Reject Payment Proof
                   </button>
                   <button 
                     type="button" 
@@ -1590,7 +1590,7 @@ const FranchiseManagement: React.FC = () => {
                     }}
                     style={{ background: '#059669' }}
                   >
-                    Agree & Approve Royalty ✅
+                    Agree & Approve Royalty
                   </button>
                 </div>
               </div>
@@ -1614,7 +1614,7 @@ const FranchiseManagement: React.FC = () => {
                 <div style={{ background: '#ECFDF5', padding: '0.65rem 0.9rem', borderRadius: '0.6rem', border: '1px solid #A7F3D0', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <CheckCircle2 size={18} color="#059669" />
                   <span style={{ fontSize: '0.78rem', color: '#065F46', fontWeight: 800 }}>
-                    ⚡ Real-Time Sync: Central Stock will auto-subtract and Branch Stock will be credited in real time.
+                    Real-Time Sync: Central Stock will auto-subtract and Branch Stock will be credited in real time.
                   </span>
                 </div>
 
@@ -1638,10 +1638,10 @@ const FranchiseManagement: React.FC = () => {
                     value={dispatchForm.item_type}
                     onChange={e => setDispatchForm({ ...dispatchForm, item_type: e.target.value })}
                   >
-                    <option value="School Uniform / Dress Code">School Uniform / Dress Code 👗</option>
-                    <option value="School Shoes & Footwear">School Shoes & Footwear 👟</option>
-                    <option value="Admission Welcome Kit">Admission Welcome Kit 🎒</option>
-                    <option value="Books & Stationery Set">Books & Stationery Set 📚</option>
+                    <option value="School Uniform / Dress Code">School Uniform / Dress Code</option>
+                    <option value="School Shoes & Footwear">School Shoes & Footwear</option>
+                    <option value="Admission Welcome Kit">Admission Welcome Kit</option>
+                    <option value="Books & Stationery Set">Books & Stationery Set</option>
                     <option value="Student ID Card & Lanyard">Student ID Card & Lanyard 🪪</option>
                   </select>
                 </div>
@@ -1719,9 +1719,9 @@ const FranchiseManagement: React.FC = () => {
                       value={dispatchForm.status}
                       onChange={e => setDispatchForm({ ...dispatchForm, status: e.target.value })}
                     >
-                      <option value="Delivered ✅">Delivered ✅ (Instant Deliver)</option>
-                      <option value="Dispatched 🚚">Dispatched 🚚 (In Dispatch)</option>
-                      <option value="In Transit 🚚">In Transit 🚚</option>
+                      <option value="Delivered ✅">Delivered (Instant Deliver)</option>
+                      <option value="Dispatched 🚚">Dispatched (In Dispatch)</option>
+                      <option value="In Transit 🚚">In Transit</option>
                     </select>
                   </div>
                 </div>
@@ -1740,7 +1740,7 @@ const FranchiseManagement: React.FC = () => {
                 <div className="modal-actions">
                   <button type="button" className="btn-secondary" onClick={() => setIsDispatchModalOpen(false)}>Cancel</button>
                   <button type="submit" disabled={saving} className="btn-primary" style={{ background: '#059669' }}>
-                    {saving ? 'Processing...' : 'Confirm Real-Time Dispatch 📦'}
+                    {saving ? 'Processing...' : 'Confirm Real-Time Dispatch'}
                   </button>
                 </div>
               </form>
@@ -1890,7 +1890,7 @@ const FranchiseManagement: React.FC = () => {
           <div className="modal-overlay">
             <div className="modal-content" style={{ maxWidth: '580px' }}>
               <div className="modal-header">
-                <h2>Demand Supplies from Head Office 📦</h2>
+                <h2>Demand Supplies from Head Office</h2>
                 <button className="icon-btn" onClick={() => setIsDemandModalOpen(false)}><X size={20} /></button>
               </div>
               <p style={{ fontSize: '0.85rem', color: '#64748B', marginBottom: '1rem' }}>
@@ -1967,11 +1967,11 @@ const FranchiseManagement: React.FC = () => {
                       value={demandForm.item_type}
                       onChange={e => setDemandForm({ ...demandForm, item_type: e.target.value })}
                     >
-                      <option value="School Uniform & Shoe Set">👔👟 School Uniform & Shoe Set</option>
-                      <option value="School Shoes & Socks">👟 School Shoes & Socks</option>
-                      <option value="School Uniform / Dress Code">👔 School Uniform / Dress Code</option>
-                      <option value="Books & Bag Set">📚 Books, Bags & Stationary Set</option>
-                      <option value="Admission Welcome Kit">🎒 Admission Welcome Kit</option>
+                      <option value="School Uniform & Shoe Set">School Uniform & Shoe Set</option>
+                      <option value="School Shoes & Socks">School Shoes & Socks</option>
+                      <option value="School Uniform / Dress Code">School Uniform / Dress Code</option>
+                      <option value="Books & Bag Set">Books, Bags & Stationary Set</option>
+                      <option value="Admission Welcome Kit">Admission Welcome Kit</option>
                       <option value="ID Cards & Lanyards">🪪 Student ID Cards & Lanyards</option>
                     </select>
                   </div>
@@ -1991,7 +1991,7 @@ const FranchiseManagement: React.FC = () => {
                 {/* Student Dress & Shoe Size Breakdown Grid */}
                 <div style={{ background: '#F8FAFC', padding: '0.85rem', borderRadius: '8px', border: '1px solid #CBD5E1', marginBottom: '1rem' }}>
                   <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: '#1E293B', fontWeight: 800 }}>
-                    👕 Student Uniform Size Matrix Breakdown
+                    Student Uniform Size Matrix Breakdown
                   </h4>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem' }}>
                     <div>
@@ -2013,7 +2013,7 @@ const FranchiseManagement: React.FC = () => {
                   </div>
 
                   <h4 style={{ margin: '0.75rem 0 0.5rem 0', fontSize: '0.85rem', color: '#1E293B', fontWeight: 800 }}>
-                    👟 Student Shoe Size Matrix Breakdown
+                    Student Shoe Size Matrix Breakdown
                   </h4>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem' }}>
                     <div>
@@ -2035,7 +2035,7 @@ const FranchiseManagement: React.FC = () => {
                   </div>
 
                   <h4 style={{ margin: '0.75rem 0 0.5rem 0', fontSize: '0.85rem', color: '#1E293B', fontWeight: 800 }}>
-                    📚 Books by Class Matrix Breakdown (Book Sets Required per Class)
+                    Books by Class Matrix Breakdown (Book Sets Required per Class)
                   </h4>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '0.5rem' }}>
                     <div>
@@ -2069,8 +2069,8 @@ const FranchiseManagement: React.FC = () => {
                     onChange={e => setDemandForm({ ...demandForm, urgency: e.target.value })}
                   >
                     <option value="Normal">Normal Request</option>
-                    <option value="Urgent (New Admissions)">🚨 Urgent (New Admissions Batch)</option>
-                    <option value="Emergency Stock Out">🔥 Emergency Stock Out</option>
+                    <option value="Urgent (New Admissions)">Urgent (New Admissions Batch)</option>
+                    <option value="Emergency Stock Out">Emergency Stock Out</option>
                   </select>
                 </div>
 
@@ -2087,7 +2087,7 @@ const FranchiseManagement: React.FC = () => {
 
                 <div className="modal-actions" style={{ marginTop: '1.25rem' }}>
                   <button type="button" className="btn-secondary" onClick={() => setIsDemandModalOpen(false)}>Cancel</button>
-                  <button type="submit" className="btn-primary" style={{ background: '#4F46E5' }}>Submit Demand & Size Matrix 📦</button>
+                  <button type="submit" className="btn-primary" style={{ background: '#4F46E5' }}>Submit Demand & Size Matrix</button>
                 </div>
               </form>
             </div>
@@ -2099,7 +2099,7 @@ const FranchiseManagement: React.FC = () => {
           <div className="modal-overlay">
             <div className="modal-content" style={{ maxWidth: '580px', background: 'white' }}>
               <div className="modal-header">
-                <h2>Student Size Manifest & Order Report 📋</h2>
+                <h2>Student Size Manifest & Order Report</h2>
                 <button className="icon-btn" onClick={() => setIsInspectSizeManifestOpen(false)}><X size={20} /></button>
               </div>
 
@@ -2107,7 +2107,7 @@ const FranchiseManagement: React.FC = () => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', background: '#F8FAFC', padding: '0.85rem 1rem', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #E2E8F0' }}>
                   <div>
                     <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 800 }}>DEMANDING BRANCH</span>
-                    <h3 style={{ margin: '0.2rem 0 0 0', fontSize: '1.1rem', color: '#0F172A', fontWeight: 900 }}>📍 {selectedSizeManifest.branch}</h3>
+                    <h3 style={{ margin: '0.2rem 0 0 0', fontSize: '1.1rem', color: '#0F172A', fontWeight: 900 }}>{selectedSizeManifest.branch}</h3>
                     <span style={{ fontSize: '0.8rem', color: '#4F46E5', fontWeight: 700 }}>Requested: {selectedSizeManifest.item}</span>
                   </div>
                   <div style={{ textAlign: 'right' }}>
@@ -2118,7 +2118,7 @@ const FranchiseManagement: React.FC = () => {
 
                 {selectedSizeManifest.notes && (
                   <div style={{ background: '#FEF3C7', borderLeft: '4px solid #F59E0B', padding: '0.65rem 0.85rem', borderRadius: '6px', fontSize: '0.85rem', color: '#92400E', fontWeight: 700, marginBottom: '1rem' }}>
-                    📝 Note: {selectedSizeManifest.notes}
+                    Note: {selectedSizeManifest.notes}
                   </div>
                 )}
 
@@ -2126,7 +2126,7 @@ const FranchiseManagement: React.FC = () => {
                 {selectedSizeManifest.size_breakdown?.uniforms && (
                   <div style={{ marginBottom: '1.25rem' }}>
                     <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '0.9rem', color: '#0F172A', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      👕 Uniform Size Breakdown Manifest
+                      Uniform Size Breakdown Manifest
                     </h4>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                       <thead>
@@ -2151,7 +2151,7 @@ const FranchiseManagement: React.FC = () => {
                 {selectedSizeManifest.size_breakdown?.shoes && (
                   <div style={{ marginBottom: '1.25rem' }}>
                     <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '0.9rem', color: '#0F172A', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      👟 Shoe Size Breakdown Manifest
+                      Shoe Size Breakdown Manifest
                     </h4>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                       <thead>
@@ -2176,7 +2176,7 @@ const FranchiseManagement: React.FC = () => {
                 {selectedSizeManifest.student_list && selectedSizeManifest.student_list.length > 0 && (
                   <div style={{ marginBottom: '1.25rem' }}>
                     <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '0.9rem', color: '#0F172A', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      👦👧 Individual Student-by-Student Measurement Roster ({selectedSizeManifest.student_list.length} Students)
+                      Individual Student-by-Student Measurement Roster ({selectedSizeManifest.student_list.length} Students)
                     </h4>
                     <div style={{ maxHeight: '220px', overflowY: 'auto', border: '1px solid #CBD5E1', borderRadius: '8px' }}>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
@@ -2219,7 +2219,7 @@ const FranchiseManagement: React.FC = () => {
                     className="btn-primary" 
                     style={{ background: '#059669' }}
                   >
-                    Approve Order & Dispatch Stock 🚚
+                    Approve Order & Dispatch Stock
                   </button>
                 )}
               </div>
@@ -2232,7 +2232,7 @@ const FranchiseManagement: React.FC = () => {
             <div className="modal-content glass-card" style={{ maxWidth: '500px', width: '90%', padding: '2rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                 <h2 style={{ fontSize: '1.3rem', fontWeight: 900, color: '#0F172A', margin: 0 }}>
-                  ✏️ Edit Franchise Branch
+                  Edit Franchise Branch
                 </h2>
                 <button onClick={() => setIsEditBranchModalOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
                   <X size={20} />
@@ -2305,7 +2305,7 @@ const FranchiseManagement: React.FC = () => {
                       className="btn-primary"
                       style={{ background: '#2563EB' }}
                     >
-                      {saving ? 'Saving...' : 'Save Changes ✅'}
+                      {saving ? 'Saving...' : 'Save Changes'}
                     </button>
                   </div>
                 </div>
@@ -2487,7 +2487,7 @@ const FranchiseManagement: React.FC = () => {
                         disabled={saving}
                         style={{ padding: '0.5rem 1.25rem', borderRadius: '0.5rem', border: 'none', background: '#059669', color: 'white', fontWeight: 800, cursor: 'pointer', fontSize: '0.85rem' }}
                       >
-                        {saving ? 'Adding Staff...' : `Add Staff to ${selectedBranchForStaff.name} ✅`}
+                        {saving ? 'Adding Staff...' : `Add Staff to ${selectedBranchForStaff.name}`}
                       </button>
                     </div>
                   </form>
@@ -2500,7 +2500,7 @@ const FranchiseManagement: React.FC = () => {
                   </div>
                 ) : branchStaffList.length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '3rem 1.5rem', background: '#F8FAFC', borderRadius: '1rem', border: '2px dashed #CBD5E1' }}>
-                    <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>👩‍🏫</div>
+                    <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}><Users size={36} color="#6366F1" /></div>
                     <h4 style={{ margin: 0, fontWeight: 800, color: '#334155' }}>No staff members added to this branch yet</h4>
                     <p style={{ margin: '0.4rem 0 1rem 0', color: '#64748B', fontSize: '0.85rem' }}>
                       No staff members or teachers are currently registered to {selectedBranchForStaff.name}.
@@ -2557,7 +2557,7 @@ const FranchiseManagement: React.FC = () => {
                             </td>
                             <td style={{ padding: '0.75rem 1rem' }}>
                               <span style={{ background: '#DCFCE7', color: '#166534', padding: '0.2rem 0.5rem', borderRadius: '0.4rem', fontSize: '0.75rem', fontWeight: 800 }}>
-                                Active ✅
+                                Active
                               </span>
                             </td>
                           </tr>

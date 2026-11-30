@@ -1,11 +1,21 @@
 import axios from 'axios';
 
-let rawBase = import.meta.env.VITE_API_URL || 'https://eduneev.vercel.app/api';
-if (!rawBase.startsWith('http://') && !rawBase.startsWith('https://')) {
-  rawBase = rawBase.includes('localhost') ? `http://${rawBase}` : `https://${rawBase}`;
-}
+const getBaseUrl = () => {
+  if (import.meta.env.VITE_API_URL) {
+    let url = import.meta.env.VITE_API_URL;
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = url.includes('localhost') ? `http://${url}` : `https://${url}`;
+    }
+    return url;
+  }
+  // Automatically use local backend when running on localhost
+  if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    return 'http://localhost:5000/api';
+  }
+  return 'https://backend-1-jet.vercel.app/api';
+};
 
-const BASE_URL = rawBase;
+const BASE_URL = getBaseUrl();
 
 const apiClient = axios.create({
   baseURL: BASE_URL,

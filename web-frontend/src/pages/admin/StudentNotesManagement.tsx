@@ -349,7 +349,7 @@ const StudentNotesManagement: React.FC = () => {
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.2rem' }}>
                               {note.student_grade && (
                                 <span style={{ fontSize: '0.7rem', fontWeight: 800, padding: '2px 6px', borderRadius: '4px', background: badge.bg, color: badge.text }}>
-                                  🎓 {note.student_grade}
+                                  {note.student_grade}
                                 </span>
                               )}
                               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{new Date(note.created_at).toLocaleDateString()}</span>
@@ -436,10 +436,10 @@ const StudentNotesManagement: React.FC = () => {
                     onChange={(e) => handleModalClassChange(e.target.value)}
                     style={{ fontWeight: 800, fontSize: '0.9rem', marginBottom: '0.5rem', background: 'white' }}
                   >
-                    <option value="ALL">🏫 All Classes ({students.length} Students)</option>
+                    <option value="ALL">All Classes ({students.length} Students)</option>
                     {availableClasses.map(cls => (
                       <option key={cls.name} value={cls.name}>
-                        🎓 {cls.name} ({getStudentCountForClass(cls.name)} Students)
+                        {cls.name} ({getStudentCountForClass(cls.name)} Students)
                       </option>
                     ))}
                   </select>
@@ -565,7 +565,7 @@ const StudentNotesManagement: React.FC = () => {
                 
                 <div className="modal-actions" style={{ marginTop: '1.5rem' }}>
                   <button type="button" className="btn-secondary" onClick={() => setIsAddModalOpen(false)}>Cancel</button>
-                  <button type="submit" disabled={!formData.studentId} className="btn-primary" style={{ background: '#4F46E5' }}>Save Note ✅</button>
+                  <button type="submit" disabled={!formData.studentId} className="btn-primary" style={{ background: '#4F46E5' }}>Save Note</button>
                 </div>
               </form>
             </div>

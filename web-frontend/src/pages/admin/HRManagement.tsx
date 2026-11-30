@@ -180,7 +180,7 @@ const HRManagement: React.FC = () => {
 
   const getStatusBadge = (status: string) => {
     switch (status?.toLowerCase()) {
-      case 'paid': return <span style={{ background: '#D1FAE5', color: '#059669', padding: '0.25rem 0.75rem', borderRadius: '99px', fontSize: '0.75rem', fontWeight: 800 }}>SALARY PAID ✅</span>;
+      case 'paid': return <span style={{ background: '#D1FAE5', color: '#059669', padding: '0.25rem 0.75rem', borderRadius: '99px', fontSize: '0.75rem', fontWeight: 800 }}>SALARY PAID</span>;
       case 'pending': 
       case 'unpaid': return <span style={{ background: '#FEF2F2', color: '#DC2626', padding: '0.25rem 0.75rem', borderRadius: '99px', fontSize: '0.75rem', fontWeight: 800 }}>UNPAID ⏳</span>;
       default: return <span style={{ background: '#F1F5F9', color: '#64748B', padding: '0.25rem 0.75rem', borderRadius: '99px', fontSize: '0.75rem', fontWeight: 800 }}>{status?.toUpperCase()}</span>;
@@ -472,7 +472,7 @@ const HRManagement: React.FC = () => {
               <div className="modal-actions" style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid #E2E8F0' }}>
                 <button type="button" className="btn-secondary" onClick={() => setIsPayrollModalOpen(false)}>Cancel</button>
                 <button type="submit" disabled={generating} className="btn-primary" style={{ background: '#4F46E5', padding: '0.75rem 1.5rem', fontWeight: 800 }}>
-                  {generating ? 'Processing Salaries...' : 'Generate Payroll Now ⚡'}
+                  {generating ? 'Processing Salaries...' : 'Generate Payroll Now'}
                 </button>
               </div>
             </form>
@@ -542,7 +542,7 @@ const HRManagement: React.FC = () => {
               <div className="modal-actions">
                 <button type="button" className="btn-secondary" onClick={() => setIsPayModalOpen(false)}>Cancel</button>
                 <button type="submit" disabled={payingSalary} className="btn-primary" style={{ background: '#059669', color: 'white', padding: '0.75rem 1.5rem', fontWeight: 800 }}>
-                  {payingSalary ? 'Recording...' : 'Confirm Salary Payout ✅'}
+                  {payingSalary ? 'Recording...' : 'Confirm Salary Payout'}
                 </button>
               </div>
             </form>
@@ -565,7 +565,7 @@ const HRManagement: React.FC = () => {
                   className="btn-primary"
                   style={{ background: '#059669', padding: '0.4rem 0.85rem', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
                 >
-                  <Printer size={16} /> Print Payslip 🖨️
+                  <Printer size={16} /> Print Payslip
                 </button>
                 <button className="icon-btn" onClick={() => setIsPayslipModalOpen(false)}>
                   <X size={20} />

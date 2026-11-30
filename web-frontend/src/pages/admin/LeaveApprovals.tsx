@@ -174,7 +174,7 @@ const LeaveApprovals: React.FC = () => {
               }}
             >
               <GraduationCap size={20} />
-              👨‍🏫 Staff & Teacher Leaves
+              Staff & Teacher Leaves
               {pendingStaffCount > 0 && (
                 <span style={{ background: '#EF4444', color: 'white', fontSize: '0.75rem', padding: '2px 8px', borderRadius: '12px' }}>
                   {pendingStaffCount}
@@ -201,7 +201,7 @@ const LeaveApprovals: React.FC = () => {
             }}
           >
             <Users size={20} />
-            👶 Student Leaves (From Parents)
+            Student Leaves (From Parents)
             {pendingStudentCount > 0 && (
               <span style={{ background: '#0D9488', color: 'white', fontSize: '0.75rem', padding: '2px 8px', borderRadius: '12px' }}>
                 {pendingStudentCount}
@@ -338,7 +338,7 @@ const LeaveApprovals: React.FC = () => {
             <div className="modal-content" style={{ width: '480px', background: 'white', borderRadius: '1.2rem', padding: '1.75rem' }}>
               <div className="modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid #E2E8F0', paddingBottom: '0.75rem' }}>
                 <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 900, color: '#0F172A' }}>
-                  📝 Apply for Leave
+                  Apply for Leave
                 </h2>
                 <button className="icon-btn" onClick={() => setIsApplyModalOpen(false)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer' }}>×</button>
               </div>

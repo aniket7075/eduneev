@@ -791,7 +791,7 @@ const TimetableManagement: React.FC = () => {
                 gap: '0.4rem',
                 border: '1px solid #CBD5E1' 
               }}>
-                👁️ View Only Schedule
+                View Only Schedule
               </span>
             )}
           </div>

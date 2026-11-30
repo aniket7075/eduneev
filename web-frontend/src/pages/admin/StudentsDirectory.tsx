@@ -893,7 +893,7 @@ const StudentsDirectory: React.FC = () => {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: '#F8FAFC', padding: '0.4rem 0.8rem', borderRadius: '0.85rem', border: '1px solid #CBD5E1' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B' }}>📍 BRANCH:</span>
+              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B' }}>BRANCH:</span>
               <select 
                 value={selectedBranchFilter} 
                 onChange={(e) => setSelectedBranchFilter(e.target.value)}
@@ -922,7 +922,7 @@ const StudentsDirectory: React.FC = () => {
           <div style={{ padding: '0.85rem 1.25rem', background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 900, color: '#475569', marginRight: '0.4rem', letterSpacing: '0.5px' }}>
-                {isTeacher && teacherAssignedGrade ? '🏫 MY CLASS:' : '🏫 CLASS WISE:'}
+                {isTeacher && teacherAssignedGrade ? 'MY CLASS:' : 'CLASS WISE:'}
               </span>
               
               {(!isTeacher || !teacherAssignedGrade) && (
@@ -971,7 +971,7 @@ const StudentsDirectory: React.FC = () => {
                 onClick={() => openPromoteModal(selectedClassFilter)}
                 style={{ background: '#0D9488', color: 'white', border: 'none', padding: '0.45rem 1rem', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem', boxShadow: '0 2px 4px rgba(13, 148, 136, 0.2)' }}
               >
-                🎓 Promote {selectedClassFilter} Students
+                Promote {selectedClassFilter} Students
               </button>
             )}
           </div>
@@ -1027,7 +1027,7 @@ const StudentsDirectory: React.FC = () => {
                               alignItems: 'center',
                               gap: '4px'
                             }}>
-                              📍 {studentBranch}
+                              {studentBranch}
                             </span>
                           </td>
                           <td>
@@ -1039,14 +1039,14 @@ const StudentsDirectory: React.FC = () => {
                             {parsed.isDaycareEnrolled && (
                               <div style={{ marginTop: '4px' }}>
                                 <span style={{ background: '#DCFCE7', color: '#166534', padding: '2px 8px', borderRadius: '10px', fontSize: '0.72rem', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '3px', border: '1px solid #BBF7D0' }}>
-                                  👶 + Daycare
+                                  + Daycare
                                 </span>
                               </div>
                             )}
                           </td>
                           <td>
                             <div style={{ textTransform: 'capitalize', marginBottom: '4px' }}>
-                              {student.gender === 'male' ? '👦 Male' : student.gender === 'female' ? '👧 Female' : '⚧ Other'}
+                              {student.gender === 'male' ? 'Male' : student.gender === 'female' ? 'Female' : 'Other'}
                             </div>
                             <div className="text-muted text-sm">{student.date_of_birth ? new Date(student.date_of_birth).toLocaleDateString() : '-'}</div>
                           </td>
@@ -1116,19 +1116,19 @@ const StudentsDirectory: React.FC = () => {
                       className="input-field"
                       style={{ fontWeight: 700 }}
                     >
-                      <optgroup label="🏫 Regular Classes">
+                      <optgroup label="Regular Classes">
                         <option value="Playgroup">Playgroup</option>
                         <option value="Nursery">Nursery</option>
                         <option value="Jr KG">Jr KG</option>
                         <option value="Sr KG">Sr KG</option>
                       </optgroup>
-                      <optgroup label="👶✨ Class + Daycare Both">
+                      <optgroup label="Class + Daycare Both">
                         <option value="Playgroup + Daycare">Playgroup + Daycare</option>
                         <option value="Nursery + Daycare">Nursery + Daycare</option>
                         <option value="Jr KG + Daycare">Jr KG + Daycare</option>
                         <option value="Sr KG + Daycare">Sr KG + Daycare</option>
                       </optgroup>
-                      <optgroup label="🧸 Daycare Only">
+                      <optgroup label="Daycare Only">
                         <option value="Daycare">Daycare</option>
                         <option value="Daycare - Infant">Daycare - Infant (6M - 1.5Y)</option>
                         <option value="Daycare - Toddler">Daycare - Toddler (1.5Y - 2.5Y)</option>
@@ -1142,7 +1142,7 @@ const StudentsDirectory: React.FC = () => {
                     <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span>Admission Number <span style={{color: 'red'}}>*</span></span>
                       <span style={{ fontSize: '0.75rem', color: '#0D9488', fontWeight: 700, background: '#CCFBF1', padding: '2px 8px', borderRadius: '12px' }}>
-                        ⚡ Class Auto Prefix
+                        Auto Prefix
                       </span>
                     </label>
                     <input 
@@ -1167,7 +1167,7 @@ const StudentsDirectory: React.FC = () => {
                       onChange={(e) => setFormData(prev => ({ ...prev, isDaycareEnrolled: e.target.checked }))} 
                       style={{ width: '18px', height: '18px', accentColor: '#16A34A', cursor: 'pointer' }}
                     />
-                    👶 Also Enrolled in Daycare?
+                    Also Enrolled in Daycare?
                   </label>
                   {formData.isDaycareEnrolled && (
                     <div style={{ marginTop: '0.75rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
@@ -1316,7 +1316,7 @@ const StudentsDirectory: React.FC = () => {
                     <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span>Receipt No.</span>
                       <span style={{ fontSize: '0.7rem', color: '#4F46E5', fontWeight: 700, background: '#E0E7FF', padding: '2px 6px', borderRadius: '10px' }}>
-                        ⚡ Auto-Format
+                        Auto-Format
                       </span>
                     </label>
                     <input type="text" name="receiptNo" value={formData.receiptNo} onChange={handleInputChange} className="input-field" placeholder="e.g. REC-2026-001" style={{ background: 'white' }} />
@@ -1506,19 +1506,19 @@ const StudentsDirectory: React.FC = () => {
                       className="input-field"
                       style={{ fontWeight: 700 }}
                     >
-                      <optgroup label="🏫 Regular Classes">
+                      <optgroup label="Regular Classes">
                         <option value="Playgroup">Playgroup</option>
                         <option value="Nursery">Nursery</option>
                         <option value="Jr KG">Jr KG</option>
                         <option value="Sr KG">Sr KG</option>
                       </optgroup>
-                      <optgroup label="👶✨ Class + Daycare Both">
+                      <optgroup label="Class + Daycare Both">
                         <option value="Playgroup + Daycare">Playgroup + Daycare</option>
                         <option value="Nursery + Daycare">Nursery + Daycare</option>
                         <option value="Jr KG + Daycare">Jr KG + Daycare</option>
                         <option value="Sr KG + Daycare">Sr KG + Daycare</option>
                       </optgroup>
-                      <optgroup label="🧸 Daycare Only">
+                      <optgroup label="Daycare Only">
                         <option value="Daycare">Daycare</option>
                         <option value="Daycare - Infant">Daycare - Infant (6M - 1.5Y)</option>
                         <option value="Daycare - Toddler">Daycare - Toddler (1.5Y - 2.5Y)</option>
@@ -1539,7 +1539,7 @@ const StudentsDirectory: React.FC = () => {
                       onChange={(e) => setFormData(prev => ({ ...prev, isDaycareEnrolled: e.target.checked }))} 
                       style={{ width: '18px', height: '18px', accentColor: '#16A34A', cursor: 'pointer' }}
                     />
-                    👶 Also Enrolled in Daycare?
+                    Also Enrolled in Daycare?
                   </label>
                   {formData.isDaycareEnrolled && (
                     <div style={{ marginTop: '0.75rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>

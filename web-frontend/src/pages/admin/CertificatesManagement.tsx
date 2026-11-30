@@ -424,7 +424,7 @@ const CertificatesManagement: React.FC = () => {
                     color: isSel ? 'white' : '#475569'
                   }}
                 >
-                  🎓 {cls.name}
+                  {cls.name}
                 </button>
               );
             })}
@@ -476,7 +476,7 @@ const CertificatesManagement: React.FC = () => {
                         </div>
                       </td>
                       <td>
-                        <span className="section-badge" style={{ background: '#EEF2FF', color: '#4F46E5', fontWeight: 800 }}>📜 {cert.type}</span>
+                        <span className="section-badge" style={{ background: '#EEF2FF', color: '#4F46E5', fontWeight: 800 }}>{cert.type}</span>
                       </td>
                       <td style={{ maxWidth: '200px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {cert.reason || '-'}
@@ -530,7 +530,7 @@ const CertificatesManagement: React.FC = () => {
               {/* Modal toolbar */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.5rem', background: 'white', borderBottom: '1px solid #E2E8F0' }}>
                 <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#1E293B' }}>
-                  🖨️ {selectedCertForPrint.type === 'Offer Letter' ? 'Appointment Letter' : `${selectedCertForPrint.type} Certificate`} — Preview
+                  {selectedCertForPrint.type === 'Offer Letter' ? 'Appointment Letter' : `${selectedCertForPrint.type} Certificate`} — Preview
                 </h2>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   <button onClick={handlePrintCertificate} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: '#0D9488', color: 'white', border: 'none', padding: '0.5rem 1.1rem', borderRadius: '0.5rem', fontWeight: 700, cursor: 'pointer', fontSize: '0.9rem' }}>
@@ -729,7 +729,7 @@ const CertificatesManagement: React.FC = () => {
                     <option value="ALL">🏫 All Classes ({students.length} Students)</option>
                     {availableClasses.map(cls => (
                       <option key={cls.name} value={cls.name}>
-                        🎓 {cls.name} ({getStudentCountForClass(cls.name)} Students)
+                        {cls.name} ({getStudentCountForClass(cls.name)} Students)
                       </option>
                     ))}
                   </select>

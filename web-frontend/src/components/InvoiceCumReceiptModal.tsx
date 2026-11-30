@@ -338,7 +338,7 @@ export const InvoiceCumReceiptModal: React.FC<InvoiceCumReceiptModalProps> = ({
         >
           <div>
             <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#F8FAFC' }}>
-              🧾 EDUNEEV KIDS Invoice Cum Receipt Slip
+              EDUNEEV KIDS Invoice Cum Receipt Slip
             </h3>
             <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#94A3B8' }}>
               Official Fee Receipt Slip with Installments Schedule & Refund Policy
@@ -455,7 +455,7 @@ export const InvoiceCumReceiptModal: React.FC<InvoiceCumReceiptModalProps> = ({
                       {franchiseeAddress}
                     </div>
                     <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#000', marginTop: '2px' }}>
-                      📞 {franchiseePhone}
+                      {franchiseePhone}
                     </div>
                   </>
                 )}

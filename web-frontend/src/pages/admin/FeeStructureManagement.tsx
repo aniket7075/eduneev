@@ -277,9 +277,9 @@ export const FeeStructureManagement: React.FC = () => {
 
   const getBranchDisplayName = () => {
     if (selectedBranchId === 'default') return 'Default Master Template (All Franchises)';
-    if (activeBranchInfo) return `${activeBranchInfo.name} ${activeBranchInfo.contact_phone ? `(📞 ${formatPhoneNumber(activeBranchInfo.contact_phone)})` : ''}`;
+    if (activeBranchInfo) return `${activeBranchInfo.name} ${activeBranchInfo.contact_phone ? `(${formatPhoneNumber(activeBranchInfo.contact_phone)})` : ''}`;
     const found = branches.find(b => b.id === selectedBranchId);
-    return found ? `${found.name} ${found.contact_phone ? `(📞 ${formatPhoneNumber(found.contact_phone)})` : ''}` : 'Franchise Branch';
+    return found ? `${found.name} ${found.contact_phone ? `(${formatPhoneNumber(found.contact_phone)})` : ''}` : 'Franchise Branch';
   };
 
   // Calculations & Savings
@@ -438,11 +438,11 @@ export const FeeStructureManagement: React.FC = () => {
                 }}
               >
                 {isSuperAdmin && (
-                  <option value="default">🌐 Default Master Template (All Franchises)</option>
+                  <option value="default">Default Master Template (All Franchises)</option>
                 )}
                 {branches.map(b => (
                   <option key={b.id} value={b.id}>
-                    🏫 {b.name} {b.contact_phone ? `(📞 ${formatPhoneNumber(b.contact_phone)})` : ''}
+                    {b.name} {b.contact_phone ? `(${formatPhoneNumber(b.contact_phone)})` : ''}
                   </option>
                 ))}
               </select>
@@ -479,7 +479,7 @@ export const FeeStructureManagement: React.FC = () => {
                   </option>
                 );
               })}
-              <option value="__custom__">➕ Add Custom Academic Year...</option>
+              <option value="__custom__">+ Add Custom Academic Year...</option>
             </select>
           </div>
 
@@ -554,7 +554,7 @@ export const FeeStructureManagement: React.FC = () => {
             gap: '12px'
           }}>
             <div style={{ fontSize: '14px', color: '#166534', fontWeight: 600 }}>
-              📅 <strong>Academic Session {selectedAcademicYear.replace('-', ' – ')}:</strong> Baseline rates loaded. Click <strong>"✏️ Customize Rates"</strong> on any class tab to adjust annual tuition, term installments, or discounts for this session.
+              <strong>Academic Session {selectedAcademicYear.replace('-', ' – ')}:</strong> Baseline rates loaded. Click <strong>"Customize Rates"</strong> on any class tab to adjust annual tuition, term installments, or discounts for this session.
             </div>
             {currentStructure && (
               <button
@@ -573,7 +573,7 @@ export const FeeStructureManagement: React.FC = () => {
                   gap: '6px'
                 }}
               >
-                ✏️ Customize Rates for {selectedGrade} ({selectedAcademicYear})
+                <Edit3 size={15} /> Customize Rates for {selectedGrade} ({selectedAcademicYear})
               </button>
             )}
           </div>
@@ -1251,7 +1251,7 @@ export const FeeStructureManagement: React.FC = () => {
                   EduNeev Kids Preschool
                 </h1>
                 <div style={{ fontSize: '15px', fontWeight: 700, color: '#4F46E5', marginTop: '6px' }}>
-                  {activeBranchInfo?.name || 'Chinchwad Branch'} : 📞 {formatPhoneNumber(activeBranchInfo?.contact_phone || '9889883033')}
+                  {activeBranchInfo?.name || 'Chinchwad Branch'} : {formatPhoneNumber(activeBranchInfo?.contact_phone || '9889883033')}
                 </div>
                 <div style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', marginTop: '10px', textDecoration: 'underline' }}>
                   {selectedGrade} – Fee Structure for Academic Year {selectedAcademicYear}

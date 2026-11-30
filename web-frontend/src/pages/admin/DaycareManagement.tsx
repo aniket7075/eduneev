@@ -1097,7 +1097,7 @@ const DaycareManagement: React.FC = () => {
                       </td>
                       <td>
                         <div style={{ fontSize: '0.8rem', color: '#EF4444', fontWeight: 700 }}>
-                          {st.emergency_contact_phone ? `🚨 ${st.emergency_contact_phone}` : '-'}
+                          {st.emergency_contact_phone ? `${st.emergency_contact_phone}` : '-'}
                         </div>
                         <div style={{ fontSize: '0.72rem', color: '#64748B' }}>{st.emergency_contact_name || ''}</div>
                       </td>

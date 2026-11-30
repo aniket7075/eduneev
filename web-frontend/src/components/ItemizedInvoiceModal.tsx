@@ -226,7 +226,7 @@ export const ItemizedInvoiceModal: React.FC<ItemizedInvoiceModalProps> = ({
         >
           <div>
             <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#F8FAFC' }}>
-              📄 EDUNEEV KIDS Itemized Invoice Slip
+              EDUNEEV KIDS Itemized Invoice Slip
             </h3>
             <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#94A3B8' }}>
               Standard Itemized Invoice Book Slip Format
@@ -390,7 +390,7 @@ export const ItemizedInvoiceModal: React.FC<ItemizedInvoiceModalProps> = ({
                       color: '#222',
                     }}
                   >
-                    📍 RL-32, G Block, Near Sant Bahinabai Chaudhary, Zoo Sambhajinagar, Chinchwad
+                    RL-32, G Block, Near Sant Bahinabai Chaudhary, Zoo Sambhajinagar, Chinchwad
                   </p>
                   <div
                     style={{
@@ -403,9 +403,9 @@ export const ItemizedInvoiceModal: React.FC<ItemizedInvoiceModalProps> = ({
                       marginTop: '0.15rem',
                     }}
                   >
-                    <span>✉️ eduneevkidspreschool@gmail.com</span>
-                    <span>💬 988 988 3033</span>
-                    <span>🌐 eduneevkids.com</span>
+                    <span>eduneevkidspreschool@gmail.com</span>
+                    <span>988 988 3033</span>
+                    <span>eduneevkids.com</span>
                   </div>
                 </div>
 

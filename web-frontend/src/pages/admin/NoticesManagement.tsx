@@ -279,7 +279,7 @@ const NoticesManagement: React.FC = () => {
                       borderRadius: '999px',
                       ...badgeStyle
                     }}>
-                      {notice.audience === 'All' ? '📢 All (Parents & Staff)' : `👥 ${notice.audience}`}
+                      {notice.audience === 'All' ? 'All (Parents & Staff)' : notice.audience}
                     </span>
                   </div>
 

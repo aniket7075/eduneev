@@ -210,7 +210,7 @@ const ClassesManagement: React.FC = () => {
 
             {/* Branch Isolation Selector */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: '#F8FAFC', padding: '0.4rem 0.8rem', borderRadius: '0.85rem', border: '1px solid #CBD5E1' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B' }}>📍 BRANCH:</span>
+              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B' }}>BRANCH:</span>
               <select 
                 value={selectedBranchFilter} 
                 onChange={(e) => setSelectedBranchFilter(e.target.value)}
@@ -277,7 +277,7 @@ const ClassesManagement: React.FC = () => {
                         <td>
                           {cls.teacher_first_name ? (
                             <span style={{ fontWeight: 700, color: '#4F46E5', background: '#EEF2FF', padding: '0.35rem 0.65rem', borderRadius: '0.5rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', border: '1px solid #C7D2FE', fontSize: '0.825rem' }}>
-                              👩‍🏫 {cls.teacher_first_name} {cls.teacher_last_name || ''}
+                              {cls.teacher_first_name} {cls.teacher_last_name || ''}
                             </span>
                           ) : (
                             <button 
@@ -296,17 +296,17 @@ const ClassesManagement: React.FC = () => {
                         </td>
                         <td>
                           <span style={{ fontWeight: 800, color: '#2563EB', background: '#EFF6FF', padding: '0.3rem 0.6rem', borderRadius: '0.5rem' }}>
-                            👨‍🎓 {enrolled} Enrolled
+                            {enrolled} Enrolled
                           </span>
                         </td>
                         <td>
                           {vacant > 0 ? (
                             <span style={{ fontWeight: 800, color: '#16A34A', background: '#F0FDF4', padding: '0.35rem 0.75rem', borderRadius: '0.5rem', border: '1px solid #BBF7D0', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                              🟢 {vacant} Vacant Seats Available
+                              {vacant} Vacant Seats Available
                             </span>
                           ) : (
                             <span style={{ fontWeight: 800, color: '#DC2626', background: '#FEF2F2', padding: '0.35rem 0.75rem', borderRadius: '0.5rem', border: '1px solid #FECACA', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                              🔴 FULL (0 Seats Left)
+                              FULL (0 Seats Left)
                             </span>
                           )}
                         </td>
