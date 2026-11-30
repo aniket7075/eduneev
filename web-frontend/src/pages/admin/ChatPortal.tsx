@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SmartSidebar from '../../components/SmartSidebar';
-import { MessageSquare, Search, Send, MoreVertical, Phone, Video, ArrowLeft, Plus, X, Users, ShieldAlert, FileText, BellRing, BookOpen, Mic, MicOff, VideoOff, PhoneOff, PhoneCall, PhoneIncoming, MonitorUp, Hand, Maximize2, Minimize2, Grid, Trash2 } from 'lucide-react';
+import { MessageSquare, Search, Send, MoreVertical, Phone, Video, ArrowLeft, Plus, X, Users, ShieldAlert, FileText, BellRing, BookOpen, Mic, MicOff, VideoOff, PhoneOff, PhoneCall, PhoneIncoming, MonitorUp, Hand, Maximize2, Minimize2, Grid, Trash2, Pencil, EyeOff } from 'lucide-react';
 import './Dashboard.css';
 
 interface ChatUser {
@@ -1114,26 +1114,35 @@ const ChatPortal: React.FC = () => {
                                             setEditingText(msg.message || '');
                                             setActiveMsgMenuId(null);
                                           }}
-                                          style={{ width: '100%', padding: '0.55rem 1rem', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', color: '#334155', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                                          style={{ width: '100%', padding: '0.55rem 0.85rem', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', color: '#334155', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '6px', transition: 'background 0.15s ease' }}
+                                          onMouseEnter={(e) => { e.currentTarget.style.background = '#F1F5F9'; }}
+                                          onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
                                         >
-                                          ✏️ Edit Message
+                                          <Pencil size={14} color="#4F46E5" />
+                                          <span>Edit Message</span>
                                         </button>
                                       )}
 
                                       {canDeleteEveryone && (
                                         <button 
                                           onClick={() => handleDeleteMessage(msg.id, 'everyone')}
-                                          style={{ width: '100%', padding: '0.55rem 1rem', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', color: '#DC2626', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                                          style={{ width: '100%', padding: '0.55rem 0.85rem', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', color: '#DC2626', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '6px', transition: 'background 0.15s ease' }}
+                                          onMouseEnter={(e) => { e.currentTarget.style.background = '#FEF2F2'; }}
+                                          onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
                                         >
-                                          🗑️ Delete for Everyone
+                                          <Trash2 size={14} color="#DC2626" />
+                                          <span>Delete for Everyone</span>
                                         </button>
                                       )}
 
                                       <button 
                                         onClick={() => handleDeleteMessage(msg.id, 'me')}
-                                        style={{ width: '100%', padding: '0.55rem 1rem', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', color: '#64748B', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                                        style={{ width: '100%', padding: '0.55rem 0.85rem', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', color: '#64748B', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem', borderRadius: '6px', transition: 'background 0.15s ease' }}
+                                        onMouseEnter={(e) => { e.currentTarget.style.background = '#F1F5F9'; }}
+                                        onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
                                       >
-                                        🙈 Delete for Me
+                                        <EyeOff size={14} color="#64748B" />
+                                        <span>Delete for Me</span>
                                       </button>
                                     </div>
                                   )}

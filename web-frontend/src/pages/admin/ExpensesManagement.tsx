@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Sidebar from "../../components/Sidebar";
-import { Search, Plus, Filter, MoreVertical, TrendingDown, Calendar, ArrowLeft, X } from 'lucide-react';
+import SmartSidebar from "../../components/SmartSidebar";
+import { Search, Plus, Filter, MoreVertical, TrendingDown, Calendar, ArrowLeft, X, Pencil, Trash2 } from 'lucide-react';
 import './Directory.css';
 
 // Replaced mock data with live API state
@@ -33,6 +33,22 @@ const ExpensesManagement: React.FC = () => {
   React.useEffect(() => {
     fetchExpenses();
   }, []);
+
+  // Close actions menu when clicking outside
+  React.useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest('.expense-actions-cell')) {
+        setActiveMenuId(null);
+      }
+    };
+    if (activeMenuId) {
+      document.addEventListener('click', handleOutsideClick);
+    }
+    return () => {
+      document.removeEventListener('click', handleOutsideClick);
+    };
+  }, [activeMenuId]);
 
   const handleDeleteExpense = async (id: string) => {
     if (!window.confirm('Are you sure you want to delete this expense entry?')) return;
@@ -120,7 +136,7 @@ const ExpensesManagement: React.FC = () => {
 
   return (
     <div className="dashboard-layout">
-      <Sidebar />
+      <SmartSidebar />
       <main className="main-content" style={{ position: "relative", zIndex: 10 }}>
       <div className="header">
         <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -181,7 +197,7 @@ const ExpensesManagement: React.FC = () => {
                 <th>Description</th>
                 <th>Amount</th>
                 <th>Approved By</th>
-                <th>Actions</th>
+                <th style={{ textAlign: 'center', width: '90px' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -201,37 +217,100 @@ const ExpensesManagement: React.FC = () => {
                   <td className="font-medium">{exp.description}</td>
                   <td style={{ fontWeight: 600, color: '#ef4444' }}>₹ {Number(exp.amount || 0).toLocaleString()}</td>
                   <td>{exp.recorded_by_name || exp.approvedBy || 'Admin'}</td>
-                  <td style={{ position: 'relative' }}>
+                  <td className="expense-actions-cell" style={{ position: 'relative', textAlign: 'center' }}>
                     <button 
-                      className="action-btn"
                       onClick={(e) => {
                         e.stopPropagation();
                         setActiveMenuId(activeMenuId === exp.id ? null : exp.id);
                       }}
                       title="Manage Expense"
+                      style={{
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '8px',
+                        border: activeMenuId === exp.id ? '1px solid #4F46E5' : '1px solid #E2E8F0',
+                        background: activeMenuId === exp.id ? '#EEF2FF' : '#F8FAFC',
+                        color: activeMenuId === exp.id ? '#4F46E5' : '#64748B',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        transition: 'all 0.15s ease',
+                        boxShadow: activeMenuId === exp.id ? '0 0 0 3px rgba(79, 70, 229, 0.12)' : 'none'
+                      }}
                     >
-                      <MoreVertical size={18} />
+                      <MoreVertical size={16} />
                     </button>
 
                     {activeMenuId === exp.id && (
                       <div 
+                        onClick={(e) => e.stopPropagation()}
                         style={{
-                          position: 'absolute', right: '10px', top: '40px', background: 'white',
-                          border: '1px solid #CBD5E1', borderRadius: '0.75rem', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)',
-                          zIndex: 50, minWidth: '130px', overflow: 'hidden'
+                          position: 'absolute',
+                          right: '12px',
+                          top: 'calc(100% + 4px)',
+                          background: '#FFFFFF',
+                          border: '1px solid #E2E8F0',
+                          borderRadius: '10px',
+                          boxShadow: '0 10px 25px -4px rgba(15, 23, 42, 0.12), 0 4px 6px -2px rgba(15, 23, 42, 0.05)',
+                          zIndex: 100,
+                          minWidth: '135px',
+                          padding: '4px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '2px'
                         }}
                       >
                         <button
                           onClick={() => handleEditExpense(exp)}
-                          style={{ width: '100%', padding: '0.6rem 1rem', textAlign: 'left', border: 'none', background: 'transparent', cursor: 'pointer', fontWeight: 600, color: '#1E293B', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                          style={{
+                            width: '100%',
+                            padding: '0.5rem 0.75rem',
+                            textAlign: 'left',
+                            border: 'none',
+                            borderRadius: '6px',
+                            background: 'transparent',
+                            cursor: 'pointer',
+                            fontWeight: 600,
+                            fontSize: '0.85rem',
+                            color: '#1E293B',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.55rem',
+                            transition: 'background 0.15s ease'
+                          }}
+                          onMouseEnter={(e) => { e.currentTarget.style.background = '#F1F5F9'; }}
+                          onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
                         >
-                          ✏️ Edit
+                          <Pencil size={14} color="#4F46E5" />
+                          <span>Edit</span>
                         </button>
+
+                        <div style={{ height: '1px', background: '#F1F5F9', margin: '2px 0' }} />
+
                         <button
                           onClick={() => handleDeleteExpense(exp.id)}
-                          style={{ width: '100%', padding: '0.6rem 1rem', textAlign: 'left', border: 'none', background: 'transparent', cursor: 'pointer', fontWeight: 700, color: '#DC2626', display: 'flex', alignItems: 'center', gap: '0.5rem', borderTop: '1px solid #F1F5F9' }}
+                          style={{
+                            width: '100%',
+                            padding: '0.5rem 0.75rem',
+                            textAlign: 'left',
+                            border: 'none',
+                            borderRadius: '6px',
+                            background: 'transparent',
+                            cursor: 'pointer',
+                            fontWeight: 600,
+                            fontSize: '0.85rem',
+                            color: '#DC2626',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.55rem',
+                            transition: 'background 0.15s ease'
+                          }}
+                          onMouseEnter={(e) => { e.currentTarget.style.background = '#FEF2F2'; }}
+                          onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
                         >
-                          🗑️ Delete
+                          <Trash2 size={14} color="#EF4444" />
+                          <span>Delete</span>
                         </button>
                       </div>
                     )}

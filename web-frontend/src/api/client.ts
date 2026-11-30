@@ -2,7 +2,7 @@ import axios from 'axios';
 
 let rawBase = import.meta.env.VITE_API_URL || 'https://eduneev.vercel.app/api';
 if (!rawBase.startsWith('http://') && !rawBase.startsWith('https://')) {
-  rawBase = `https://${rawBase}`;
+  rawBase = rawBase.includes('localhost') ? `http://${rawBase}` : `https://${rawBase}`;
 }
 
 const BASE_URL = rawBase;
