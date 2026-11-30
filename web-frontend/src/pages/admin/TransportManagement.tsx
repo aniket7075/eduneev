@@ -84,7 +84,15 @@ const TransportManagement: React.FC = () => {
         apiClient.get('/classes')
       ]);
       setStudents(stRes.data?.data || stRes.data || []);
-      setClasses(clsRes.data?.data || clsRes.data || []);
+      const rawCls = clsRes.data?.data || clsRes.data || [];
+      const uniqueMap = new Map();
+      if (Array.isArray(rawCls)) {
+        rawCls.forEach((c: any) => {
+          const key = (c.name || '').trim().toLowerCase();
+          if (key && !uniqueMap.has(key)) uniqueMap.set(key, c);
+        });
+      }
+      setClasses(Array.from(uniqueMap.values()));
     } catch (err) {
       console.error('Failed to fetch students & classes', err);
     }

@@ -83,7 +83,12 @@ const CertificatesManagement: React.FC = () => {
 
       const fetchedClasses = clsRes.data || [];
       if (Array.isArray(fetchedClasses) && fetchedClasses.length > 0) {
-        setAvailableClasses(fetchedClasses);
+        const uniqueMap = new Map();
+        fetchedClasses.forEach((c: any) => {
+          const key = (c.name || '').trim().toLowerCase();
+          if (key && !uniqueMap.has(key)) uniqueMap.set(key, c);
+        });
+        setAvailableClasses(Array.from(uniqueMap.values()));
       }
 
       const fetchedStudents = Array.isArray(stuRes.data) ? stuRes.data : (stuRes.data?.data || []);

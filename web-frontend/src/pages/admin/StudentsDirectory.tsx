@@ -178,14 +178,34 @@ const StudentsDirectory: React.FC = () => {
 
   const fetchClasses = async () => {
     try {
-      const response = await apiClient.get('/classes');
+      const selectedBranchObj = dbBranches.find(b => b.name === selectedBranchFilter || b.name?.toLowerCase().includes(selectedBranchFilter.toLowerCase().replace(' branch', '')));
+      const schoolId = selectedBranchObj?.id || (selectedBranchFilter !== 'All' ? loggedUser?.school_id : null);
+      const params = (selectedBranchFilter !== 'All' && schoolId) ? { school_id: schoolId } : {};
+
+      const response = await apiClient.get('/classes', { params });
       if (Array.isArray(response.data) && response.data.length > 0) {
-        const dbClassNames = response.data.map((c: any) => c.name).filter((name: string) => name && name.trim().toLowerCase() !== 'kg');
+        const CLASS_ORDER = ['Playgroup', 'Nursery', 'LKG', 'UKG', 'Daycare'];
+        const uniqueSet = new Set<string>();
+        response.data.forEach((c: any) => {
+          const name = (c.name || '').trim();
+          if (name && name.toLowerCase() !== 'kg') {
+            uniqueSet.add(name);
+          }
+        });
+        const uniqueNames = Array.from(uniqueSet).sort((a, b) => {
+          const idxA = CLASS_ORDER.indexOf(a);
+          const idxB = CLASS_ORDER.indexOf(b);
+          if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+          if (idxA !== -1) return -1;
+          if (idxB !== -1) return 1;
+          return a.localeCompare(b);
+        });
+
         if (isTeacher && teacherAssignedGrade) {
           setAvailableClasses([teacherAssignedGrade]);
           setSelectedClassFilter(teacherAssignedGrade);
         } else {
-          setAvailableClasses(dbClassNames.length > 0 ? dbClassNames : ['Playgroup', 'Nursery', 'LKG', 'UKG', 'Daycare']);
+          setAvailableClasses(uniqueNames.length > 0 ? uniqueNames : CLASS_ORDER);
         }
       }
     } catch (e) {

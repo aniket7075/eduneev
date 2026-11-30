@@ -66,7 +66,15 @@ const ClassManagement: React.FC = () => {
     setLoading(true);
     try {
       const response = await apiClient.get('/classes');
-      setClasses(response.data || []);
+      const rawCls = response.data || [];
+      const uniqueMap = new Map();
+      if (Array.isArray(rawCls)) {
+        rawCls.forEach((c: any) => {
+          const key = (c.name || '').trim().toLowerCase();
+          if (key && !uniqueMap.has(key)) uniqueMap.set(key, c);
+        });
+      }
+      setClasses(Array.from(uniqueMap.values()));
     } catch (error) {
       console.error('Failed to fetch classes', error);
     } finally {
