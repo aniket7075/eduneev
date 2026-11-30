@@ -2,7 +2,8 @@ import React from 'react';
 import SmartSidebar from '../../components/SmartSidebar';
 import { 
   Building2, Phone, MapPin, Award, ShieldCheck, Heart, 
-  Sparkles, ExternalLink, Calendar, GraduationCap, ArrowLeft
+  Sparkles, ExternalLink, Calendar, GraduationCap, ArrowLeft,
+  BookOpen, Video, Bus, Palette, Users, Sun, CheckCircle2, Baby
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -39,15 +40,58 @@ const AboutUs: React.FC = () => {
     }
   ];
 
-  const features = [
-    { title: 'Loving & Caring Environment', icon: '❤️', bg: '#FEE2E2', color: '#991B1B' },
-    { title: 'Child-Friendly Infrastructure', icon: '🎨', bg: '#FEF3C7', color: '#92400E' },
-    { title: 'Well-Trained Teachers & Staff', icon: '👩‍🏫', bg: '#E0E7FF', color: '#3730A3' },
-    { title: 'Highly Secured Classrooms with CCTV', icon: '📹', bg: '#FCE7F3', color: '#9D174D' },
-    { title: 'Spacious Indoor & Outdoor Play Area', icon: '🛝', bg: '#D1FAE5', color: '#065F46' },
-    { title: 'Splash Pool & Modern Teaching Aids', icon: '🌊', bg: '#CFFAFE', color: '#155E75' },
-    { title: 'Disinfected Toilets & Washrooms', icon: '✨', bg: '#F3E8FF', color: '#6B21A8' },
-    { title: 'Safe Transport Facility Available', icon: '🚌', bg: '#FEF9C3', color: '#854D0E' }
+  const pillars = [
+    {
+      title: 'Quality Educators',
+      description: 'Expert, loving and well-trained teachers who understand early childhood development and nurture every child.',
+      icon: Users,
+      color: '#4F46E5',
+      bg: '#EEF2FF',
+      border: '#C7D2FE'
+    },
+    {
+      title: 'Play to Learn',
+      description: 'Activity-based experiential learning with international quality educational toys and multisensory learning aids.',
+      icon: Sparkles,
+      color: '#D97706',
+      bg: '#FEF3C7',
+      border: '#FDE68A'
+    },
+    {
+      title: 'Safety & Security',
+      description: 'Strict security protocols, sanitized classrooms, and real-time CCTV monitoring ensuring 100% peace of mind.',
+      icon: ShieldCheck,
+      color: '#059669',
+      bg: '#ECFDF5',
+      border: '#A7F3D0'
+    },
+    {
+      title: 'Homelike Environment',
+      description: 'Warm, compassionate and joyous atmosphere where kids feel welcomed, secure, and eager to explore every day.',
+      icon: Heart,
+      color: '#DC2626',
+      bg: '#FEF2F2',
+      border: '#FECACA'
+    }
+  ];
+
+  const courses = [
+    { grade: 'Daycare', desc: 'Caring hands nurturing young growing minds with love, nutrition and rest.', color: '#06B6D4', bg: '#ECFEFF' },
+    { grade: 'Playgroup', desc: 'Fun-filled sensory activities spark curiosity, social bonding and joy.', color: '#EC4899', bg: '#FDF2F8' },
+    { grade: 'Nursery', desc: 'Early learning foundation for curious little explorers with phonics and shapes.', color: '#10B981', bg: '#F0FDF4' },
+    { grade: 'Junior KG', desc: 'Building writing, numeracy and conversational skills with engaging lessons and play.', color: '#F59E0B', bg: '#FFFBEB' },
+    { grade: 'Senior KG', desc: 'Preparing confident, bright young minds for primary school success and beyond.', color: '#6366F1', bg: '#EEF2FF' }
+  ];
+
+  const facilities = [
+    { title: 'Spacious Classrooms', desc: 'Child-friendly classrooms conducive to learning and creativity', icon: Building2, color: '#2563EB', bg: '#EFF6FF' },
+    { title: 'Outdoor Play Area', desc: 'Large, safe outdoor space for motor skills & exploration', icon: Sun, color: '#D97706', bg: '#FEF3C7' },
+    { title: 'Safe Transportation', desc: 'Reliable and secure transport services with trained attendants', icon: Bus, color: '#059669', bg: '#ECFDF5' },
+    { title: 'Library & Reading Room', desc: 'Encouraging early literacy with illustrated picture books & stories', icon: BookOpen, color: '#7C3AED', bg: '#F5F3FF' },
+    { title: 'Real-Time CCTV Cameras', desc: 'High-definition cameras providing safety and parent reassurance', icon: Video, color: '#DC2626', bg: '#FEF2F2' },
+    { title: 'Indoor Play Zone', desc: 'Equipped with age-appropriate tactile toys and sensory puzzles', icon: Palette, color: '#0891B2', bg: '#ECFEFF' },
+    { title: 'Field Visits & Tours', desc: 'Expanding learning beyond classroom walls with guided visits', icon: MapPin, color: '#4F46E5', bg: '#EEF2FF' },
+    { title: 'Festival Celebrations', desc: 'Celebrating cultural traditions to instill joy, sharing and unity', icon: Award, color: '#EA580C', bg: '#FFF7ED' }
   ];
 
   return (
@@ -65,8 +109,8 @@ const AboutUs: React.FC = () => {
               <ArrowLeft size={20} />
             </button>
             <div>
-              <h1 className="welcome-text">About Us</h1>
-              <p className="date-text">EduNeev Kids Preschool • A Foundation for the Future</p>
+              <h1 className="welcome-text">About EduNeev Kids Preschool</h1>
+              <p className="date-text">Where Every Child Plays to Learn • Established 2013</p>
             </div>
           </div>
         </header>
@@ -97,15 +141,18 @@ const AboutUs: React.FC = () => {
                 <h2 style={{ fontSize: '2.2rem', color: '#78350F', margin: '0.4rem 0 0.2rem 0', fontWeight: 900 }}>
                   EduNeev Kids Preschool
                 </h2>
-                <p style={{ color: '#92400E', fontSize: '1.1rem', fontWeight: 600, margin: 0 }}>
-                  Nurturing young minds in a safe, loving, and joyful environment across Chinchwad, Chikhali & Dudulgaon.
+                <p style={{ color: '#92400E', fontSize: '1.1rem', fontWeight: 700, margin: '0 0 0.4rem 0' }}>
+                  Where Every Child Plays to Learn!
+                </p>
+                <p style={{ color: '#475569', fontSize: '0.95rem', margin: 0, maxWidth: '650px', lineHeight: 1.6 }}>
+                  Welcome to Eduneev Kids Preschool! It's our passion to work with children in kindergarten. We provide a fun, safe learning environment where children learn through play with international-quality educational aids across Chinchwad, Chikhali & Dudulgaon.
                 </p>
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <a 
-                href="/" 
+                href="https://eduneevkids.in/" 
                 target="_blank" 
                 rel="noreferrer"
                 className="btn-kid"
@@ -118,11 +165,12 @@ const AboutUs: React.FC = () => {
                   padding: '0.75rem 1.25rem',
                   borderRadius: '0.75rem',
                   textDecoration: 'none',
-                  fontWeight: 700
+                  fontWeight: 800,
+                  boxShadow: '0 4px 12px rgba(217, 119, 6, 0.25)'
                 }}
               >
                 <ExternalLink size={18} />
-                Visit Website
+                Visit eduneevkids.in
               </a>
             </div>
           </div>
@@ -145,7 +193,7 @@ const AboutUs: React.FC = () => {
               <Calendar size={28} />
             </div>
             <div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#1E293B' }}>10+</div>
+              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#1E293B' }}>12+</div>
               <div style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: 600 }}>Years of Excellence</div>
             </div>
           </div>
@@ -166,40 +214,73 @@ const AboutUs: React.FC = () => {
             </div>
             <div>
               <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#1E293B' }}>100%</div>
-              <div style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: 600 }}>CCTV Secured</div>
+              <div style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: 600 }}>Real-Time CCTV Secured</div>
             </div>
           </div>
         </div>
 
-        {/* Our Story & Philosophy Section */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
-          <div className="glass-card" style={{ padding: '2rem', borderRadius: '1.25rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <Heart size={24} color="#EF4444" />
-              <h3 style={{ fontSize: '1.4rem', color: '#1E293B', margin: 0 }}>Our Philosophy</h3>
-            </div>
-            <p style={{ color: '#475569', lineHeight: '1.7', fontSize: '0.98rem' }}>
-              At EduNeev Kids Preschool, we believe that early childhood education is the fundamental cornerstone of a child's lifetime journey. Since 2013, our dedicated educators and staff work tirelessly to create a safe, stimulating, and joyful environment where children feel loved, respected, and encouraged to discover their unique potential.
-            </p>
-          </div>
+        {/* 4 Core Pillars Section */}
+        <h2 style={{ fontSize: '1.4rem', color: '#1E293B', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Sparkles size={22} color="#D97706" />
+          Our Core Educational Pillars
+        </h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
+          {pillars.map((p, idx) => {
+            const IconComponent = p.icon;
+            return (
+              <div 
+                key={idx} 
+                className="glass-card" 
+                style={{ 
+                  padding: '1.5rem', 
+                  borderRadius: '1.25rem', 
+                  border: `1.5px solid ${p.border}`,
+                  background: 'white'
+                }}
+              >
+                <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: p.bg, color: p.color, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
+                  <IconComponent size={24} />
+                </div>
+                <h3 style={{ fontSize: '1.15rem', color: '#0F172A', fontWeight: 800, margin: '0 0 0.5rem 0' }}>{p.title}</h3>
+                <p style={{ fontSize: '0.875rem', color: '#64748B', margin: 0, lineHeight: 1.6 }}>{p.description}</p>
+              </div>
+            );
+          })}
+        </div>
 
-          <div className="glass-card" style={{ padding: '2rem', borderRadius: '1.25rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <Sparkles size={24} color="#F59E0B" />
-              <h3 style={{ fontSize: '1.4rem', color: '#1E293B', margin: 0 }}>Curriculum & Growth</h3>
+        {/* Academic Programs Row */}
+        <h2 style={{ fontSize: '1.4rem', color: '#1E293B', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <GraduationCap size={22} color="#4F46E5" />
+          Programs & Courses Offered
+        </h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '2.25rem' }}>
+          {courses.map((c, i) => (
+            <div 
+              key={i} 
+              className="glass-card" 
+              style={{ 
+                padding: '1.25rem', 
+                borderRadius: '1rem', 
+                borderTop: `4px solid ${c.color}`,
+                background: 'white'
+              }}
+            >
+              <div style={{ fontWeight: 800, color: c.color, fontSize: '1.1rem', marginBottom: '0.4rem' }}>
+                {c.grade}
+              </div>
+              <p style={{ fontSize: '0.85rem', color: '#475569', margin: 0, lineHeight: 1.5 }}>
+                {c.desc}
+              </p>
             </div>
-            <p style={{ color: '#475569', lineHeight: '1.7', fontSize: '0.98rem' }}>
-              Our age-tailored curriculum covers Playgroup, Nursery, LKG, UKG, and Day Care. We emphasize holistic growth combining cognitive phonics, social-emotional development, creative play, physical motor skills, and primary school readiness.
-            </p>
-          </div>
+          ))}
         </div>
 
         {/* Preschool Centers Section */}
-        <h2 style={{ fontSize: '1.5rem', color: '#1E293B', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Building2 size={24} color="#2563EB" />
-          Our Preschool Centers
+        <h2 style={{ fontSize: '1.4rem', color: '#1E293B', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Building2 size={22} color="#2563EB" />
+          Our Preschool Centers (PCMC Pune)
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2.25rem' }}>
           {centers.map((c, index) => (
             <div 
               key={index}
@@ -211,13 +292,13 @@ const AboutUs: React.FC = () => {
                 background: 'white'
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
                 <span style={{ fontSize: '0.75rem', fontWeight: 800, color: c.color, background: c.bgColor, padding: '4px 10px', borderRadius: '12px' }}>
                   {c.branch}
                 </span>
               </div>
-              <h3 style={{ fontSize: '1.35rem', color: '#1E293B', marginBottom: '0.75rem' }}>{c.name}</h3>
-              <p style={{ color: '#475569', fontSize: '0.9rem', lineHeight: '1.6', marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+              <h3 style={{ fontSize: '1.3rem', color: '#1E293B', marginBottom: '0.6rem', fontWeight: 800 }}>{c.name}</h3>
+              <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: '1.6', marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
                 <MapPin size={18} style={{ flexShrink: 0, marginTop: '2px', color: c.color }} />
                 {c.address}
               </p>
@@ -231,20 +312,26 @@ const AboutUs: React.FC = () => {
           ))}
         </div>
 
-        {/* Highlights Section */}
-        <h2 style={{ fontSize: '1.5rem', color: '#1E293B', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Award size={24} color="#D97706" />
-          Key Infrastructure & Features
+        {/* School Facilities at Eduneev */}
+        <h2 style={{ fontSize: '1.4rem', color: '#1E293B', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Award size={22} color="#D97706" />
+          School Facilities at Eduneev Kids Preschool
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
-          {features.map((item, idx) => (
-            <div key={idx} className="glass-card" style={{ padding: '1rem 1.25rem', borderRadius: '1rem', display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-              <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: item.bg, color: item.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem', flexShrink: 0 }}>
-                {item.icon}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
+          {facilities.map((item, idx) => {
+            const IconComp = item.icon;
+            return (
+              <div key={idx} className="glass-card" style={{ padding: '1.1rem 1.25rem', borderRadius: '1rem', display: 'flex', alignItems: 'flex-start', gap: '0.85rem', background: 'white' }}>
+                <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: item.bg, color: item.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <IconComp size={20} />
+                </div>
+                <div>
+                  <div style={{ fontWeight: 800, color: '#1E293B', fontSize: '0.95rem', marginBottom: '2px' }}>{item.title}</div>
+                  <div style={{ fontSize: '0.825rem', color: '#64748B', lineHeight: 1.5 }}>{item.desc}</div>
+                </div>
               </div>
-              <span style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.92rem' }}>{item.title}</span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </main>
     </div>

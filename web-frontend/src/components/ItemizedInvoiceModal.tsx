@@ -405,7 +405,7 @@ export const ItemizedInvoiceModal: React.FC<ItemizedInvoiceModalProps> = ({
                   >
                     <span>eduneevkidspreschool@gmail.com</span>
                     <span>988 988 3033</span>
-                    <span>eduneevkids.com</span>
+                    <span>eduneevkids.in</span>
                   </div>
                 </div>
 
