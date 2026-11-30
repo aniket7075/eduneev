@@ -80,7 +80,7 @@ const LandingPage: React.FC = () => {
         </div>
         <div style={{ display: 'flex', gap: '0.75rem' }}>
           <button onClick={openEnquiryModal} className="btn-kid btn-primary-kid" style={{ background: '#0D9488' }}>
-            Admission Enquiry 📝
+            Admission Enquiry
           </button>
           <Link to="/login" className="btn-kid btn-secondary-kid">
             Login
@@ -92,7 +92,7 @@ const LandingPage: React.FC = () => {
       <section id="home" className="hero-section">
         <div className="hero-content">
           <div style={{ color: 'var(--kid-orange)', fontWeight: 700, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontSize: '1.5rem' }}>✏️</span> Kindergarten & Daycare Preschool
+             Kindergarten & Daycare Preschool
           </div>
           <h1 className="title-primary">
             EduNeev Kids Preschool
@@ -102,7 +102,7 @@ const LandingPage: React.FC = () => {
           </p>
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             <button onClick={openEnquiryModal} className="btn-kid btn-primary-kid" style={{ padding: '0.9rem 1.8rem', fontSize: '1.1rem' }}>
-              Apply for Admission 📝
+              Apply for Admission
             </button>
             <a href="#centers" className="btn-kid btn-secondary-kid">Explore Our Centers</a>
           </div>
@@ -338,9 +338,9 @@ const LandingPage: React.FC = () => {
             "A Foundation for the future... Since 2013"
           </p>
           <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '2rem', fontSize: '0.95rem' }}>
-            <span>📍 Chinchwad (9889883033)</span>
-            <span>📍 Chikhali (9970841748)</span>
-            <span>📍 Dudulgaon (9960893010)</span>
+            <span>Chinchwad (9889883033)</span>
+            <span>Chikhali (9970841748)</span>
+            <span>Dudulgaon (9960893010)</span>
           </div>
           <p style={{ marginTop: '2rem', fontSize: '0.9rem', opacity: 0.8 }}>
             © {new Date().getFullYear()} EduNeev Kids Preschool. All rights reserved.

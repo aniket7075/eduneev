@@ -94,44 +94,44 @@ const Dashboard: React.FC = () => {
 
   const PRESCHOOL_TEMPLATES: Record<string, { period_number: number; subject: string; start_time: string; end_time: string; description: string }[]> = {
     playgroup: [
-      { period_number: 1, subject: '🌅 Gentle Welcome & Free Exploration', start_time: '09:00', end_time: '09:30', description: 'Soft toys, gentle nursery rhyme & warm teacher greeting' },
-      { period_number: 2, subject: '🎶 Action Rhymes & Sensory Play', start_time: '09:30', end_time: '10:15', description: 'Musical movement, hand clapping & tactile textures' },
-      { period_number: 3, subject: '🍎 Fruit Bites & Warm Water Break', start_time: '10:15', end_time: '10:45', description: 'Healthy snacking, bibs on & guided hand hygiene routine' },
-      { period_number: 4, subject: '🎨 Color Splashes & Finger Fun', start_time: '10:45', end_time: '11:30', description: 'Crayon scribbling, play dough & soft building blocks' },
-      { period_number: 5, subject: '🏃 Toddler Movement & Ball Fun', start_time: '11:30', end_time: '12:00', description: 'Crawling tunnels, rolling balls & coordination games' },
-      { period_number: 6, subject: '👋 Rhyme Wrap-Up & Parent Handover', start_time: '12:00', end_time: '12:30', description: 'Calm lullaby song, bag packing & safe guardian dismissal' }
+      { period_number: 1, subject: 'Gentle Welcome & Free Exploration', start_time: '09:00', end_time: '09:30', description: 'Soft toys, gentle nursery rhyme & warm teacher greeting' },
+      { period_number: 2, subject: 'Action Rhymes & Sensory Play', start_time: '09:30', end_time: '10:15', description: 'Musical movement, hand clapping & tactile textures' },
+      { period_number: 3, subject: 'Fruit Bites & Warm Water Break', start_time: '10:15', end_time: '10:45', description: 'Healthy snacking, bibs on & guided hand hygiene routine' },
+      { period_number: 4, subject: 'Color Splashes & Finger Fun', start_time: '10:45', end_time: '11:30', description: 'Crayon scribbling, play dough & soft building blocks' },
+      { period_number: 5, subject: 'Toddler Movement & Ball Fun', start_time: '11:30', end_time: '12:00', description: 'Crawling tunnels, rolling balls & coordination games' },
+      { period_number: 6, subject: 'Rhyme Wrap-Up & Parent Handover', start_time: '12:00', end_time: '12:30', description: 'Calm lullaby song, bag packing & safe guardian dismissal' }
     ],
     nursery: [
-      { period_number: 1, subject: '🌅 Morning Circle & Assembly', start_time: '09:00', end_time: '09:30', description: 'Warm-up, rhymes, daily weather check & attendance' },
-      { period_number: 2, subject: '🔤 Phonics, Letters & Rhymes Fun', start_time: '09:30', end_time: '10:15', description: 'Letter sounds, picture flashcards & pencil grip practice' },
-      { period_number: 3, subject: '🍎 Healthy Snack & Fruit Break', start_time: '10:15', end_time: '10:45', description: 'Hand hygiene, table manners & social interaction' },
-      { period_number: 4, subject: '✏️ Numbers & Math Worksheets', start_time: '10:45', end_time: '11:30', description: 'Counting 1-20, shape recognition & coloring fun' },
-      { period_number: 5, subject: '🎨 Sensory Play & Story Time', start_time: '11:30', end_time: '12:15', description: 'Clay modeling, puppet theater & interactive moral story' },
-      { period_number: 6, subject: '👋 Diary Check & Safe Dismissal', start_time: '12:15', end_time: '12:45', description: 'Bag packing, parent OTP verification & guardian handover' }
+      { period_number: 1, subject: 'Morning Circle & Assembly', start_time: '09:00', end_time: '09:30', description: 'Warm-up, rhymes, daily weather check & attendance' },
+      { period_number: 2, subject: 'Phonics, Letters & Rhymes Fun', start_time: '09:30', end_time: '10:15', description: 'Letter sounds, picture flashcards & pencil grip practice' },
+      { period_number: 3, subject: 'Healthy Snack & Fruit Break', start_time: '10:15', end_time: '10:45', description: 'Hand hygiene, table manners & social interaction' },
+      { period_number: 4, subject: 'Numbers & Math Worksheets', start_time: '10:45', end_time: '11:30', description: 'Counting 1-20, shape recognition & coloring fun' },
+      { period_number: 5, subject: 'Sensory Play & Story Time', start_time: '11:30', end_time: '12:15', description: 'Clay modeling, puppet theater & interactive moral story' },
+      { period_number: 6, subject: 'Diary Check & Safe Dismissal', start_time: '12:15', end_time: '12:45', description: 'Bag packing, parent OTP verification & guardian handover' }
     ],
     'jr kg': [
-      { period_number: 1, subject: '🌅 Assembly, Prayer & Daily Focus', start_time: '09:00', end_time: '09:30', description: 'Warm-up stretches, school prayer & day focus discussion' },
-      { period_number: 2, subject: '🔤 Early English & Sight Words', start_time: '09:30', end_time: '10:15', description: '3-letter CVC blending, sight word reading & stroke tracing' },
-      { period_number: 3, subject: '🍎 Nutritious Snack & Napkin Habits', start_time: '10:15', end_time: '10:45', description: 'Clean eating habits, napkin folding & hydration break' },
-      { period_number: 4, subject: '🔢 Pre-Math Concepts & Numbers', start_time: '10:45', end_time: '11:30', description: 'Writing 1-50, more/less comparison & number patterns' },
-      { period_number: 5, subject: '🌍 General Awareness & Nature Walk', start_time: '11:30', end_time: '12:15', description: 'Animals, seasons, plants & classroom community helpers' },
-      { period_number: 6, subject: '📖 Interactive Story & Pack-Up', start_time: '12:15', end_time: '12:45', description: 'Expressive storytelling, diary updates & safe dispersal' }
+      { period_number: 1, subject: 'Assembly, Prayer & Daily Focus', start_time: '09:00', end_time: '09:30', description: 'Warm-up stretches, school prayer & day focus discussion' },
+      { period_number: 2, subject: 'Early English & Sight Words', start_time: '09:30', end_time: '10:15', description: '3-letter CVC blending, sight word reading & stroke tracing' },
+      { period_number: 3, subject: 'Nutritious Snack & Napkin Habits', start_time: '10:15', end_time: '10:45', description: 'Clean eating habits, napkin folding & hydration break' },
+      { period_number: 4, subject: 'Pre-Math Concepts & Numbers', start_time: '10:45', end_time: '11:30', description: 'Writing 1-50, more/less comparison & number patterns' },
+      { period_number: 5, subject: 'General Awareness & Nature Walk', start_time: '11:30', end_time: '12:15', description: 'Animals, seasons, plants & classroom community helpers' },
+      { period_number: 6, subject: 'Interactive Story & Pack-Up', start_time: '12:15', end_time: '12:45', description: 'Expressive storytelling, diary updates & safe dispersal' }
     ],
     'sr kg': [
-      { period_number: 1, subject: '🌅 Assembly & Mindful Breathing', start_time: '09:00', end_time: '09:30', description: 'National anthem, pledge & positive affirmation thoughts' },
-      { period_number: 2, subject: '🔤 Advanced Phonics & Sentence Reading', start_time: '09:30', end_time: '10:15', description: 'Reading short sentences, vowels & cursive pencil control' },
-      { period_number: 3, subject: '🍎 Snack Break & Table Etiquette', start_time: '10:15', end_time: '10:45', description: 'Wholesome breakfast/snack, etiquette & cleanup' },
-      { period_number: 4, subject: '🔢 Mathematics & Problem Solving', start_time: '10:45', end_time: '11:30', description: 'Simple addition, subtraction basics & clock time concepts' },
-      { period_number: 5, subject: '🔬 Junior STEM & Creative Crafts', start_time: '11:30', end_time: '12:15', description: 'Hands-on simple science experiments & paper origami' },
-      { period_number: 6, subject: '📝 Diary Review & Orderly Dispersal', start_time: '12:15', end_time: '12:45', description: 'Homework recording, packing bags & guardian handover' }
+      { period_number: 1, subject: 'Assembly & Mindful Breathing', start_time: '09:00', end_time: '09:30', description: 'National anthem, pledge & positive affirmation thoughts' },
+      { period_number: 2, subject: 'Advanced Phonics & Sentence Reading', start_time: '09:30', end_time: '10:15', description: 'Reading short sentences, vowels & cursive pencil control' },
+      { period_number: 3, subject: 'Snack Break & Table Etiquette', start_time: '10:15', end_time: '10:45', description: 'Wholesome breakfast/snack, etiquette & cleanup' },
+      { period_number: 4, subject: 'Mathematics & Problem Solving', start_time: '10:45', end_time: '11:30', description: 'Simple addition, subtraction basics & clock time concepts' },
+      { period_number: 5, subject: 'Junior STEM & Creative Crafts', start_time: '11:30', end_time: '12:15', description: 'Hands-on simple science experiments & paper origami' },
+      { period_number: 6, subject: 'Diary Review & Orderly Dispersal', start_time: '12:15', end_time: '12:45', description: 'Homework recording, packing bags & guardian handover' }
     ],
     daycare: [
-      { period_number: 1, subject: '🌅 Arrival, Breakfast & Free Play', start_time: '09:00', end_time: '10:30', description: 'Welcome greeting, healthy morning bites & soft play' },
-      { period_number: 2, subject: '🎨 Guided Sensory & Learning Activities', start_time: '10:30', end_time: '12:00', description: 'Color recognition, building blocks & musical movement' },
-      { period_number: 3, subject: '🍲 Nutritious Lunch & Hygiene Routine', start_time: '12:00', end_time: '13:00', description: 'Warm lunch, handwash & gentle relaxation' },
-      { period_number: 4, subject: '💤 Quiet Afternoon Nap & Rest', start_time: '13:00', end_time: '15:00', description: 'Cots, lullaby music & supervised peaceful sleep' },
-      { period_number: 5, subject: '🥛 Evening Milk & Fruit Snack', start_time: '15:00', end_time: '16:00', description: 'Hydration, fresh fruits & circle chat' },
-      { period_number: 6, subject: '🏃 Indoor/Outdoor Fun & Dispersal', start_time: '16:00', end_time: '17:30', description: 'Story session, parent OTP handover' }
+      { period_number: 1, subject: 'Arrival, Breakfast & Free Play', start_time: '09:00', end_time: '10:30', description: 'Welcome greeting, healthy morning bites & soft play' },
+      { period_number: 2, subject: 'Guided Sensory & Learning Activities', start_time: '10:30', end_time: '12:00', description: 'Color recognition, building blocks & musical movement' },
+      { period_number: 3, subject: 'Nutritious Lunch & Hygiene Routine', start_time: '12:00', end_time: '13:00', description: 'Warm lunch, handwash & gentle relaxation' },
+      { period_number: 4, subject: 'Quiet Afternoon Nap & Rest', start_time: '13:00', end_time: '15:00', description: 'Cots, lullaby music & supervised peaceful sleep' },
+      { period_number: 5, subject: 'Evening Milk & Fruit Snack', start_time: '15:00', end_time: '16:00', description: 'Hydration, fresh fruits & circle chat' },
+      { period_number: 6, subject: 'Indoor/Outdoor Fun & Dispersal', start_time: '16:00', end_time: '17:30', description: 'Story session, parent OTP handover' }
     ]
   };
 
@@ -167,10 +167,10 @@ const Dashboard: React.FC = () => {
     const e = parseTimeToMinutes(endTime);
     if (nowMins >= s && nowMins < e) {
       const remaining = e - nowMins;
-      return { status: 'current', remaining, label: `🔴 LIVE NOW (${remaining} min left)` };
+      return { status: 'current', remaining, label: `LIVE NOW (${remaining} min left)` };
     } else if (nowMins < s) {
       const startsIn = s - nowMins;
-      return { status: 'upcoming', startsIn, label: startsIn > 60 ? `⏳ Starts in ${Math.floor(startsIn/60)}h ${startsIn%60}m` : `⏳ Starts in ${startsIn}m` };
+      return { status: 'upcoming', startsIn, label: startsIn > 60 ? `Starts in ${Math.floor(startsIn/60)}h ${startsIn%60}m` : `Starts in ${startsIn}m` };
     } else {
       return { status: 'completed', remaining: 0, label: '✓ Completed' };
     }
@@ -452,7 +452,7 @@ const Dashboard: React.FC = () => {
           <div className="hero-left">
             <div className="hero-badge-row">
               <span className="hero-badge">
-                <Sparkles size={14} color="#F5B000" />
+                <Building2 size={14} color="#4F46E5" />
                 {t('appName')}
               </span>
               {isTeacher ? (
@@ -491,7 +491,7 @@ const Dashboard: React.FC = () => {
                   value={selectedBranchFilter} 
                   onChange={(e) => setSelectedBranchFilter(e.target.value)}
                 >
-                  <option value="ALL">🌐 {t('allBranches')}</option>
+                  <option value="ALL">{t('allBranches')}</option>
                   {branchData.map((b: any) => (
                     <option key={b.id} value={b.name}>{b.name}</option>
                   ))}
@@ -632,11 +632,11 @@ const Dashboard: React.FC = () => {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                       {routineEntries.length > 0 ? (
                         <span style={{ fontSize: '0.72rem', background: '#ECFDF5', color: '#059669', padding: '0.2rem 0.65rem', borderRadius: '999px', fontWeight: 800, border: '1px solid #A7F3D0' }}>
-                          ✅ Database Timetable ({routineEntries.length} Periods in DB)
+                          Database Timetable ({routineEntries.length} Periods in DB)
                         </span>
                       ) : (
                         <span style={{ fontSize: '0.72rem', background: '#F1F5F9', color: '#64748B', padding: '0.2rem 0.65rem', borderRadius: '999px', fontWeight: 800, border: '1px solid #E2E8F0' }}>
-                          📭 No DB Records
+                          No DB Records
                         </span>
                       )}
                     </div>
@@ -661,7 +661,7 @@ const Dashboard: React.FC = () => {
                               <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#4338CA' }}>({formatDisplayTime(currentActive.start_time)} - {formatDisplayTime(currentActive.end_time)})</span>
                             </div>
                             <span style={{ fontSize: '0.74rem', fontWeight: 900, background: '#4F46E5', color: '#FFFFFF', padding: '0.25rem 0.65rem', borderRadius: '999px' }}>
-                              ⏳ {status.remaining} min remaining
+                              {status.remaining} min remaining
                             </span>
                           </div>
                         );
@@ -678,7 +678,7 @@ const Dashboard: React.FC = () => {
                         return (
                           <div style={{ background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: '0.85rem', padding: '0.65rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#15803D' }}>
-                              🌅 School day starts at {formatDisplayTime(firstPeriod?.start_time || '09:00')} (in {minsToStart > 60 ? `${Math.floor(minsToStart/60)}h ${minsToStart%60}m` : `${minsToStart}m`})
+                              School day starts at {formatDisplayTime(firstPeriod?.start_time || '09:00')} (in {minsToStart > 60 ? `${Math.floor(minsToStart/60)}h ${minsToStart%60}m` : `${minsToStart}m`})
                             </span>
                           </div>
                         );
@@ -686,7 +686,7 @@ const Dashboard: React.FC = () => {
                         return (
                           <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '0.85rem', padding: '0.65rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748B' }}>
-                              🌙 Today's classroom sessions completed for {selectedRoutineGrade} ({formatDisplayTime(firstPeriod?.start_time)} - {formatDisplayTime(lastPeriod?.end_time)}). Showing full daily schedule below.
+                              Today's classroom sessions completed for {selectedRoutineGrade} ({formatDisplayTime(firstPeriod?.start_time)} - {formatDisplayTime(lastPeriod?.end_time)}). Showing full daily schedule below.
                             </span>
                           </div>
                         );
@@ -777,7 +777,7 @@ const Dashboard: React.FC = () => {
                 <div className="teacher-tools-card">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <div style={{ width: '40px', height: '40px', borderRadius: '0.85rem', background: '#FDF2F8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#EC4899' }}>
-                      <Sparkles size={20} />
+                      <GraduationCap size={20} />
                     </div>
                     <div>
                       <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 900, color: '#0F172A' }}>
@@ -998,7 +998,10 @@ const Dashboard: React.FC = () => {
                         return (
                           <div key={b.id || idx} className="branch-card-modern">
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
-                              <h3 style={{ margin: 0, fontSize: '1.05rem', color: '#0F172A', fontWeight: 900 }}>📍 {b.name}</h3>
+                              <h3 style={{ margin: 0, fontSize: '1.05rem', color: '#0F172A', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                <MapPin size={16} color="#4F46E5" />
+                                {b.name}
+                              </h3>
                               <span style={{ fontSize: '0.72rem', background: '#ECFDF5', color: '#059669', padding: '0.2rem 0.55rem', borderRadius: '999px', fontWeight: 800 }}>
                                 Active
                               </span>
@@ -1007,15 +1010,15 @@ const Dashboard: React.FC = () => {
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.5rem', borderTop: '1px solid #E2E8F0', paddingTop: '0.85rem' }}>
                               <div>
                                 <span style={{ fontSize: '0.68rem', color: '#64748B', fontWeight: 800 }}>{t('studentsCount')}</span>
-                                <p style={{ margin: '0.2rem 0 0 0', fontSize: '1.1rem', color: '#2563EB', fontWeight: 900 }}>🎓 {studentCount}</p>
+                                <p style={{ margin: '0.2rem 0 0 0', fontSize: '1.1rem', color: '#2563EB', fontWeight: 900 }}>{studentCount}</p>
                               </div>
                               <div>
                                 <span style={{ fontSize: '0.68rem', color: '#64748B', fontWeight: 800 }}>{t('staffCount')}</span>
-                                <p style={{ margin: '0.2rem 0 0 0', fontSize: '1.1rem', color: '#EC4899', fontWeight: 900 }}>👩‍🏫 {staffCount}</p>
+                                <p style={{ margin: '0.2rem 0 0 0', fontSize: '1.1rem', color: '#EC4899', fontWeight: 900 }}>{staffCount}</p>
                               </div>
                               <div>
                                 <span style={{ fontSize: '0.68rem', color: '#64748B', fontWeight: 800 }}>{t('uniformsRequired')}</span>
-                                <p style={{ margin: '0.2rem 0 0 0', fontSize: '1.1rem', color: '#059669', fontWeight: 900 }}>👗 {dressRequired}</p>
+                                <p style={{ margin: '0.2rem 0 0 0', fontSize: '1.1rem', color: '#059669', fontWeight: 900 }}>{dressRequired}</p>
                               </div>
                             </div>
                           </div>

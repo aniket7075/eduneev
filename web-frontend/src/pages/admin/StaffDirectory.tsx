@@ -446,7 +446,7 @@ const StaffDirectory: React.FC = () => {
 
               {/* Branch Isolation Selector */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#F8FAFC', padding: '0.45rem 0.8rem', borderRadius: '0.75rem', border: '1px solid #CBD5E1' }}>
-                <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 800 }}>📍 BRANCH:</span>
+                <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 800 }}>BRANCH:</span>
                 <select 
                   value={selectedBranchFilter}
                   onChange={(e) => setSelectedBranchFilter(e.target.value)}
@@ -524,7 +524,7 @@ const StaffDirectory: React.FC = () => {
                                   🆔 {member.employee_id || 'Not Assigned'}
                                 </span>
                                 <span style={{ fontSize: '0.75rem', background: '#F8FAFC', border: '1px solid #E2E8F0', color: '#475569', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
-                                  📍 {(member as any).school_name || (member as any).branch_name || 'Chinchwad Branch'}
+                                  {(member as any).school_name || (member as any).branch_name || 'Chinchwad Branch'}
                                 </span>
                               </div>
                             </div>

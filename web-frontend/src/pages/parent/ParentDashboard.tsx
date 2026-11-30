@@ -239,7 +239,7 @@ const ParentDashboard: React.FC = () => {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.3rem' }}>
                 <span style={{ background: '#F8FAFC', color: '#475569', border: '1px solid #E2E8F0', padding: '0.25rem 0.75rem', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 800 }}>
-                  📍 {branchName}
+                  {branchName}
                 </span>
                 <span style={{ background: '#ECFDF5', color: '#047857', padding: '0.25rem 0.75rem', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 800 }}>
                   {childClass}

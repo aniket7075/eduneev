@@ -497,7 +497,7 @@ export const FeeStructureManagement: React.FC = () => {
                 alignItems: 'center',
                 gap: '6px'
               }}>
-                <Sparkles size={15} /> Custom Branch Override
+                <ShieldCheck size={15} /> Custom Branch Override
               </span>
             ) : (
               <span style={{

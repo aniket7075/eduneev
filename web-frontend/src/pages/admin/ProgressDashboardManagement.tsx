@@ -742,7 +742,7 @@ const ProgressDashboardManagement: React.FC = () => {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid #F1F5F9', paddingBottom: '0.75rem', flexWrap: 'wrap', gap: '0.75rem' }}>
                           <div>
                             <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0F172A', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                              <Sparkles size={18} color="#4F46E5" /> Early Childhood Holistic Milestones Matrix
+                              <Award size={18} color="#4F46E5" /> Early Childhood Holistic Milestones Matrix
                             </h3>
                             <p style={{ margin: '0.2rem 0 0 0', color: '#64748B', fontSize: '0.8rem' }}>
                               Click stars directly to change rating or click edit to update teacher observation notes in real-time.
@@ -768,7 +768,7 @@ const ProgressDashboardManagement: React.FC = () => {
                                 boxShadow: '0 2px 6px rgba(79,70,229,0.25)'
                               }}
                             >
-                              <Sparkles size={15} /> Apply 19-Skill Preschool Framework
+                              <Award size={15} /> Apply 19-Skill Preschool Framework
                             </button>
                           )}
                         </div>
@@ -860,7 +860,7 @@ const ProgressDashboardManagement: React.FC = () => {
                           </div>
                         ) : (
                           <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#64748B' }}>
-                            <Sparkles size={36} color="#94A3B8" style={{ marginBottom: '0.5rem' }} />
+                            <Award size={36} color="#94A3B8" style={{ marginBottom: '0.5rem' }} />
                             <h4 style={{ margin: 0, color: '#334155', fontWeight: 700 }}>No Milestones Configured Yet</h4>
                             <p style={{ margin: '0.35rem 0 1.25rem 0', fontSize: '0.85rem' }}>
                               Click below to initialize the standard 19-skill Early Childhood Development Framework for {selectedStudent.first_name}.
@@ -882,7 +882,7 @@ const ProgressDashboardManagement: React.FC = () => {
                                 gap: '0.5rem'
                               }}
                             >
-                              <Sparkles size={16} /> Apply 19-Skill Preschool Framework
+                              <Award size={16} /> Apply 19-Skill Preschool Framework
                             </button>
                           </div>
                         )}

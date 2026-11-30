@@ -183,7 +183,7 @@ const TeacherDashboard: React.FC = () => {
           localStorage.setItem(`teacher_punch_${loggedUser?.id || 'today'}`, timeBadge);
           setLastPunchedTime(timeBadge);
 
-          alert(`✅ ATTENDANCE PUNCH SUCCESSFUL!\n\n👩‍🏫 Educator: ${teacherName}\n🎓 Assigned Class: ${assignedClass}\n📅 Date: ${finalDate}\n⏰ Exact Time: ${finalTime}\n📍 GPS Status: Validated within 200m School Geofence\n🟢 Status: PRESENT TODAY`);
+          alert(`✅ ATTENDANCE PUNCH SUCCESSFUL!\n\n👩‍🏫 Educator: ${teacherName}\n🎓 Assigned Class: ${assignedClass}\n📅 Date: ${finalDate}\n⏰ Exact Time: ${finalTime}\nGPS Status: Validated within 200m School Geofence\n🟢 Status: PRESENT TODAY`);
         } catch (err: any) {
           console.error(err);
           const errMsg = err?.response?.data?.message || err?.response?.data?.error || 'Self Attendance Recorded!';
@@ -608,7 +608,7 @@ const TeacherDashboard: React.FC = () => {
               }}
             >
               <ScanLine size={18} color={lastPunchedTime ? "#059669" : "#D97706"} /> 
-              {punching ? 'Verifying GPS...' : (lastPunchedTime ? `🟢 Punched: ${lastPunchedTime}` : '📍 Punch My Attendance')}
+              {punching ? 'Verifying GPS...' : (lastPunchedTime ? `🟢 Punched: ${lastPunchedTime}` : 'Punch My Attendance')}
             </button>
 
             {/* Quick Homework Button */}
@@ -1147,7 +1147,7 @@ const TeacherDashboard: React.FC = () => {
                           setHwDescription(tmpl.description);
                         }}
                       >
-                        <Sparkles size={12} color="#059669" />
+                        <CheckCircle2 size={12} color="#059669" />
                         {tmpl.title}
                       </button>
                     ))}

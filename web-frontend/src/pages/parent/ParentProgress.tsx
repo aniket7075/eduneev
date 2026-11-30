@@ -291,7 +291,7 @@ const ParentProgress: React.FC = () => {
             <div style={{ background: '#FEF3C7', padding: '1.25rem', borderRadius: '1.1rem', border: '1px solid #FDE68A' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ color: '#B45309', fontSize: '0.85rem', fontWeight: 700 }}>MILESTONES MASTERED</span>
-                <Sparkles color="#B45309" size={20} />
+                <Award color="#B45309" size={20} />
               </div>
               <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#B45309', marginTop: '0.35rem' }}>
                 {totalSkillsCount > 0 ? `${masteredSkillsCount} / ${totalSkillsCount} Skills` : '0 Skills'}
@@ -392,7 +392,7 @@ const ParentProgress: React.FC = () => {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', borderBottom: '1px solid #F1F5F9', paddingBottom: '0.75rem' }}>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0F172A', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Sparkles size={20} color="#4F46E5" />
+                    <Award size={20} color="#4F46E5" />
                     Early Childhood Holistic Milestone Matrix
                   </h3>
                   <p style={{ margin: '0.2rem 0 0 0', color: '#64748B', fontSize: '0.82rem' }}>
@@ -466,7 +466,7 @@ const ParentProgress: React.FC = () => {
                 </div>
               ) : (
                 <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#64748B' }}>
-                  <Sparkles size={36} color="#94A3B8" style={{ marginBottom: '0.5rem' }} />
+                  <Award size={36} color="#94A3B8" style={{ marginBottom: '0.5rem' }} />
                   <h4 style={{ margin: 0, color: '#334155', fontWeight: 700 }}>No Developmental Milestones Recorded</h4>
                   <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem' }}>Evaluations entered by the class teacher will appear here.</p>
                 </div>

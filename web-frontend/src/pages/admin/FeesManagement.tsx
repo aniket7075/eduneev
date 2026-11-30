@@ -1326,7 +1326,7 @@ const FeesManagement: React.FC = () => {
 
               {/* Branch Isolation Selector */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#F8FAFC', padding: '0.45rem 0.8rem', borderRadius: '0.75rem', border: '1px solid #CBD5E1' }}>
-                <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 800 }}>📍 BRANCH:</span>
+                <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 800 }}>BRANCH:</span>
                 <select 
                   value={selectedBranchFilter}
                   onChange={(e) => setSelectedBranchFilter(e.target.value)}

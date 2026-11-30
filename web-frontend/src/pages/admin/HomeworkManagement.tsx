@@ -649,7 +649,7 @@ return (
               {/* Preschool Template Suggestions Banner */}
               <div style={{ background: '#F8FAFC', padding: '0.85rem 1rem', borderRadius: '0.75rem', border: '1px solid #E2E8F0', marginBottom: '1.25rem' }}>
                 <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#4F46E5', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.4rem' }}>
-                  <Sparkles size={14} /> Quick Preschool Homework Templates:
+                  <BookOpen size={14} /> Quick Preschool Homework Templates:
                 </span>
                 <div style={{ display: 'flex', gap: '0.35rem', overflowX: 'auto', paddingBottom: '0.25rem' }} className="no-scrollbar">
                   {PRESCHOOL_HOMEWORK_TEMPLATES.map((tmpl, idx) => (

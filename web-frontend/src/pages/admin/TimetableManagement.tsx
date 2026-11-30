@@ -734,7 +734,7 @@ const TimetableManagement: React.FC = () => {
                   }}
                   title="Load standard preschool schedule"
                 >
-                  <Sparkles size={16} color="#4F46E5" /> Preschool Template
+                  <Calendar size={16} color="#4F46E5" /> Preschool Template
                 </button>
 
                 <button 
@@ -1175,7 +1175,7 @@ const TimetableManagement: React.FC = () => {
                         boxShadow: '0 4px 12px rgba(219, 39, 119, 0.3)'
                       }}
                     >
-                      <Sparkles size={18} /> ⚡ Load Preschool Routine ({selectedDay})
+                      <Calendar size={18} /> Load Preschool Routine ({selectedDay})
                     </button>
 
                     {selectedDay !== 'Monday' && weeklyMatrix['Monday']?.length > 0 && (
@@ -1408,7 +1408,7 @@ const TimetableManagement: React.FC = () => {
               <div className="modal-header" style={{ padding: '1.5rem', borderBottom: '1px solid #E2E8F0', background: 'linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%)' }}>
                 <div>
                   <h2 style={{ fontSize: '1.25rem', color: '#9D174D', margin: 0, display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 900 }}>
-                    <Sparkles size={20} color="#DB2777" /> Load EduNeev Preschool Routine
+                    <Calendar size={20} color="#DB2777" /> Load EduNeev Preschool Routine
                   </h2>
                   <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.82rem', color: '#831843' }}>
                     Instant prefill for <strong>{selectedGrade}</strong> based on EduNeev curriculum standards

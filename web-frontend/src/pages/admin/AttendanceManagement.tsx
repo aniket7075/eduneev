@@ -936,7 +936,7 @@ const AttendanceManagement: React.FC = () => {
           <div class="poster-card">
             <img src="/logopre.png" alt="EduNeev Kids Preschool" class="logo" />
             <h1>EDUNEEV KIDS PRESCHOOL</h1>
-            <div class="sub-title">📍 Official ${activeTargetSchool.name} Teacher Attendance QR</div>
+            <div class="sub-title">Official ${activeTargetSchool.name} Teacher Attendance QR</div>
 
             <div class="qr-container">
               <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(officeQrTargetUrl)}" alt="School QR Code" class="qr-img" />
@@ -1237,12 +1237,12 @@ const AttendanceManagement: React.FC = () => {
                   onClick={() => verifyGpsAndPunchStaff()}
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.55rem 1.1rem', borderRadius: '0.75rem', border: '1px solid #FCD34D', cursor: 'pointer', fontWeight: 800, transition: 'all 0.2s', background: '#FEF3C7', color: '#92400E', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', fontSize: '0.85rem' }}
                 >
-                  <ScanFace size={18} color="#D97706" /> 📍 Punch My Attendance (200m GPS)
+                  <ScanFace size={18} color="#D97706" /> Punch My Attendance (200m GPS)
                 </button>
               )}
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: 'white', padding: '0.45rem 0.9rem', borderRadius: '0.85rem', border: '1px solid #CBD5E1', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B' }}>📍 BRANCH:</span>
+                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B' }}>BRANCH:</span>
                 <select 
                   value={selectedBranch} 
                   onChange={(e) => setSelectedBranch(e.target.value)}
@@ -1278,7 +1278,7 @@ const AttendanceManagement: React.FC = () => {
                   }}
                   title="Configure Branch GPS Coordinates & Allowed Punch Radius"
                 >
-                  <MapPin size={16} color="#4F46E5" /> 📍 Set Attendance Radius
+                  <MapPin size={16} color="#4F46E5" /> Set Attendance Radius
                 </button>
               )}
             </div>
@@ -1426,7 +1426,7 @@ const AttendanceManagement: React.FC = () => {
                         style={{ background: '#ECFDF5', borderRadius: '1rem', padding: '2rem', border: '2px solid #A7F3D0', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', transition: 'transform 0.2s', boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.1)' }}
                       >
                         <ScanFace size={44} color="#10B981" />
-                        <span style={{ color: '#065F46', fontWeight: 900, fontSize: '1.2rem' }}>📍 200m GPS School Punch</span>
+                        <span style={{ color: '#065F46', fontWeight: 900, fontSize: '1.2rem' }}>200m GPS School Punch</span>
                         <span style={{ color: '#047857', fontSize: '0.85rem', fontWeight: 600 }}>Punches attendance within 200m of {activeTargetSchool.name}</span>
                       </button>
 
@@ -1444,7 +1444,7 @@ const AttendanceManagement: React.FC = () => {
                     <div className="glass-card" style={{ padding: '1.5rem', marginTop: '1.5rem', background: 'linear-gradient(135deg, #1E1B4B 0%, #312E81 100%)', color: 'white', borderRadius: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                       <div>
                         <span style={{ background: '#4F46E5', color: '#EEF2FF', padding: '0.2rem 0.6rem', borderRadius: '99px', fontSize: '0.75rem', fontWeight: 800 }}>
-                          📍 200M GPS GEOFENCING ACTIVE
+                          200M GPS GEOFENCING ACTIVE
                         </span>
                         <h3 style={{ margin: '0.5rem 0 0.2rem 0', fontSize: '1.4rem', fontWeight: 900, color: 'white' }}>
                           {activeTargetSchool.name} • 200M Geofence Attendance
@@ -1465,7 +1465,7 @@ const AttendanceManagement: React.FC = () => {
                           onClick={() => verifyGpsAndPunchStaff()}
                           style={{ background: '#10B981', color: 'white', padding: '0.75rem 1.25rem', borderRadius: '0.75rem', border: 'none', cursor: 'pointer', fontWeight: 800, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem', boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.4)' }}
                         >
-                          <ScanFace size={20} /> 📍 Punch Attendance (200m)
+                          <ScanFace size={20} /> Punch Attendance (200m)
                         </button>
                       </div>
                     </div>
@@ -1994,7 +1994,7 @@ const AttendanceManagement: React.FC = () => {
                           <div>
                             <div style={{ fontWeight: 800, color: '#1E293B', fontSize: '1rem' }}>{staff.first_name} {staff.last_name}</div>
                             <div style={{ fontWeight: 600, color: '#6366F1', fontSize: '0.8rem' }}>{staff.designation || staff.role || 'Teacher'}</div>
-                            <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 700, marginTop: '2px' }}>📍 {teacherBranch}</div>
+                            <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 700, marginTop: '2px' }}>{teacherBranch}</div>
                           </div>
                         </div>
                         
@@ -2710,7 +2710,7 @@ const AttendanceManagement: React.FC = () => {
                     }}
                   >
                     <LocateFixed size={18} />
-                    {fetchingGps ? '📡 Fetching Precise Device GPS...' : '📍 Fetch Current Location Now'}
+                    {fetchingGps ? '📡 Fetching Precise Device GPS...' : 'Fetch Current Location Now'}
                   </button>
                 </div>
 

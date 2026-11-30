@@ -225,7 +225,7 @@ const CalendarEventsManagement: React.FC = () => {
       case 'Activity': 
         return <span className="role-badge" style={{ background: '#D1FAE5', color: '#059669', fontWeight: 800 }}>🎨 Activity</span>;
       default: 
-        return <span className="role-badge" style={{ background: '#DBEAFE', color: '#2563EB', fontWeight: 800 }}>📌 {type || 'Event'}</span>;
+        return <span className="role-badge" style={{ background: '#DBEAFE', color: '#2563EB', fontWeight: 800 }}>{type || 'Event'}</span>;
     }
   };
 
@@ -623,7 +623,7 @@ const CalendarEventsManagement: React.FC = () => {
                     onChange={e => setFormData({...formData, type: e.target.value as any})}
                     style={{ fontWeight: 700 }}
                   >
-                    <option value="Event">📌 General School Event</option>
+                    <option value="Event">General School Event</option>
                     <option value="Festival">🪔 Indian Festival</option>
                     <option value="Govt Holiday">🏛️ Govt / Public Holiday</option>
                     <option value="Vacation">🎒 School Vacation Break</option>

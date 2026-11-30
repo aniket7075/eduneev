@@ -111,7 +111,7 @@ const PublicEnquiryPage: React.FC = () => {
             fontWeight: 800,
             marginTop: '0.75rem'
           }}>
-            <Sparkles size={14} /> Academic Year 2026 - 2027 Admissions Open!
+            <GraduationCap size={14} /> Academic Year 2026 - 2027 Admissions Open!
           </div>
         </div>
 

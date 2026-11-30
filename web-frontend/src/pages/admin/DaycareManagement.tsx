@@ -548,7 +548,7 @@ const DaycareManagement: React.FC = () => {
               onClick={() => { setFormData(emptyForm()); setIsAddModalOpen(true); }}
               style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: '#F59E0B', border: 'none', padding: '0.6rem 1.1rem', borderRadius: '0.75rem', fontWeight: 800 }}
             >
-              <Sparkles size={18} /> + Log Daily Care Note
+              <Plus size={18} /> Log Daily Care Note
             </button>
           </div>
         </header>

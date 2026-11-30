@@ -915,7 +915,7 @@ const FranchiseManagement: React.FC = () => {
                       return (
                         <tr key={p.id}>
                           <td>
-                            <div style={{ fontWeight: 800, color: '#0F172A' }}>📍 {branchName}</div>
+                            <div style={{ fontWeight: 800, color: '#0F172A' }}>{branchName}</div>
                             <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Ref: {p.id}</div>
                           </td>
                           <td>

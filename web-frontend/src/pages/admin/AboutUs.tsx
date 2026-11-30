@@ -52,7 +52,7 @@ const AboutUs: React.FC = () => {
     {
       title: 'Play to Learn',
       description: 'Activity-based experiential learning with international quality educational toys and multisensory learning aids.',
-      icon: Sparkles,
+      icon: Award,
       color: '#D97706',
       bg: '#FEF3C7',
       border: '#FDE68A'
@@ -221,7 +221,7 @@ const AboutUs: React.FC = () => {
 
         {/* 4 Core Pillars Section */}
         <h2 style={{ fontSize: '1.4rem', color: '#1E293B', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Sparkles size={22} color="#D97706" />
+          <Award size={22} color="#D97706" />
           Our Core Educational Pillars
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>

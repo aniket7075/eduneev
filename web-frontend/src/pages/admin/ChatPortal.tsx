@@ -1172,7 +1172,7 @@ const ChatPortal: React.FC = () => {
                     <button type="button" onClick={() => insertQuickTemplate('📝 [CLASS NOTE] ')} style={{ background: 'white', border: '1px solid #CBD5E1', borderRadius: '12px', padding: '3px 8px', fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', color: '#334155' }}>
                       <FileText size={13} color="#0D9488" /> Daily Note
                     </button>
-                    <button type="button" onClick={() => insertQuickTemplate('📌 [ANNOUNCEMENT] ')} style={{ background: 'white', border: '1px solid #CBD5E1', borderRadius: '12px', padding: '3px 8px', fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', color: '#334155' }}>
+                    <button type="button" onClick={() => insertQuickTemplate('[ANNOUNCEMENT] ')} style={{ background: 'white', border: '1px solid #CBD5E1', borderRadius: '12px', padding: '3px 8px', fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', color: '#334155' }}>
                       <BellRing size={13} color="#EA580C" /> Announcement
                     </button>
                   </div>
