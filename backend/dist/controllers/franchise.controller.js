@@ -14,6 +14,7 @@ const database_1 = require("../config/database");
 const auth_middleware_1 = require("../middlewares/auth.middleware");
 // ─── GET ALL BRANCHES (super_admin view or single branch view) ──────────────────────────────
 const getAllBranches = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    var _a, _b, _c;
     try {
         const isSuper = (0, auth_middleware_1.isSuperAdminUser)(req);
         const userSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req);
@@ -29,13 +30,29 @@ const getAllBranches = (req, res) => __awaiter(void 0, void 0, void 0, function*
         }
         let whereClause = '';
         const params = [];
-        if (!isSuper && userSchoolId) {
-            whereClause = 'WHERE s.id = $1';
-            params.push(userSchoolId);
+        let resolvedSchoolId = userSchoolId;
+        if (!isSuper && !resolvedSchoolId && ((_a = req.user) === null || _a === void 0 ? void 0 : _a.id)) {
+            const uRes = yield database_1.pool.query('SELECT school_id FROM users WHERE id = $1', [req.user.id]);
+            resolvedSchoolId = (_b = uRes.rows[0]) === null || _b === void 0 ? void 0 : _b.school_id;
         }
-        else if (!isSuper) {
-            res.status(200).json({ data: [] });
-            return;
+        if (!isSuper && !resolvedSchoolId && ((_c = req.user) === null || _c === void 0 ? void 0 : _c.email)) {
+            const emailLower = req.user.email.toLowerCase();
+            let branchMatch = '';
+            if (emailLower.includes('chikhali'))
+                branchMatch = '%chikhali%';
+            else if (emailLower.includes('dudulgaon'))
+                branchMatch = '%dudulgaon%';
+            else if (emailLower.includes('chinchwad'))
+                branchMatch = '%chinchwad%';
+            if (branchMatch) {
+                const scRes = yield database_1.pool.query('SELECT id FROM schools WHERE LOWER(name) LIKE $1 LIMIT 1', [branchMatch]);
+                if (scRes.rows.length > 0)
+                    resolvedSchoolId = scRes.rows[0].id;
+            }
+        }
+        if (!isSuper && resolvedSchoolId) {
+            whereClause = 'WHERE s.id = $1';
+            params.push(resolvedSchoolId);
         }
         const result = yield database_1.pool.query(`
       SELECT s.*,
@@ -145,11 +162,42 @@ const createBranch = (req, res) => __awaiter(void 0, void 0, void 0, function* (
 exports.createBranch = createBranch;
 // ─── UPDATE BRANCH ────────────────────────────────────────────────────────────
 const updateBranch = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    var _a, _b, _c;
     const client = yield database_1.pool.connect();
     try {
         const { id } = req.params;
         const { name, address, city, state, zip_code, contact_email, contact_phone, royalty_percentage, franchise_start_date, contract_end_date, brand_name, latitude, longitude, geofence_radius } = req.body;
+        const isSuper = (0, auth_middleware_1.isSuperAdminUser)(req);
+        let tenantSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req);
+        if (!isSuper) {
+            if (!tenantSchoolId && ((_a = req.user) === null || _a === void 0 ? void 0 : _a.id)) {
+                const uRes = yield client.query('SELECT school_id FROM users WHERE id = $1', [req.user.id]);
+                tenantSchoolId = (_b = uRes.rows[0]) === null || _b === void 0 ? void 0 : _b.school_id;
+            }
+            if (!tenantSchoolId && ((_c = req.user) === null || _c === void 0 ? void 0 : _c.email)) {
+                const emailLower = req.user.email.toLowerCase();
+                let branchMatch = '';
+                if (emailLower.includes('chikhali'))
+                    branchMatch = '%chikhali%';
+                else if (emailLower.includes('dudulgaon'))
+                    branchMatch = '%dudulgaon%';
+                else if (emailLower.includes('chinchwad'))
+                    branchMatch = '%chinchwad%';
+                if (branchMatch) {
+                    const scRes = yield client.query('SELECT id FROM schools WHERE LOWER(name) LIKE $1 LIMIT 1', [branchMatch]);
+                    if (scRes.rows.length > 0)
+                        tenantSchoolId = scRes.rows[0].id;
+                }
+            }
+            if (tenantSchoolId && String(tenantSchoolId) !== String(id)) {
+                res.status(403).json({ error: 'Access denied: You can only edit your own franchise branch.' });
+                return;
+            }
+        }
         yield client.query('BEGIN');
+        const parsedLat = latitude !== undefined && latitude !== '' && latitude !== null ? parseFloat(latitude) : null;
+        const parsedLng = longitude !== undefined && longitude !== '' && longitude !== null ? parseFloat(longitude) : null;
+        const parsedRadius = geofence_radius !== undefined && geofence_radius !== '' && geofence_radius !== null ? parseInt(geofence_radius, 10) : null;
         const schoolRes = yield client.query(`UPDATE schools SET
          name            = COALESCE($1, name),
          address         = COALESCE($2, address),
@@ -163,22 +211,22 @@ const updateBranch = (req, res) => __awaiter(void 0, void 0, void 0, function* (
          geofence_radius = COALESCE($10, geofence_radius),
          updated_at      = CURRENT_TIMESTAMP
        WHERE id = $11 RETURNING *`, [name, address, city, state, zip_code, contact_email, contact_phone,
-            latitude !== undefined ? latitude : null,
-            longitude !== undefined ? longitude : null,
-            geofence_radius !== undefined ? geofence_radius : null,
+            parsedLat, parsedLng, parsedRadius,
             id]);
         if (schoolRes.rows.length === 0) {
             throw new Error('Branch not found');
         }
-        yield client.query(`UPDATE franchise_settings SET
-         royalty_percentage   = COALESCE($1, royalty_percentage),
-         franchise_start_date = COALESCE($2, franchise_start_date),
-         contract_end_date    = COALESCE($3, contract_end_date),
-         brand_name           = COALESCE($4, brand_name),
-         updated_at           = CURRENT_TIMESTAMP
-       WHERE school_id = $5`, [royalty_percentage, franchise_start_date, contract_end_date, brand_name, id]);
+        if (isSuper) {
+            yield client.query(`UPDATE franchise_settings SET
+           royalty_percentage   = COALESCE($1, royalty_percentage),
+           franchise_start_date = COALESCE($2, franchise_start_date),
+           contract_end_date    = COALESCE($3, contract_end_date),
+           brand_name           = COALESCE($4, brand_name),
+           updated_at           = CURRENT_TIMESTAMP
+         WHERE school_id = $5`, [royalty_percentage, franchise_start_date, contract_end_date, brand_name, id]);
+        }
         yield client.query('COMMIT');
-        res.status(200).json({ message: 'Branch updated', data: schoolRes.rows[0] });
+        res.status(200).json({ message: 'Branch updated successfully', data: schoolRes.rows[0] });
     }
     catch (error) {
         yield client.query('ROLLBACK');
@@ -209,14 +257,36 @@ const deleteBranch = (req, res) => __awaiter(void 0, void 0, void 0, function* (
 exports.deleteBranch = deleteBranch;
 // ─── UPDATE BRANCH GEOFENCE & LOCATION ───────────────────────────────────────
 const updateBranchGeofence = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    var _a, _b, _c;
     try {
         const { id } = req.params;
         const { latitude, longitude, geofence_radius } = req.body;
         const isSuper = (0, auth_middleware_1.isSuperAdminUser)(req);
-        const tenantSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req);
-        if (!isSuper && tenantSchoolId && String(tenantSchoolId) !== String(id)) {
-            res.status(403).json({ error: 'Access denied: You can only configure geofence for your own branch.' });
-            return;
+        let tenantSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req);
+        if (!isSuper) {
+            if (!tenantSchoolId && ((_a = req.user) === null || _a === void 0 ? void 0 : _a.id)) {
+                const uRes = yield database_1.pool.query('SELECT school_id FROM users WHERE id = $1', [req.user.id]);
+                tenantSchoolId = (_b = uRes.rows[0]) === null || _b === void 0 ? void 0 : _b.school_id;
+            }
+            if (!tenantSchoolId && ((_c = req.user) === null || _c === void 0 ? void 0 : _c.email)) {
+                const emailLower = req.user.email.toLowerCase();
+                let branchMatch = '';
+                if (emailLower.includes('chikhali'))
+                    branchMatch = '%chikhali%';
+                else if (emailLower.includes('dudulgaon'))
+                    branchMatch = '%dudulgaon%';
+                else if (emailLower.includes('chinchwad'))
+                    branchMatch = '%chinchwad%';
+                if (branchMatch) {
+                    const scRes = yield database_1.pool.query('SELECT id FROM schools WHERE LOWER(name) LIKE $1 LIMIT 1', [branchMatch]);
+                    if (scRes.rows.length > 0)
+                        tenantSchoolId = scRes.rows[0].id;
+                }
+            }
+            if (tenantSchoolId && String(tenantSchoolId) !== String(id)) {
+                res.status(403).json({ error: 'Access denied: You can only configure geofence for your own branch.' });
+                return;
+            }
         }
         if (latitude === undefined || longitude === undefined || latitude === null || longitude === null) {
             res.status(400).json({ error: 'Latitude and Longitude are required' });

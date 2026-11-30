@@ -39,23 +39,34 @@ const StoryFeed: React.FC = () => {
         apiClient.get('/gallery').catch(() => ({ data: { data: [] } })),
       ]);
 
-      const noticesList = (noticesRes.data?.data || noticesRes.data || []).map((n: any) => ({
-        id: `notice_${n.id}`,
-        type: 'Notice 📢',
-        authorName: n.created_by_name || n.author || 'School Management',
-        authorAvatar: 'S',
-        title: n.title,
-        content: n.content,
-        timeAgo: new Date(n.created_at || n.date || Date.now()).toLocaleDateString(),
-        views: 0,
-        likes: 12,
-      }));
+      const noticesList = (noticesRes.data?.data || noticesRes.data || [])
+        .filter((n: any) => {
+          const t = (n.title || '').toLowerCase();
+          const c = (n.content || '').toLowerCase();
+          const aud = (n.audience || '').toLowerCase();
+          // Strictly exclude private individual student fee notices or overdue reminders
+          if (aud.startsWith('student:') || t.includes('fee') || c.includes('fee overdue') || c.includes('pending dues')) {
+            return false;
+          }
+          return true;
+        })
+        .map((n: any) => ({
+          id: `notice_${n.id}`,
+          type: 'Notice',
+          authorName: n.created_by_name || n.author || 'School Management',
+          authorAvatar: 'S',
+          title: n.title,
+          content: n.content,
+          timeAgo: new Date(n.created_at || n.date || Date.now()).toLocaleDateString(),
+          views: 0,
+          likes: 12,
+        }));
 
       const galleryList = (galleryRes.data?.data || galleryRes.data || []).map((g: any) => {
         const rawUrl = g.cover_image_url || g.coverUrl;
         return {
           id: `gallery_${g.id}`,
-          type: 'Album 📷',
+          type: 'Album',
           authorName: g.created_by_name || g.author || 'School Staff',
           authorAvatar: 'A',
           title: g.title,

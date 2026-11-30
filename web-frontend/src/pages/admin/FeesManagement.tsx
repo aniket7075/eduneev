@@ -1610,7 +1610,7 @@ const FeesManagement: React.FC = () => {
                     <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '0.85rem', borderRadius: '0.75rem', marginBottom: '1.25rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
                         <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#334155' }}>
-                          ⚡ OFFICIAL {effectiveGrade.toUpperCase()} PRESETS:
+                          OFFICIAL {effectiveGrade.toUpperCase()} PRESETS:
                         </span>
                         <span style={{ fontSize: '0.72rem', color: '#6366F1', fontWeight: 700 }}>
                           Click to auto-fill rate &amp; due date
@@ -1627,7 +1627,7 @@ const FeesManagement: React.FC = () => {
                             padding: '5px 12px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 900, cursor: 'pointer', boxShadow: '0 1px 3px rgba(79,70,229,0.2)'
                           }}
                         >
-                          🌟 All 4 Installments Package (₹{currentRates.installmentsStd.toLocaleString('en-IN')})
+                          All 4 Installments Package (₹{currentRates.installmentsStd.toLocaleString('en-IN')})
                         </button>
                         <button
                           type="button"
@@ -2153,7 +2153,7 @@ const FeesManagement: React.FC = () => {
                           cursor: 'pointer'
                         }}
                       >
-                        ⚡ Pay Entire Remaining Balance (₹{parseFloat(selectedStudentFee.balance || '0').toLocaleString('en-IN')}) {selectedMilestoneId === 'ALL' ? '✓ Selected' : ''}
+                        Pay Entire Remaining Balance (₹{parseFloat(selectedStudentFee.balance || '0').toLocaleString('en-IN')}) {selectedMilestoneId === 'ALL' ? '✓ Selected' : ''}
                       </button>
                     </div>
                   </div>
@@ -2811,7 +2811,7 @@ const FeesManagement: React.FC = () => {
                       ) : (
                         <tr>
                           <td colSpan={9} style={{ textAlign: 'center', padding: '2rem', color: '#64748B', fontWeight: 700 }}>
-                            🎉 Great news! No students with pending fees found for the selected criteria.
+                            Great news! No students with pending fees found for the selected criteria.
                           </td>
                         </tr>
                       )}

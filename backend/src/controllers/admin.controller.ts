@@ -22,6 +22,7 @@ export const getAllStaff = async (req: AuthRequest, res: Response): Promise<void
   try {
     const tenantSchoolId = getTenantSchoolId(req);
     const isSuper = isSuperAdminUser(req);
+    const { exclude_admins, role, branch, school_id } = req.query;
 
     let query = `
       SELECT u.id, u.email, u.first_name, u.last_name, u.role, u.is_active, u.department, u.designation, u.phone_number, u.profile_picture_url, NULL AS allowed_screens,
@@ -51,13 +52,28 @@ export const getAllStaff = async (req: AuthRequest, res: Response): Promise<void
     `;
     const params: any[] = [];
 
-    if (tenantSchoolId) {
-      query += ` AND (u.school_id = $1 OR sp.school_id = $1 OR us.school_id = $1)`;
-      params.push(tenantSchoolId);
+    // Filter out administrators if requested (e.g. for teacher attendance punching)
+    if (exclude_admins === 'true' || exclude_admins === '1') {
+      query += ` AND u.role::text IN ('teacher', 'non_teaching_staff')`;
+    } else if (role === 'admins' || role === 'branch_admin' || role === 'admin') {
+      query += ` AND u.role::text IN ('school_admin', 'super_admin')`;
+    } else if (role && typeof role === 'string' && role !== 'All') {
+      params.push(role.toLowerCase());
+      query += ` AND LOWER(u.role::text) = $${params.length}`;
+    }
+
+    const effectiveSchoolId = school_id || tenantSchoolId;
+    if (effectiveSchoolId) {
+      params.push(effectiveSchoolId);
+      query += ` AND (u.school_id = $${params.length} OR sp.school_id = $${params.length} OR us.school_id = $${params.length})`;
     } else if (!isSuper) {
-      // Non-super-admin without school_id should get empty list rather than leaking all
       res.json([]);
       return;
+    }
+
+    if (branch && typeof branch === 'string' && branch !== 'All') {
+      params.push(`%${branch.toLowerCase().replace(' branch', '').trim()}%`);
+      query += ` AND LOWER(COALESCE(s.name, s2.name, s3.name, u.email)) LIKE $${params.length}`;
     }
 
     query += ' ORDER BY u.first_name ASC';

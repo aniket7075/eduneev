@@ -249,7 +249,7 @@ const CalendarEventsManagement: React.FC = () => {
         start_date: formData.start_date,
         end_date: formData.end_date || undefined,
         type: formData.type,
-        icon: formData.type === 'Festival' ? '🪔' : formData.type === 'Govt Holiday' ? '🏛️' : formData.type === 'Vacation' ? '🎒' : '📌',
+        icon: formData.type === 'Festival' ? 'Fest' : formData.type === 'Govt Holiday' ? 'Govt' : formData.type === 'Vacation' ? 'Vac' : 'Event',
         isCustom: true
       };
 

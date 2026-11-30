@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Building2, X, CheckCircle2 } from 'lucide-react';
+import { Phone, Building2, X, CheckCircle2, Heart, Palette, GraduationCap, Video, Smile, Bus, Waves, ShieldCheck, Send, FileText } from 'lucide-react';
 import apiClient from '../api/client';
 import './LandingPage.css';
 
@@ -121,33 +121,37 @@ const LandingPage: React.FC = () => {
       <section id="about" style={{ background: '#FFFBEB', padding: '2rem 1rem', borderTop: '3px dashed #FCD34D', borderBottom: '3px dashed #FCD34D' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
           <span style={{ background: '#FEF3C7', color: '#D97706', padding: '0.4rem 1rem', borderRadius: '99px', fontWeight: 800, fontSize: '0.85rem' }}>
-            🎉 ADMISSIONS OPEN FOR 2025 - 2026
+            ADMISSIONS OPEN FOR 2026 - 2027
           </span>
           <h2 style={{ fontSize: '2rem', color: '#78350F', marginTop: '0.75rem', marginBottom: '1rem' }}>
             Playgroup • Nursery • LKG • UKG & Day Care
           </h2>
-          <button onClick={openEnquiryModal} className="btn-kid btn-primary-kid" style={{ background: '#D97706', marginBottom: '1.5rem' }}>
-            Fill Online Admission Enquiry Form 📝
+          <button onClick={openEnquiryModal} className="btn-kid btn-primary-kid" style={{ background: '#D97706', marginBottom: '1.5rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+            <FileText size={18} />
+            <span>Fill Online Admission Enquiry Form</span>
           </button>
           
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', textAlign: 'left' }}>
             {[
-              { title: 'Loving & Caring Environment', icon: '❤️', bg: '#FEE2E2', color: '#991B1B' },
-              { title: 'Child Friendly Infrastructure', icon: '🎨', bg: '#FEF3C7', color: '#92400E' },
-              { title: 'Well Trained Teachers & Staff', icon: '👩‍🏫', bg: '#E0E7FF', color: '#3730A3' },
-              { title: 'Highly Secured Classrooms with CCTV', icon: '📹', bg: '#FCE7F3', color: '#9D174D' },
-              { title: 'Spacious Indoor & Outdoor Play Area', icon: '🛝', bg: '#D1FAE5', color: '#065F46' },
-              { title: 'Splash Pool & Modern Teaching Aids', icon: '🌊', bg: '#CFFAFE', color: '#155E75' },
-              { title: 'Disinfected Toilets & Washrooms', icon: '✨', bg: '#F3E8FF', color: '#6B21A8' },
-              { title: 'Transport Facility Available', icon: '🚌', bg: '#FEF9C3', color: '#854D0E' },
-            ].map((item, idx) => (
-              <div key={idx} style={{ background: 'white', padding: '1rem', borderRadius: '1rem', boxShadow: '0 2px 8px rgba(0,0,0,0.05)', display: 'flex', alignItems: 'center', gap: '0.75rem', border: '1px solid #FDE68A' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: item.bg, color: item.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.25rem' }}>
-                  {item.icon}
+              { title: 'Loving & Caring Environment', Icon: Heart, bg: '#FEE2E2', color: '#DC2626' },
+              { title: 'Child Friendly Infrastructure', Icon: Palette, bg: '#FEF3C7', color: '#D97706' },
+              { title: 'Well Trained Teachers & Staff', Icon: GraduationCap, bg: '#EEF2FF', color: '#4F46E5' },
+              { title: 'Highly Secured Classrooms with CCTV', Icon: Video, bg: '#FCE7F3', color: '#DB2777' },
+              { title: 'Spacious Indoor & Outdoor Play Area', Icon: Smile, bg: '#ECFDF5', color: '#059669' },
+              { title: 'Splash Pool & Modern Teaching Aids', Icon: Waves, bg: '#CFFAFE', color: '#0891B2' },
+              { title: 'Disinfected Toilets & Washrooms', Icon: ShieldCheck, bg: '#F3E8FF', color: '#7C3AED' },
+              { title: 'Transport Facility Available', Icon: Bus, bg: '#FEF9C3', color: '#CA8A04' },
+            ].map((item, idx) => {
+              const IconComp = item.Icon;
+              return (
+                <div key={idx} style={{ background: 'white', padding: '1rem', borderRadius: '1rem', boxShadow: '0 2px 8px rgba(0,0,0,0.05)', display: 'flex', alignItems: 'center', gap: '0.75rem', border: '1px solid #FDE68A' }}>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: item.bg, color: item.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <IconComp size={20} />
+                  </div>
+                  <span style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.95rem' }}>{item.title}</span>
                 </div>
-                <span style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.95rem' }}>{item.title}</span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -181,10 +185,10 @@ const LandingPage: React.FC = () => {
             <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 700, display: 'block' }}>CONTACT</span>
-                <a href="tel:9889883033" style={{ fontSize: '1.1rem', fontWeight: 900, color: '#2563EB' }}>📞 988 988 3033</a>
+                <a href="tel:9889883033" style={{ fontSize: '1.1rem', fontWeight: 900, color: '#2563EB', textDecoration: 'none' }}>+91 988 988 3033</a>
               </div>
               <button onClick={openEnquiryModal} style={{ background: '#EFF6FF', color: '#2563EB', border: 'none', padding: '0.5rem 1rem', borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}>
-                Enquire 📝
+                Enquire Now
               </button>
             </div>
           </div>
@@ -203,10 +207,10 @@ const LandingPage: React.FC = () => {
             <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 700, display: 'block' }}>CONTACT</span>
-                <a href="tel:9970841748" style={{ fontSize: '1.1rem', fontWeight: 900, color: '#D97706' }}>📞 9970 841 748</a>
+                <a href="tel:9970841748" style={{ fontSize: '1.1rem', fontWeight: 900, color: '#D97706', textDecoration: 'none' }}>+91 9970 841 748</a>
               </div>
               <button onClick={openEnquiryModal} style={{ background: '#FFFBEB', color: '#D97706', border: 'none', padding: '0.5rem 1rem', borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}>
-                Enquire 📝
+                Enquire Now
               </button>
             </div>
           </div>
@@ -225,10 +229,10 @@ const LandingPage: React.FC = () => {
             <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 700, display: 'block' }}>CONTACT</span>
-                <a href="tel:9960893010" style={{ fontSize: '1.1rem', fontWeight: 900, color: '#059669' }}>📞 9960 893 010</a>
+                <a href="tel:9960893010" style={{ fontSize: '1.1rem', fontWeight: 900, color: '#059669', textDecoration: 'none' }}>+91 9960 893 010</a>
               </div>
               <button onClick={openEnquiryModal} style={{ background: '#ECFDF5', color: '#059669', border: 'none', padding: '0.5rem 1rem', borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}>
-                Enquire 📝
+                Enquire Now
               </button>
             </div>
           </div>
@@ -362,7 +366,7 @@ const LandingPage: React.FC = () => {
                 <div style={{ width: '70px', height: '70px', background: '#D1FAE5', color: '#059669', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
                   <CheckCircle2 size={42} />
                 </div>
-                <h2 style={{ fontSize: '1.75rem', color: '#0F172A', marginBottom: '0.75rem', fontWeight: 900 }}>Enquiry Submitted! 🎉</h2>
+                <h2 style={{ fontSize: '1.75rem', color: '#0F172A', marginBottom: '0.75rem', fontWeight: 900 }}>Enquiry Submitted Successfully!</h2>
                 <p style={{ color: '#475569', fontSize: '1.05rem', lineHeight: '1.6', marginBottom: '1.5rem' }}>
                   Thank you! We have received your admission enquiry for <strong>{enquiryForm.child_name}</strong>. Our EduNeev Kids admissions team will get in touch with you shortly.
                 </p>
@@ -480,7 +484,8 @@ const LandingPage: React.FC = () => {
                     className="btn-kid btn-primary-kid"
                     style={{ marginTop: '0.5rem', padding: '0.85rem', fontSize: '1.05rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
                   >
-                    {submitting ? 'Submitting...' : 'Submit Admission Enquiry 🚀'}
+                    <Send size={18} />
+                    <span>{submitting ? 'Submitting...' : 'Submit Admission Enquiry'}</span>
                   </button>
 
                 </form>

@@ -21,12 +21,28 @@ export const getAllBranches = async (req: AuthRequest, res: Response): Promise<v
 
     let whereClause = '';
     const params: any[] = [];
-    if (!isSuper && userSchoolId) {
+    let resolvedSchoolId = userSchoolId;
+
+    if (!isSuper && !resolvedSchoolId && req.user?.id) {
+      const uRes = await pool.query('SELECT school_id FROM users WHERE id = $1', [req.user.id]);
+      resolvedSchoolId = uRes.rows[0]?.school_id;
+    }
+
+    if (!isSuper && !resolvedSchoolId && req.user?.email) {
+      const emailLower = req.user.email.toLowerCase();
+      let branchMatch = '';
+      if (emailLower.includes('chikhali')) branchMatch = '%chikhali%';
+      else if (emailLower.includes('dudulgaon')) branchMatch = '%dudulgaon%';
+      else if (emailLower.includes('chinchwad')) branchMatch = '%chinchwad%';
+      if (branchMatch) {
+        const scRes = await pool.query('SELECT id FROM schools WHERE LOWER(name) LIKE $1 LIMIT 1', [branchMatch]);
+        if (scRes.rows.length > 0) resolvedSchoolId = scRes.rows[0].id;
+      }
+    }
+
+    if (!isSuper && resolvedSchoolId) {
       whereClause = 'WHERE s.id = $1';
-      params.push(userSchoolId);
-    } else if (!isSuper) {
-      res.status(200).json({ data: [] });
-      return;
+      params.push(resolvedSchoolId);
     }
 
     const result = await pool.query(`
@@ -165,7 +181,36 @@ export const updateBranch = async (req: AuthRequest, res: Response): Promise<voi
       latitude, longitude, geofence_radius
     } = req.body;
 
+    const isSuper = isSuperAdminUser(req);
+    let tenantSchoolId = getTenantSchoolId(req);
+
+    if (!isSuper) {
+      if (!tenantSchoolId && req.user?.id) {
+        const uRes = await client.query('SELECT school_id FROM users WHERE id = $1', [req.user.id]);
+        tenantSchoolId = uRes.rows[0]?.school_id;
+      }
+      if (!tenantSchoolId && req.user?.email) {
+        const emailLower = req.user.email.toLowerCase();
+        let branchMatch = '';
+        if (emailLower.includes('chikhali')) branchMatch = '%chikhali%';
+        else if (emailLower.includes('dudulgaon')) branchMatch = '%dudulgaon%';
+        else if (emailLower.includes('chinchwad')) branchMatch = '%chinchwad%';
+        if (branchMatch) {
+          const scRes = await client.query('SELECT id FROM schools WHERE LOWER(name) LIKE $1 LIMIT 1', [branchMatch]);
+          if (scRes.rows.length > 0) tenantSchoolId = scRes.rows[0].id;
+        }
+      }
+      if (tenantSchoolId && String(tenantSchoolId) !== String(id)) {
+        res.status(403).json({ error: 'Access denied: You can only edit your own franchise branch.' });
+        return;
+      }
+    }
+
     await client.query('BEGIN');
+
+    const parsedLat = latitude !== undefined && latitude !== '' && latitude !== null ? parseFloat(latitude) : null;
+    const parsedLng = longitude !== undefined && longitude !== '' && longitude !== null ? parseFloat(longitude) : null;
+    const parsedRadius = geofence_radius !== undefined && geofence_radius !== '' && geofence_radius !== null ? parseInt(geofence_radius, 10) : null;
 
     const schoolRes = await client.query(
       `UPDATE schools SET
@@ -182,27 +227,27 @@ export const updateBranch = async (req: AuthRequest, res: Response): Promise<voi
          updated_at      = CURRENT_TIMESTAMP
        WHERE id = $11 RETURNING *`,
       [name, address, city, state, zip_code, contact_email, contact_phone,
-       latitude !== undefined ? latitude : null,
-       longitude !== undefined ? longitude : null,
-       geofence_radius !== undefined ? geofence_radius : null,
+       parsedLat, parsedLng, parsedRadius,
        id]
     );
 
     if (schoolRes.rows.length === 0) { throw new Error('Branch not found'); }
 
-    await client.query(
-      `UPDATE franchise_settings SET
-         royalty_percentage   = COALESCE($1, royalty_percentage),
-         franchise_start_date = COALESCE($2, franchise_start_date),
-         contract_end_date    = COALESCE($3, contract_end_date),
-         brand_name           = COALESCE($4, brand_name),
-         updated_at           = CURRENT_TIMESTAMP
-       WHERE school_id = $5`,
-      [royalty_percentage, franchise_start_date, contract_end_date, brand_name, id]
-    );
+    if (isSuper) {
+      await client.query(
+        `UPDATE franchise_settings SET
+           royalty_percentage   = COALESCE($1, royalty_percentage),
+           franchise_start_date = COALESCE($2, franchise_start_date),
+           contract_end_date    = COALESCE($3, contract_end_date),
+           brand_name           = COALESCE($4, brand_name),
+           updated_at           = CURRENT_TIMESTAMP
+         WHERE school_id = $5`,
+        [royalty_percentage, franchise_start_date, contract_end_date, brand_name, id]
+      );
+    }
 
     await client.query('COMMIT');
-    res.status(200).json({ message: 'Branch updated', data: schoolRes.rows[0] });
+    res.status(200).json({ message: 'Branch updated successfully', data: schoolRes.rows[0] });
   } catch (error) {
     await client.query('ROLLBACK');
     console.error('Update branch error:', error);
@@ -231,11 +276,28 @@ export const updateBranchGeofence = async (req: AuthRequest, res: Response): Pro
     const { id } = req.params;
     const { latitude, longitude, geofence_radius } = req.body;
     const isSuper = isSuperAdminUser(req);
-    const tenantSchoolId = getTenantSchoolId(req);
+    let tenantSchoolId = getTenantSchoolId(req);
 
-    if (!isSuper && tenantSchoolId && String(tenantSchoolId) !== String(id)) {
-      res.status(403).json({ error: 'Access denied: You can only configure geofence for your own branch.' });
-      return;
+    if (!isSuper) {
+      if (!tenantSchoolId && req.user?.id) {
+        const uRes = await pool.query('SELECT school_id FROM users WHERE id = $1', [req.user.id]);
+        tenantSchoolId = uRes.rows[0]?.school_id;
+      }
+      if (!tenantSchoolId && req.user?.email) {
+        const emailLower = req.user.email.toLowerCase();
+        let branchMatch = '';
+        if (emailLower.includes('chikhali')) branchMatch = '%chikhali%';
+        else if (emailLower.includes('dudulgaon')) branchMatch = '%dudulgaon%';
+        else if (emailLower.includes('chinchwad')) branchMatch = '%chinchwad%';
+        if (branchMatch) {
+          const scRes = await pool.query('SELECT id FROM schools WHERE LOWER(name) LIKE $1 LIMIT 1', [branchMatch]);
+          if (scRes.rows.length > 0) tenantSchoolId = scRes.rows[0].id;
+        }
+      }
+      if (tenantSchoolId && String(tenantSchoolId) !== String(id)) {
+        res.status(403).json({ error: 'Access denied: You can only configure geofence for your own branch.' });
+        return;
+      }
     }
 
     if (latitude === undefined || longitude === undefined || latitude === null || longitude === null) {

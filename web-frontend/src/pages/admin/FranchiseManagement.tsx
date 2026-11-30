@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiClient from '../../api/client';
 import Sidebar from '../../components/Sidebar';
-import { ArrowLeft, Plus, CloudUpload, X, Building, Users, Shirt, BookOpen, PackageCheck, Send, CheckCircle2, AlertCircle, Edit2, Trash2 } from 'lucide-react';
+import { ArrowLeft, Plus, CloudUpload, X, Building, Users, Shirt, BookOpen, PackageCheck, Send, CheckCircle2, AlertCircle, Edit2, Trash2, MapPin, LocateFixed, ExternalLink } from 'lucide-react';
 import './Directory.css';
 
 const FranchiseManagement: React.FC = () => {
@@ -44,8 +44,11 @@ const FranchiseManagement: React.FC = () => {
 
   const [isEditBranchModalOpen, setIsEditBranchModalOpen] = useState(false);
   const [selectedBranchToEdit, setSelectedBranchToEdit] = useState<any>(null);
+  const [detectingGps, setDetectingGps] = useState(false);
+  const [gpsAccuracy, setGpsAccuracy] = useState<number | null>(null);
   const [editBranchForm, setEditBranchForm] = useState({
-    name: '', address: '', city: '', state: '', royalty_percentage: '10', brand_name: 'Preschool'
+    name: '', address: '', city: '', state: '', royalty_percentage: '10', brand_name: 'Preschool',
+    latitude: '', longitude: '', geofence_radius: '200'
   });
 
   const [pushForm, setPushForm] = useState({ type: 'Curriculum Update', payload: '' });
@@ -202,9 +205,41 @@ const FranchiseManagement: React.FC = () => {
       city: branch.city || '',
       state: branch.state || '',
       royalty_percentage: branch.royalty_percentage ? String(branch.royalty_percentage) : '10',
-      brand_name: branch.brand_name || 'Preschool'
+      brand_name: branch.brand_name || 'Preschool',
+      latitude: branch.latitude ? String(branch.latitude) : '',
+      longitude: branch.longitude ? String(branch.longitude) : '',
+      geofence_radius: branch.geofence_radius ? String(branch.geofence_radius) : '200'
     });
+    setGpsAccuracy(null);
     setIsEditBranchModalOpen(true);
+  };
+
+  const handleDetectLocationForBranch = () => {
+    if (!navigator.geolocation) {
+      alert('Geolocation is not supported by your browser.');
+      return;
+    }
+    setDetectingGps(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setDetectingGps(false);
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        const acc = pos.coords.accuracy ? Math.round(pos.coords.accuracy) : null;
+        setEditBranchForm(prev => ({
+          ...prev,
+          latitude: lat.toFixed(6),
+          longitude: lng.toFixed(6)
+        }));
+        setGpsAccuracy(acc);
+      },
+      (err) => {
+        setDetectingGps(false);
+        console.error(err);
+        alert('Could not fetch GPS location. Please make sure Location / GPS permissions are allowed in your browser.');
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
   };
 
   const handleEditBranchSubmit = async (e: React.FormEvent) => {
@@ -215,7 +250,7 @@ const FranchiseManagement: React.FC = () => {
       await apiClient.put(`/franchise/branches/${selectedBranchToEdit.id}`, editBranchForm);
       setIsEditBranchModalOpen(false);
       fetchData();
-      alert(`Branch "${editBranchForm.name}" updated successfully!`);
+      alert(`Location & details for "${editBranchForm.name}" updated successfully!`);
     } catch (error: any) {
       alert(error.response?.data?.error || 'Failed to update branch');
     } finally {
@@ -629,7 +664,18 @@ const FranchiseManagement: React.FC = () => {
                               </span>
                             )}
                           </div>
-                          <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: 600 }}>{branch.city}, {branch.state}</p>
+                          <div style={{ marginTop: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                            <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>{branch.city}, {branch.state}</span>
+                            {branch.latitude && branch.longitude ? (
+                              <span style={{ fontSize: '0.72rem', background: '#ECFDF5', color: '#059669', padding: '2px 8px', borderRadius: '6px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px', border: '1px solid #A7F3D0' }}>
+                                <MapPin size={11} /> GPS Set: {Number(branch.latitude).toFixed(4)}, {Number(branch.longitude).toFixed(4)} ({branch.geofence_radius || 200}m radius)
+                              </span>
+                            ) : (
+                              <span style={{ fontSize: '0.72rem', background: '#FEF2F2', color: '#DC2626', padding: '2px 8px', borderRadius: '6px', fontWeight: 800, border: '1px solid #FECACA' }}>
+                                GPS Not Set
+                              </span>
+                            )}
+                          </div>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           <div style={{ background: '#F5F3FF', color: '#8B5CF6', padding: '0.5rem 1rem', borderRadius: '0.75rem', fontWeight: 800, fontSize: '0.9rem' }}>
@@ -643,25 +689,26 @@ const FranchiseManagement: React.FC = () => {
                             >
                               <Users size={14} /> Staff ({branch.teacher_count || 0})
                             </button>
-                            {isSuperAdmin && (
-                              <>
-                                <button
-                                  onClick={() => openEditBranchModal(branch)}
-                                  style={{ background: '#EFF6FF', color: '#2563EB', border: '1px solid #BFDBFE', padding: '0.45rem 0.75rem', borderRadius: '0.75rem', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
-                                  title="Edit Branch Details"
-                                >
-                                  <Edit2 size={14} /> Edit
-                                </button>
-                                {!isMainHQ && (
-                                  <button
-                                    onClick={() => handleDeleteBranch(branch)}
-                                    style={{ background: '#FEE2E2', color: '#DC2626', border: '1px solid #FECACA', padding: '0.45rem 0.75rem', borderRadius: '0.75rem', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
-                                    title="Delete Branch"
-                                  >
-                                    <Trash2 size={14} /> Delete
-                                  </button>
-                                )}
-                              </>
+
+                            {/* Super Admin can edit ANY branch; Franchise Admin can edit THEIR branch */}
+                            {(isSuperAdmin || branch.name?.toLowerCase().includes(userBranchName.toLowerCase().replace(' branch', '')) || (currentUser?.school_id && String(currentUser.school_id) === String(branch.id)) || currentUser?.role === 'admin') && (
+                              <button
+                                onClick={() => openEditBranchModal(branch)}
+                                style={{ background: '#EFF6FF', color: '#2563EB', border: '1px solid #BFDBFE', padding: '0.45rem 0.75rem', borderRadius: '0.75rem', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
+                                title="Set Branch GPS Location & Campus Details"
+                              >
+                                <MapPin size={14} /> Set Location
+                              </button>
+                            )}
+
+                            {isSuperAdmin && !isMainHQ && (
+                              <button
+                                onClick={() => handleDeleteBranch(branch)}
+                                style={{ background: '#FEE2E2', color: '#DC2626', border: '1px solid #FECACA', padding: '0.45rem 0.75rem', borderRadius: '0.75rem', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
+                                title="Delete Branch"
+                              >
+                                <Trash2 size={14} /> Delete
+                              </button>
                             )}
                           </div>
                         </div>
@@ -2226,72 +2273,211 @@ const FranchiseManagement: React.FC = () => {
             </div>
           </div>
         )}
-        {/* EDIT FRANCHISE BRANCH MODAL */}
+        {/* EDIT FRANCHISE BRANCH & GPS LOCATION MODAL */}
         {isEditBranchModalOpen && (
           <div className="modal-overlay">
-            <div className="modal-content glass-card" style={{ maxWidth: '500px', width: '90%', padding: '2rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                <h2 style={{ fontSize: '1.3rem', fontWeight: 900, color: '#0F172A', margin: 0 }}>
-                  Edit Franchise Branch
-                </h2>
-                <button onClick={() => setIsEditBranchModalOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
-                  <X size={20} />
+            <div className="modal-content glass-card" style={{ maxWidth: '560px', width: '92%', padding: '2rem', maxHeight: '90vh', overflowY: 'auto' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.25rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: '#EFF6FF', border: '1px solid #BFDBFE', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <MapPin size={22} color="#2563EB" />
+                  </div>
+                  <div>
+                    <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0F172A', margin: 0 }}>
+                      {isSuperAdmin ? 'Branch Details & GPS Location' : 'Configure Branch Location & GPS'}
+                    </h2>
+                    <p style={{ fontSize: '0.8rem', color: '#64748B', margin: '2px 0 0 0' }}>
+                      Branch admins can set campus coordinates for teacher attendance
+                    </p>
+                  </div>
+                </div>
+                <button onClick={() => setIsEditBranchModalOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px' }}>
+                  <X size={20} color="#64748B" />
                 </button>
               </div>
 
               <form onSubmit={handleEditBranchSubmit}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   <div>
-                    <label style={{ fontSize: '0.85rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.4rem' }}>
-                      Branch Center Name *
+                    <label style={{ fontSize: '0.85rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.35rem' }}>
+                      Branch Center Name {isSuperAdmin ? '*' : ''}
                     </label>
                     <input 
                       type="text" 
                       value={editBranchForm.name}
                       onChange={(e) => setEditBranchForm({ ...editBranchForm, name: e.target.value })}
                       required
-                      style={{ width: '100%', padding: '0.65rem 0.9rem', borderRadius: '0.5rem', border: '1px solid #CBD5E1', fontWeight: 700 }}
+                      disabled={!isSuperAdmin}
+                      style={{ 
+                        width: '100%', 
+                        padding: '0.65rem 0.9rem', 
+                        borderRadius: '0.5rem', 
+                        border: '1px solid #CBD5E1', 
+                        fontWeight: 700,
+                        background: !isSuperAdmin ? '#F8FAFC' : '#FFFFFF',
+                        color: !isSuperAdmin ? '#64748B' : '#0F172A',
+                        cursor: !isSuperAdmin ? 'not-allowed' : 'text'
+                      }}
                     />
+                    {!isSuperAdmin && (
+                      <span style={{ fontSize: '0.72rem', color: '#94A3B8', marginTop: '2px', display: 'block' }}>
+                        Center name is managed by Super Admin
+                      </span>
+                    )}
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: isSuperAdmin ? '1fr 1fr' : '1fr', gap: '1rem' }}>
                     <div>
-                      <label style={{ fontSize: '0.85rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.4rem' }}>
+                      <label style={{ fontSize: '0.85rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.35rem' }}>
                         City / Location
                       </label>
                       <input 
                         type="text" 
                         value={editBranchForm.city}
                         onChange={(e) => setEditBranchForm({ ...editBranchForm, city: e.target.value })}
+                        placeholder="e.g. Pune, Pimpri-Chinchwad"
                         style={{ width: '100%', padding: '0.65rem 0.9rem', borderRadius: '0.5rem', border: '1px solid #CBD5E1', fontWeight: 700 }}
                       />
                     </div>
-                    <div>
-                      <label style={{ fontSize: '0.85rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.4rem' }}>
-                        Royalty Share (%)
-                      </label>
-                      <input 
-                        type="number" 
-                        value={editBranchForm.royalty_percentage}
-                        onChange={(e) => setEditBranchForm({ ...editBranchForm, royalty_percentage: e.target.value })}
-                        style={{ width: '100%', padding: '0.65rem 0.9rem', borderRadius: '0.5rem', border: '1px solid #CBD5E1', fontWeight: 700 }}
-                      />
-                    </div>
+                    {isSuperAdmin && (
+                      <div>
+                        <label style={{ fontSize: '0.85rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.35rem' }}>
+                          Royalty Share (%)
+                        </label>
+                        <input 
+                          type="number" 
+                          value={editBranchForm.royalty_percentage}
+                          onChange={(e) => setEditBranchForm({ ...editBranchForm, royalty_percentage: e.target.value })}
+                          style={{ width: '100%', padding: '0.65rem 0.9rem', borderRadius: '0.5rem', border: '1px solid #CBD5E1', fontWeight: 700 }}
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <div>
-                    <label style={{ fontSize: '0.85rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.4rem' }}>
-                      Address / Location Area
+                    <label style={{ fontSize: '0.85rem', fontWeight: 800, color: '#475569', display: 'block', marginBottom: '0.35rem' }}>
+                      Campus Street Address
                     </label>
                     <input 
                       type="text" 
                       value={editBranchForm.address}
                       onChange={(e) => setEditBranchForm({ ...editBranchForm, address: e.target.value })}
+                      placeholder="e.g. RL-32, G Block, Sambhajinagar"
                       style={{ width: '100%', padding: '0.65rem 0.9rem', borderRadius: '0.5rem', border: '1px solid #CBD5E1', fontWeight: 700 }}
                     />
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1rem' }}>
+                  {/* GPS & GEOFENCE ATTENDANCE CONFIGURATION */}
+                  <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '1.25rem', marginTop: '0.25rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <LocateFixed size={18} color="#2563EB" />
+                        <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#1E293B' }}>
+                          School Campus GPS Coordinates
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleDetectLocationForBranch}
+                        disabled={detectingGps}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.4rem',
+                          background: '#2563EB',
+                          color: '#FFFFFF',
+                          border: 'none',
+                          padding: '0.4rem 0.85rem',
+                          borderRadius: '6px',
+                          fontSize: '0.78rem',
+                          fontWeight: 700,
+                          cursor: detectingGps ? 'not-allowed' : 'pointer',
+                          transition: 'background 0.15s ease'
+                        }}
+                      >
+                        <LocateFixed size={14} />
+                        <span>{detectingGps ? 'Detecting GPS...' : 'Detect Current Location'}</span>
+                      </button>
+                    </div>
+
+                    {gpsAccuracy && (
+                      <div style={{ fontSize: '0.75rem', color: '#059669', background: '#ECFDF5', padding: '4px 8px', borderRadius: '6px', marginBottom: '0.75rem', fontWeight: 600 }}>
+                        {gpsAccuracy}
+                      </div>
+                    )}
+
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '0.85rem' }}>
+                      <div>
+                        <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748B', display: 'block', marginBottom: '0.25rem' }}>
+                          Latitude
+                        </label>
+                        <input 
+                          type="text" 
+                          value={editBranchForm.latitude}
+                          onChange={(e) => setEditBranchForm({ ...editBranchForm, latitude: e.target.value })}
+                          placeholder="e.g. 18.647100"
+                          style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '0.4rem', border: '1px solid #CBD5E1', fontSize: '0.85rem', fontWeight: 600 }}
+                        />
+                      </div>
+                      <div>
+                        <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748B', display: 'block', marginBottom: '0.25rem' }}>
+                          Longitude
+                        </label>
+                        <input 
+                          type="text" 
+                          value={editBranchForm.longitude}
+                          onChange={(e) => setEditBranchForm({ ...editBranchForm, longitude: e.target.value })}
+                          placeholder="e.g. 73.801200"
+                          style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '0.4rem', border: '1px solid #CBD5E1', fontSize: '0.85rem', fontWeight: 600 }}
+                        />
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+                      <div style={{ flex: 1, minWidth: '180px' }}>
+                        <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748B', display: 'block', marginBottom: '0.25rem' }}>
+                          Allowed Punch Radius
+                        </label>
+                        <select
+                          value={editBranchForm.geofence_radius}
+                          onChange={(e) => setEditBranchForm({ ...editBranchForm, geofence_radius: e.target.value })}
+                          style={{ width: '100%', padding: '0.5rem 0.75rem', borderRadius: '0.4rem', border: '1px solid #CBD5E1', fontSize: '0.85rem', fontWeight: 600, background: 'white' }}
+                        >
+                          <option value={50}>50 Meters (Strict Classroom)</option>
+                          <option value={100}>100 Meters (School Building)</option>
+                          <option value={200}>200 Meters (Standard Campus Perimeter)</option>
+                          <option value={500}>500 Meters (Extended Campus)</option>
+                        </select>
+                      </div>
+
+                      {editBranchForm.latitude && editBranchForm.longitude && (
+                        <div style={{ alignSelf: 'flex-end' }}>
+                          <a 
+                            href={`https://www.google.com/maps?q=${editBranchForm.latitude},${editBranchForm.longitude}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.35rem',
+                              color: '#2563EB',
+                              fontSize: '0.8rem',
+                              fontWeight: 700,
+                              textDecoration: 'none',
+                              padding: '0.5rem 0.75rem',
+                              borderRadius: '6px',
+                              background: '#EFF6FF'
+                            }}
+                          >
+                            <ExternalLink size={13} />
+                            <span>Preview on Maps</span>
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
                     <button 
                       type="button" 
                       onClick={() => setIsEditBranchModalOpen(false)}
@@ -2305,7 +2491,7 @@ const FranchiseManagement: React.FC = () => {
                       className="btn-primary"
                       style={{ background: '#2563EB' }}
                     >
-                      {saving ? 'Saving...' : 'Save Changes'}
+                      {saving ? 'Saving...' : 'Save Location & Details'}
                     </button>
                   </div>
                 </div>

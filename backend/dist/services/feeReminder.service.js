@@ -13,7 +13,6 @@ exports.startFeeReminderScheduler = exports.getPendingFeeRemindersSummary = expo
 const database_1 = require("../config/database");
 const firebase_1 = require("../config/firebase");
 const checkAndSendFeeReminders = () => __awaiter(void 0, void 0, void 0, function* () {
-    var _a;
     const client = yield database_1.pool.connect();
     const results = [];
     try {
@@ -85,22 +84,7 @@ const checkAndSendFeeReminders = () => __awaiter(void 0, void 0, void 0, functio
             if (alreadySent.rows.length > 0) {
                 continue;
             }
-            // 1. Create In-App Notice for Parent / Student
-            let noticeId = null;
-            try {
-                const noticeRes = yield client.query(`INSERT INTO notices (title, content, audience, date, school_id)
-           VALUES ($1, $2, $3, CURRENT_DATE, $4) RETURNING id`, [
-                    title,
-                    body,
-                    `student:${row.student_id}`,
-                    row.school_id || null,
-                ]);
-                noticeId = ((_a = noticeRes.rows[0]) === null || _a === void 0 ? void 0 : _a.id) || null;
-            }
-            catch (e) {
-                console.warn('Failed to insert in-app notice for fee reminder:', e);
-            }
-            // 2. Send Firebase Cloud Messaging (FCM) push notification
+            // 1. Direct FCM push notification to specific parent device
             let fcmSent = false;
             if (row.fcm_token) {
                 try {
@@ -118,7 +102,7 @@ const checkAndSendFeeReminders = () => __awaiter(void 0, void 0, void 0, functio
                     console.error('Error sending fee push notification:', fcmErr);
                 }
             }
-            // 3. Record in fee_reminders log
+            // 2. Record in private fee_reminders log (NOT public notices)
             yield client.query(`INSERT INTO fee_reminders (
           student_fee_id, student_id, parent_id, reminder_type, sent_date, fcm_sent, notice_id, amount
         ) VALUES ($1, $2, $3, $4, CURRENT_DATE, $5, $6, $7)
@@ -128,7 +112,7 @@ const checkAndSendFeeReminders = () => __awaiter(void 0, void 0, void 0, functio
                 row.parent_id || null,
                 reminderType,
                 fcmSent,
-                noticeId,
+                null, // private reminder, not inserted into public notices
                 row.amount_due,
             ]);
             results.push({
@@ -140,7 +124,7 @@ const checkAndSendFeeReminders = () => __awaiter(void 0, void 0, void 0, functio
                 reminder_type: reminderType,
                 parent_email: row.parent_email || 'N/A',
                 fcm_sent: fcmSent,
-                notice_created: !!noticeId,
+                notice_created: false,
             });
         }
         return {

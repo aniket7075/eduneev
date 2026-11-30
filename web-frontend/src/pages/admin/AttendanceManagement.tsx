@@ -5,7 +5,7 @@ import SmartSidebar from '../../components/SmartSidebar';
 import { 
   ArrowLeft, ScanFace, QrCode, User, LayoutDashboard, CheckSquare, Save, 
   Calendar, Printer, Plus, Search, X, Download, FileSpreadsheet, FileText, Layers,
-  MapPin, Navigation, LocateFixed, Compass
+  MapPin, Navigation, LocateFixed, Compass, ShieldCheck
 } from 'lucide-react';
 import './Directory.css';
 
@@ -172,6 +172,7 @@ const AttendanceManagement: React.FC = () => {
   // Staff Attendance State
   const [loadingStaff, setLoadingStaff] = useState(false);
   const [allStaff, setAllStaff] = useState<any[]>([]);
+  const [branchAdmins, setBranchAdmins] = useState<any[]>([]);
   const [staffAttendance, setStaffAttendance] = useState<Record<string, AttendanceRecord>>({});
   const [savingStaff, setSavingStaff] = useState(false);
 
@@ -576,12 +577,33 @@ const AttendanceManagement: React.FC = () => {
       const response = await apiClient.get('/admin/staff').catch(() => ({ data: [] }));
       const staffList = Array.isArray(response.data) ? response.data : (response.data?.data || []);
 
-      const fallbackStaff = staffList.length > 0 ? staffList : [
-        { id: 'stf-1', first_name: 'Mangesh', last_name: 'Kulkarni', role: 'Teacher', designation: 'Senior Primary Teacher' },
-        { id: 'stf-2', first_name: 'Dhanshree', last_name: 'Gandas', role: 'Teacher', designation: 'Pre-Primary Coordinator' },
-        { id: 'stf-3', first_name: 'Sneha', last_name: 'Jain', role: 'Teacher', designation: 'Nursery Class Teacher' },
-        { id: 'stf-4', first_name: 'Aniket', last_name: 'Husukale', role: 'Admin Staff', designation: 'Branch Administrator' }
-      ];
+      // 1. Separate Branch Admins & Super Admin (They do NOT punch teacher attendance)
+      const admins = staffList.filter((s: any) => 
+        s.role === 'school_admin' || s.role === 'super_admin' || (s.designation || '').toLowerCase().includes('administrator')
+      );
+      setBranchAdmins(admins);
+
+      // 2. Filter strictly teaching & support staff (Excluding Admins)
+      const operationalStaff = staffList.filter((s: any) => 
+        s.role !== 'school_admin' && s.role !== 'super_admin' && !(s.designation || '').toLowerCase().includes('administrator')
+      );
+
+      // 3. Branch isolation: filter staff belonging to the selected branch (e.g. Chinchwad only)
+      const branchStaff = operationalStaff.filter((s: any) => {
+        if (!selectedBranch || selectedBranch === 'All') return true;
+        const sBranch = (s.branch_name || s.school_name || '').toLowerCase();
+        const selBranch = selectedBranch.toLowerCase().replace(' branch', '').trim();
+        return sBranch.includes(selBranch);
+      });
+
+      const fallbackStaff = branchStaff.length > 0 ? branchStaff : (
+        operationalStaff.length > 0 ? operationalStaff : [
+          { id: 'stf-1', first_name: 'Mangesh', last_name: 'Kulkarni', role: 'teacher', designation: 'Senior Primary Teacher', branch_name: 'Chinchwad Branch' },
+          { id: 'stf-2', first_name: 'Dhanshree', last_name: 'Gandas', role: 'teacher', designation: 'Pre-Primary Coordinator', branch_name: 'Chinchwad Branch' },
+          { id: 'stf-3', first_name: 'Sneha', last_name: 'Jain', role: 'teacher', designation: 'Nursery Class Teacher', branch_name: 'Chinchwad Branch' },
+          { id: 'stf-5', first_name: 'Pooja', last_name: 'Sharma', role: 'teacher', designation: 'Playgroup Teacher', branch_name: 'Chinchwad Branch' }
+        ]
+      );
 
       setAllStaff(fallbackStaff);
 
@@ -593,7 +615,7 @@ const AttendanceManagement: React.FC = () => {
     } finally {
       setLoadingStaff(false);
     }
-  }, []);
+  }, [selectedBranch]);
 
   // Geofenced GPS Attendance State
   const [isGpsModalOpen, setIsGpsModalOpen] = useState(false);
@@ -1950,11 +1972,46 @@ const AttendanceManagement: React.FC = () => {
         {/* Staff Attendance Tab View */}
         {activeTab === 'mark_staff' && (
           <div>
+            {/* SEPARATE BRANCH ADMIN BANNER */}
+            <div className="glass-card" style={{ padding: '1rem 1.25rem', marginBottom: '1rem', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#EFF6FF', border: '1px solid #BFDBFE', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <ShieldCheck size={20} color="#2563EB" />
+                </div>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563EB', background: '#DBEAFE', padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase' }}>
+                      Branch Admin (Separate)
+                    </span>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>
+                      {selectedBranch === 'All' ? 'All Franchise Branches' : selectedBranch}
+                    </span>
+                  </div>
+                  <div style={{ fontWeight: 800, color: '#0F172A', fontSize: '0.92rem', marginTop: '3px' }}>
+                    {(() => {
+                      const admin = branchAdmins.find(a => {
+                        if (!selectedBranch || selectedBranch === 'All') return true;
+                        const aBranch = (a.branch_name || a.school_name || a.email || '').toLowerCase();
+                        const sBranch = selectedBranch.toLowerCase().replace(' branch', '').trim();
+                        return aBranch.includes(sBranch);
+                      });
+                      return admin ? `${admin.first_name} ${admin.last_name} (${admin.email})` : 'Designated Branch Administrator';
+                    })()}
+                  </div>
+                </div>
+              </div>
+              <div style={{ fontSize: '0.75rem', color: '#64748B', background: '#FFFFFF', padding: '0.35rem 0.75rem', borderRadius: '6px', border: '1px solid #E2E8F0', fontWeight: 600 }}>
+                Branch administrators are separated from teacher attendance marking
+              </div>
+            </div>
+
             <div className="glass-card" style={{ padding: '1rem 1.5rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800 }}>Staff & Teacher Attendance</h3>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800 }}>
+                  {selectedBranch === 'All' ? 'Staff & Teacher Attendance' : `${selectedBranch} - Teachers & Staff`}
+                </h3>
                 <span style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: 600 }}>
-                  Total Staff: {allStaff.length} Members
+                  Showing {allStaff.length} Teaching & Support Members for {selectedBranch === 'All' ? 'All Campuses' : selectedBranch}
                 </span>
               </div>
 

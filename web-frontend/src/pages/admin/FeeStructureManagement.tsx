@@ -987,7 +987,7 @@ export const FeeStructureManagement: React.FC = () => {
               fontWeight: 600,
               textAlign: 'center'
             }}>
-              🌟 **We thank you for your visit to EduNeev Kids Preschool**
+              We thank you for your visit to EduNeev Kids Preschool
             </div>
           </div>
         </div>

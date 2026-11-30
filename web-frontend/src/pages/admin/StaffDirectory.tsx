@@ -400,7 +400,16 @@ const StaffDirectory: React.FC = () => {
 
         {/* Dynamic Summary Cards */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', marginBottom: '1.5rem' }}>
-          <div className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.5rem', border: '1px solid #DBEAFE' }}>
+          <div 
+            className="glass-card" 
+            onClick={() => setRoleFilter('All')}
+            style={{ 
+              display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.5rem', 
+              border: roleFilter === 'All' ? '2px solid #3B82F6' : '1px solid #DBEAFE', 
+              cursor: 'pointer', transition: 'all 0.15s ease',
+              background: roleFilter === 'All' ? '#EFF6FF' : 'white'
+            }}
+          >
             <div style={{ padding: '1rem', background: '#EFF6FF', color: '#3B82F6', borderRadius: '1rem' }}>
               <Users size={28} />
             </div>
@@ -410,7 +419,16 @@ const StaffDirectory: React.FC = () => {
             </div>
           </div>
           
-          <div className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.5rem', border: '1px solid #E0E7FF' }}>
+          <div 
+            className="glass-card" 
+            onClick={() => setRoleFilter('teacher')}
+            style={{ 
+              display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.5rem', 
+              border: roleFilter === 'teacher' ? '2px solid #4F46E5' : '1px solid #E0E7FF', 
+              cursor: 'pointer', transition: 'all 0.15s ease',
+              background: roleFilter === 'teacher' ? '#EEF2FF' : 'white'
+            }}
+          >
             <div style={{ padding: '1rem', background: '#EEF2FF', color: '#4F46E5', borderRadius: '1rem' }}>
               <Briefcase size={28} />
             </div>
@@ -420,12 +438,21 @@ const StaffDirectory: React.FC = () => {
             </div>
           </div>
 
-          <div className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.5rem', border: '1px solid #FCE7F3' }}>
+          <div 
+            className="glass-card" 
+            onClick={() => setRoleFilter('school_admin')}
+            style={{ 
+              display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.5rem', 
+              border: roleFilter === 'school_admin' ? '2px solid #DB2777' : '1px solid #FCE7F3', 
+              cursor: 'pointer', transition: 'all 0.15s ease',
+              background: roleFilter === 'school_admin' ? '#FDF2F8' : 'white'
+            }}
+          >
             <div style={{ padding: '1rem', background: '#FDF2F8', color: '#DB2777', borderRadius: '1rem' }}>
               <UserCheck size={28} />
             </div>
             <div>
-              <p style={{ margin: 0, color: '#DB2777', fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase' }}>Principals & Admins</p>
+              <p style={{ margin: 0, color: '#DB2777', fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase' }}>Branch Admins (Separate)</p>
               <h3 style={{ margin: '0.25rem 0 0 0', color: '#831843', fontSize: '1.75rem', fontWeight: 900 }}>{adminsCount}</h3>
             </div>
           </div>
@@ -471,19 +498,24 @@ const StaffDirectory: React.FC = () => {
               </div>
             </div>
             
-            <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto' }}>
-              {['All', 'teacher', 'school_admin', 'non_teaching_staff'].map(role => (
+            <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', flexWrap: 'wrap' }}>
+              {[
+                { key: 'All', label: 'All Staff' },
+                { key: 'teacher', label: 'Teachers' },
+                { key: 'school_admin', label: 'Branch Administrators' },
+                { key: 'non_teaching_staff', label: 'Support Staff' }
+              ].map(opt => (
                 <button
-                  key={role}
-                  onClick={() => setRoleFilter(role)}
+                  key={opt.key}
+                  onClick={() => setRoleFilter(opt.key)}
                   style={{
                     padding: '0.5rem 1.25rem', borderRadius: '99px', fontWeight: 700, border: 'none', cursor: 'pointer',
-                    background: roleFilter === role ? '#6366F1' : '#F1F5F9',
-                    color: roleFilter === role ? 'white' : '#475569',
-                    fontSize: '0.85rem', transition: 'all 0.2s', textTransform: 'capitalize'
+                    background: roleFilter === opt.key ? '#6366F1' : '#F1F5F9',
+                    color: roleFilter === opt.key ? 'white' : '#475569',
+                    fontSize: '0.85rem', transition: 'all 0.2s'
                   }}
                 >
-                  {role.replace(/_/g, ' ')}
+                  {opt.label}
                 </button>
               ))}
             </div>
@@ -521,7 +553,7 @@ const StaffDirectory: React.FC = () => {
                                   color: (member.employee_id || '').includes('CHW') ? '#4F46E5' : (member.employee_id || '').includes('CHK') ? '#059669' : '#D97706',
                                   border: `1px solid ${(member.employee_id || '').includes('CHW') ? '#C7D2FE' : (member.employee_id || '').includes('CHK') ? '#A7F3D0' : '#FDE68A'}`
                                 }}>
-                                  🆔 {member.employee_id || 'Not Assigned'}
+                                  EMP ID: {member.employee_id || 'Not Assigned'}
                                 </span>
                                 <span style={{ fontSize: '0.75rem', background: '#F8FAFC', border: '1px solid #E2E8F0', color: '#475569', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
                                   {(member as any).school_name || (member as any).branch_name || 'Chinchwad Branch'}

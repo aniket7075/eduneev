@@ -855,7 +855,7 @@ const CertificatesManagement: React.FC = () => {
                     <>
                       <div className="form-group" style={{ margin: 0 }}>
                         <label style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontWeight: 800, fontSize: '0.85rem', color: '#166534' }}>
-                          🚀 Joining Date <span style={{ color: 'red' }}>*</span>
+                          Joining Date <span style={{ color: 'red' }}>*</span>
                         </label>
                         <input 
                           type="date" 
@@ -870,7 +870,7 @@ const CertificatesManagement: React.FC = () => {
 
                       <div className="form-group" style={{ margin: 0 }}>
                         <label style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontWeight: 800, fontSize: '0.85rem', color: '#991B1B' }}>
-                          ⏳ Offer Expiry Date
+                          Offer Expiry Date
                         </label>
                         <input 
                           type="date" 
@@ -893,7 +893,7 @@ const CertificatesManagement: React.FC = () => {
                 <div className="modal-actions">
                   <button type="button" className="btn-secondary" onClick={() => setIsAddModalOpen(false)}>Cancel</button>
                   <button type="submit" className="btn-primary" style={{ background: '#0D9488' }}>
-                    ⚡ Generate {formData.type === 'Offer Letter' ? 'Offer Letter' : 'Certificate'} & Print
+                    Generate {formData.type === 'Offer Letter' ? 'Offer Letter' : 'Certificate'} & Print
                   </button>
                 </div>
               </form>

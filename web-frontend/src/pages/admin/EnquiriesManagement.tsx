@@ -162,7 +162,7 @@ const EnquiriesManagement: React.FC = () => {
         </head>
         <body>
           <div class="standee">
-            <span class="header-tag">✨ ADMISSIONS OPEN 2026 - 2027</span>
+            <span class="header-tag">ADMISSIONS OPEN 2026 - 2027</span>
             <h1>EduNeev Kids International</h1>
             <h3>Preschool & Daycare Network</h3>
             <div class="qr-box">
@@ -788,7 +788,7 @@ const EnquiriesManagement: React.FC = () => {
 
       setIsConvertModalOpen(false);
       fetchData();
-      alert(`🎉 Enquiry successfully converted to official Student Admission (${convertForm.admissionNumber})!`);
+      alert(`Enquiry successfully converted to official Student Admission (${convertForm.admissionNumber})!`);
     } catch (err: any) {
       console.error('Failed to convert enquiry', err);
       alert(err.response?.data?.error || 'Failed to convert enquiry to admission');

@@ -128,6 +128,10 @@ const getNotices = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
       )`;
             params.push(email, userId);
         }
+        else {
+            // For general admin/staff views and Story Feed, exclude private student-specific notices
+            query += " AND (n.audience IS NULL OR n.audience NOT LIKE 'student:%')";
+        }
         query += ` ORDER BY n.created_at DESC`;
         const result = yield database_1.pool.query(query, params);
         res.status(200).json({ data: result.rows });

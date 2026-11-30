@@ -5,7 +5,7 @@ import { AuthRequest, getTenantSchoolId, isSuperAdminUser } from '../middlewares
 // ─── GET ALL STAFF WITH PROFILES ─────────────────────────────────────────────
 export const getAllStaff = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const { school_id, department, role } = req.query;
+    const { school_id, department, role, exclude_admins, branch } = req.query;
 
     let query = `
       SELECT u.id, u.first_name, u.last_name, u.email, u.phone_number, u.role::text AS role,
@@ -51,7 +51,19 @@ export const getAllStaff = async (req: AuthRequest, res: Response): Promise<void
     }
 
     if (department) { query += ` AND sp.department = $${idx++}`; params.push(department); }
-    if (role)       { query += ` AND u.role::text = $${idx++}`;  params.push(role); }
+    if (exclude_admins === 'true' || exclude_admins === '1') {
+      query += ` AND u.role::text IN ('teacher', 'non_teaching_staff')`;
+    } else if (role === 'admins' || role === 'branch_admin' || role === 'admin') {
+      query += ` AND u.role::text IN ('school_admin', 'super_admin')`;
+    } else if (role && role !== 'All') {
+      query += ` AND u.role::text = $${idx++}`;
+      params.push(role);
+    }
+
+    if (branch && typeof branch === 'string' && branch !== 'All') {
+      query += ` AND LOWER(COALESCE(s.name, s2.name, u.email)) LIKE $${idx++}`;
+      params.push(`%${branch.toLowerCase().replace(' branch', '').trim()}%`);
+    }
 
     query += ' ORDER BY u.first_name ASC';
 

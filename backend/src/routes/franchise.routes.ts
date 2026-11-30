@@ -18,8 +18,8 @@ router.get('/stats', getFranchiseStats);
 router.get('/branches',          getAllBranches);
 router.get('/branches/:id',      getBranchById);
 router.post('/branches',         authorize(['super_admin']), createBranch);
-router.put('/branches/:id',      authorize(['super_admin']), updateBranch);
-router.put('/branches/:id/geofence', updateBranchGeofence);
+router.put('/branches/:id',      authorize(['super_admin', 'admin']), updateBranch);
+router.put('/branches/:id/geofence', authorize(['super_admin', 'admin']), updateBranchGeofence);
 router.delete('/branches/:id',   authorize(['super_admin']), deleteBranch);
 
 // Royalty & Revenue History

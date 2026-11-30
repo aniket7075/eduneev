@@ -127,6 +127,9 @@ export const getNotices = async (req: AuthRequest, res: Response): Promise<void>
         )
       )`;
       params.push(email, userId);
+    } else {
+      // For general admin/staff views and Story Feed, exclude private student-specific notices
+      query += " AND (n.audience IS NULL OR n.audience NOT LIKE 'student:%')";
     }
 
     query += ` ORDER BY n.created_at DESC`;
