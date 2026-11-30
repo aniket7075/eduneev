@@ -93,8 +93,20 @@ const getNotices = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
         const role = (_a = req.user) === null || _a === void 0 ? void 0 : _a.role;
         const email = ((_b = req.user) === null || _b === void 0 ? void 0 : _b.email) || '';
         const userId = ((_c = req.user) === null || _c === void 0 ? void 0 : _c.id) || '';
+        const { source, public_only } = req.query;
         let query = `
-      SELECT n.*, u.first_name || ' ' || u.last_name AS author_name, sch.name AS school_name
+      SELECT n.*, 
+             u.first_name || ' ' || u.last_name AS author_name, 
+             sch.name AS school_name,
+             CASE 
+               WHEN n.audience LIKE 'student:%' THEN (
+                 SELECT s.first_name || ' ' || s.last_name || ' (' || s.grade || ')'
+                 FROM students s
+                 WHERE s.id::text = REPLACE(n.audience, 'student:', '')
+                 LIMIT 1
+               )
+               ELSE NULL
+             END AS target_student_name
       FROM notices n
       LEFT JOIN users u ON n.created_by = u.id
       LEFT JOIN schools sch ON n.school_id = sch.id
@@ -128,8 +140,8 @@ const getNotices = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
       )`;
             params.push(email, userId);
         }
-        else {
-            // For general admin/staff views and Story Feed, exclude private student-specific notices
+        else if (source === 'story_feed' || public_only === 'true') {
+            // Exclude direct student notices from public Story Feed
             query += " AND (n.audience IS NULL OR n.audience NOT LIKE 'student:%')";
         }
         query += ` ORDER BY n.created_at DESC`;

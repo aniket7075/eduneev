@@ -9,9 +9,10 @@ interface Notice {
   title: string;
   content: string;
   date: string;
-  audience: 'All' | 'Parents' | 'Staff';
+  audience: string;
   author?: string;
   created_at?: string;
+  target_student_name?: string;
 }
 
 const NoticesManagement: React.FC = () => {
@@ -20,6 +21,7 @@ const NoticesManagement: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [filter, setFilter] = useState<'All' | 'Parents' | 'Staff'>('All');
+  const [studentsMap, setStudentsMap] = useState<Record<string, any>>({});
 
   const loggedUser = (() => {
     try { return JSON.parse(localStorage.getItem('user') || '{}'); } catch { return {}; }
@@ -32,7 +34,6 @@ const NoticesManagement: React.FC = () => {
 
   const fetchNotices = async () => {
     try {
-      
       const { default: apiClient } = await import('../../api/client');
       const response = await apiClient.get('/notices');
       setNotices(response.data.data || response.data || []);
@@ -46,7 +47,40 @@ const NoticesManagement: React.FC = () => {
 
   useEffect(() => {
     fetchNotices();
+    // Preload students map to format any student-specific notices
+    import('../../api/client').then(({ default: apiClient }) => {
+      apiClient.get('/admin/students').then(res => {
+        const list = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+        const map: Record<string, any> = {};
+        list.forEach((s: any) => { map[s.id] = s; });
+        setStudentsMap(map);
+      }).catch(() => {});
+    });
   }, []);
+
+  const formatAudience = (notice: Notice) => {
+    if (notice.target_student_name) {
+      return `Student: ${notice.target_student_name}`;
+    }
+    const aud = notice.audience || 'All';
+    if (typeof aud === 'string' && aud.startsWith('student:')) {
+      const studentId = aud.replace('student:', '').trim();
+      const st = studentsMap[studentId];
+      if (st) {
+        return `Student: ${st.first_name} ${st.last_name || ''}${st.grade ? ` (${st.grade})` : ''}`.trim();
+      }
+      return 'Student: Individual Notice';
+    }
+    if (aud.toLowerCase() === 'all' || aud.toLowerCase() === 'everyone') return 'All (Parents & Staff)';
+    if (aud.toLowerCase() === 'parents') return 'Parents Only';
+    if (aud.toLowerCase() === 'staff' || aud.toLowerCase() === 'teachers') return 'Staff Only';
+    if (aud.toLowerCase() === 'playgroup') return 'Playgroup Class';
+    if (aud.toLowerCase() === 'nursery') return 'Nursery Class';
+    if (aud.toLowerCase() === 'lkg' || aud.toLowerCase() === 'junior kg') return 'Junior KG Class';
+    if (aud.toLowerCase() === 'ukg' || aud.toLowerCase() === 'senior kg') return 'Senior KG Class';
+    if (aud.toLowerCase() === 'daycare') return 'Daycare Class';
+    return aud;
+  };
 
   // New Notice form state
   const [newTitle, setNewTitle] = useState('');
@@ -327,7 +361,7 @@ const NoticesManagement: React.FC = () => {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#64748B', fontSize: '0.85rem', fontWeight: 600 }}>
                     <Users size={15} color="#F59E0B" />
-                    <span>Audience: <strong style={{ color: '#0F172A' }}>{notice.audience}</strong></span>
+                    <span>Audience: <strong style={{ color: '#0F172A' }}>{formatAudience(notice)}</strong></span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#64748B', fontSize: '0.85rem', fontWeight: 600 }}>
                     <User size={15} color="#0D9488" />

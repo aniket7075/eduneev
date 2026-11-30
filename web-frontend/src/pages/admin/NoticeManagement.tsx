@@ -222,7 +222,7 @@ const NoticeManagement: React.FC = () => {
                         </span>
                         {notice.audience && notice.audience !== 'all' && (
                           <span style={{ background: '#F1F5F9', color: '#475569', padding: '0.1rem 0.5rem', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase' }}>
-                            {notice.audience}
+                            {(notice as any).target_student_name ? `Student: ${(notice as any).target_student_name}` : notice.audience.startsWith('student:') ? 'Student Notice' : notice.audience}
                           </span>
                         )}
                       </div>
