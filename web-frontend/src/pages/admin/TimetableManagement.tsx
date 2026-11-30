@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SmartSidebar from '../../components/SmartSidebar';
+import BranchSelector from '../../components/BranchSelector';
 import apiClient from '../../api/client';
 import { 
   Plus, ArrowLeft, Calendar, Edit2, Trash2, X, Clock, Settings, 
-  Printer, Sparkles, LayoutGrid, List, Copy, Check, ChevronRight, BookOpen, Layers
+  Printer, Sparkles, LayoutGrid, List, Copy, Check, ChevronRight, BookOpen, Layers,
+  GraduationCap, UserCheck, Building2
 } from 'lucide-react';
 import './Directory.css';
 
@@ -24,43 +26,45 @@ interface ClassData {
 }
 
 const PRESET_CLASSES = [
-  { name: 'Playgroup', icon: '👶', color: '#EC4899', desc: 'Age 1.5 - 2.5 yrs' },
-  { name: 'Nursery', icon: '🌱', color: '#10B981', desc: 'Age 2.5 - 3.5 yrs' },
-  { name: 'Jr KG', icon: '⭐', color: '#F59E0B', desc: 'Age 3.5 - 4.5 yrs' },
-  { name: 'Sr KG', icon: '🎓', color: '#6366F1', desc: 'Age 4.5 - 5.5 yrs' },
-  { name: 'Daycare', icon: '🧸', color: '#06B6D4', desc: 'Full Day Care' }
+  { name: 'Playgroup', color: '#EC4899', desc: 'Age 1.5 - 2.5 yrs' },
+  { name: 'Nursery', color: '#10B981', desc: 'Age 2.5 - 3.5 yrs' },
+  { name: 'Jr KG', color: '#F59E0B', desc: 'Age 3.5 - 4.5 yrs' },
+  { name: 'Sr KG', color: '#6366F1', desc: 'Age 4.5 - 5.5 yrs' },
+  { name: 'LKG', color: '#F59E0B', desc: 'Junior KG' },
+  { name: 'UKG', color: '#6366F1', desc: 'Senior KG' },
+  { name: 'Daycare', color: '#06B6D4', desc: 'Full Day Care' }
 ];
 
 const PRESCHOOL_ROUTINES: Record<string, { period_number: number; subject: string; start_time: string; end_time: string }[]> = {
   nursery: [
-    { period_number: 1, subject: '🌅 Circle Time & Morning Assembly', start_time: '09:00', end_time: '09:30' },
-    { period_number: 2, subject: '🔤 Phonics, Letters & Rhymes Fun', start_time: '09:30', end_time: '10:15' },
-    { period_number: 3, subject: '🍎 Healthy Snack & Hygiene Routine', start_time: '10:15', end_time: '10:45' },
-    { period_number: 4, subject: '🎨 Creative Art, Coloring & Sensory Play', start_time: '10:45', end_time: '11:30' },
-    { period_number: 5, subject: '🏃 Gross Motor & Outdoor Play', start_time: '11:30', end_time: '12:15' },
-    { period_number: 6, subject: '📖 Storytelling, Good Day Song & Pack-up', start_time: '12:15', end_time: '12:45' }
+    { period_number: 1, subject: 'Circle Time & Morning Assembly', start_time: '09:00', end_time: '09:30' },
+    { period_number: 2, subject: 'Phonics, Letters & Rhymes Fun', start_time: '09:30', end_time: '10:15' },
+    { period_number: 3, subject: 'Healthy Snack & Hygiene Routine', start_time: '10:15', end_time: '10:45' },
+    { period_number: 4, subject: 'Creative Art, Coloring & Sensory Play', start_time: '10:45', end_time: '11:30' },
+    { period_number: 5, subject: 'Gross Motor & Outdoor Play', start_time: '11:30', end_time: '12:15' },
+    { period_number: 6, subject: 'Storytelling, Good Day Song & Pack-up', start_time: '12:15', end_time: '12:45' }
   ],
   daycare: [
-    { period_number: 1, subject: '🌅 Arrival, Breakfast & Free Play', start_time: '09:00', end_time: '10:30' },
-    { period_number: 2, subject: '🎨 Guided Sensory & Learning Activities', start_time: '10:30', end_time: '12:00' },
-    { period_number: 3, subject: '🍲 Nutritious Lunch & Hygiene Routine', start_time: '12:00', end_time: '01:00' },
-    { period_number: 4, subject: '💤 Quiet Afternoon Nap & Rest', start_time: '01:00', end_time: '03:00' },
-    { period_number: 5, subject: '🥛 Evening Milk, Fruit Snack & Rhymes', start_time: '03:00', end_time: '04:00' },
-    { period_number: 6, subject: '🏃 Indoor/Outdoor Games & Dispersal', start_time: '04:00', end_time: '05:30' }
+    { period_number: 1, subject: 'Arrival, Breakfast & Free Play', start_time: '09:00', end_time: '10:30' },
+    { period_number: 2, subject: 'Guided Sensory & Learning Activities', start_time: '10:30', end_time: '12:00' },
+    { period_number: 3, subject: 'Nutritious Lunch & Hygiene Routine', start_time: '12:00', end_time: '01:00' },
+    { period_number: 4, subject: 'Quiet Afternoon Nap & Rest', start_time: '01:00', end_time: '03:00' },
+    { period_number: 5, subject: 'Evening Milk, Fruit Snack & Rhymes', start_time: '03:00', end_time: '04:00' },
+    { period_number: 6, subject: 'Indoor/Outdoor Games & Dispersal', start_time: '04:00', end_time: '05:30' }
   ]
 };
 
 const QUICK_SUBJECT_SUGGESTIONS = [
-  '🌅 Circle Time & Assembly',
-  '🔤 Phonics & Alphabets',
-  '🔢 Numbers & Math Concepts',
-  '🍎 Healthy Snack Break',
-  '🎨 Sensory Play & Art Craft',
-  '🏃 Gross Motor / Outdoor Play',
-  '📖 Storytelling & Moral Stories',
-  '🎵 Rhymes & Action Songs',
-  '🧩 Montessori Activity',
-  '💤 Nap Time & Quiet Rest'
+  'Circle Time & Assembly',
+  'Phonics & Alphabets',
+  'Numbers & Math Concepts',
+  'Healthy Snack Break',
+  'Sensory Play & Art Craft',
+  'Gross Motor / Outdoor Play',
+  'Storytelling & Moral Stories',
+  'Rhymes & Action Songs',
+  'Montessori Activity',
+  'Nap Time & Quiet Rest'
 ];
 
 const getActivityStyle = (subject: string) => {
@@ -70,7 +74,7 @@ const getActivityStyle = (subject: string) => {
       bg: '#FFFBEB',
       border: '#FDE68A',
       color: '#B45309',
-      badge: '🍎 Break & Meal',
+      badge: 'Break & Meal',
       accent: '#F59E0B'
     };
   }
@@ -79,7 +83,7 @@ const getActivityStyle = (subject: string) => {
       bg: '#FDF2F8',
       border: '#FBCFE8',
       color: '#BE185D',
-      badge: '🎨 Creative Art',
+      badge: 'Creative Art',
       accent: '#EC4899'
     };
   }
@@ -88,7 +92,7 @@ const getActivityStyle = (subject: string) => {
       bg: '#F0FDF4',
       border: '#BBF7D0',
       color: '#15803D',
-      badge: '🏃 Physical Play',
+      badge: 'Physical Play',
       accent: '#10B981'
     };
   }
@@ -97,7 +101,7 @@ const getActivityStyle = (subject: string) => {
       bg: '#F5F3FF',
       border: '#DDD6FE',
       color: '#6D28D9',
-      badge: '📖 Story Time',
+      badge: 'Story Time',
       accent: '#8B5CF6'
     };
   }
@@ -106,7 +110,7 @@ const getActivityStyle = (subject: string) => {
       bg: '#FDF4FF',
       border: '#F5D0FE',
       color: '#A21CAF',
-      badge: '🎵 Rhymes & Music',
+      badge: 'Rhymes & Music',
       accent: '#D946EF'
     };
   }
@@ -115,7 +119,7 @@ const getActivityStyle = (subject: string) => {
       bg: '#EEF2FF',
       border: '#C7D2FE',
       color: '#3730A3',
-      badge: '🔤 Early Learning',
+      badge: 'Early Learning',
       accent: '#6366F1'
     };
   }
@@ -124,7 +128,7 @@ const getActivityStyle = (subject: string) => {
       bg: '#FEFCE8',
       border: '#FEF08A',
       color: '#854D0E',
-      badge: '🌅 Circle Time',
+      badge: 'Circle Time',
       accent: '#EAB308'
     };
   }
@@ -133,7 +137,7 @@ const getActivityStyle = (subject: string) => {
       bg: '#F1F5F9',
       border: '#CBD5E1',
       color: '#475569',
-      badge: '💤 Rest Time',
+      badge: 'Rest Time',
       accent: '#64748B'
     };
   }
@@ -141,8 +145,8 @@ const getActivityStyle = (subject: string) => {
     bg: '#F8FAFC',
     border: '#E2E8F0',
     color: '#334155',
-    badge: '📚 Activity',
-    accent: '#3B82F6'
+    badge: 'Activity',
+    accent: '#0A66C2'
   };
 };
 
@@ -153,10 +157,23 @@ const TimetableManagement: React.FC = () => {
     try { return JSON.parse(localStorage.getItem('user') || '{}'); } catch { return {}; }
   })();
   const userRole = (loggedUser?.role || '').toLowerCase();
-  const isAdminOrSuperAdmin = userRole === 'admin' || userRole === 'school_admin' || userRole === 'super_admin' || userRole === 'owner';
+  const isSuperAdmin = userRole === 'super_admin' || userRole === 'owner' || loggedUser?.email === 'admin@edunive.com';
+  const isAdminOrSuperAdmin = userRole === 'admin' || userRole === 'school_admin' || isSuperAdmin;
   
   // Dedicated Teacher Assigned Grade Resolution
   const teacherAssignedGrade = loggedUser?.grade || loggedUser?.assigned_grade || loggedUser?.class || loggedUser?.class_name || loggedUser?.department || '';
+
+  const userBranch = (() => {
+    if (loggedUser?.branchName) return loggedUser.branchName;
+    if (loggedUser?.school_name) return loggedUser.school_name;
+    const str = `${loggedUser?.firstName || ''} ${loggedUser?.lastName || ''} ${loggedUser?.email || ''}`.toLowerCase();
+    if (str.includes('chikhali')) return 'Chikhali Branch';
+    if (str.includes('dudulgaon')) return 'Dudulgaon Branch';
+    return 'Chinchwad Branch';
+  })();
+
+  const [selectedBranchFilter, setSelectedBranchFilter] = useState<string>(isSuperAdmin ? 'All' : userBranch);
+  const [dbBranches, setDbBranches] = useState<any[]>([]);
 
   // Data States
   const [classes, setClasses] = useState<ClassData[]>([]);
@@ -223,53 +240,93 @@ const TimetableManagement: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchClasses();
-    if (userRole === 'teacher' && teacherAssignedGrade) {
-      setSelectedGrade(teacherAssignedGrade);
-    }
+    apiClient.get('/franchise/branches').then(res => {
+      if (res.data?.data) setDbBranches(res.data.data);
+    }).catch(() => {});
   }, []);
 
-  useEffect(() => {
-    if (selectedGrade) {
-      fetchTimetable();
-    } else {
-      setTimetable([]);
-    }
-  }, [selectedGrade]);
-
-  const fetchClasses = async () => {
+  const fetchClasses = useCallback(async () => {
     try {
-      const response = await apiClient.get('/classes');
+      const selectedBranchObj = dbBranches.find(b => b.name === selectedBranchFilter || b.name?.toLowerCase().includes(selectedBranchFilter.toLowerCase().replace(' branch', '')));
+      const schoolId = selectedBranchObj?.id || (selectedBranchFilter !== 'All' ? loggedUser?.school_id : null);
+      const params = (selectedBranchFilter !== 'All' && schoolId) ? { school_id: schoolId } : {};
+
+      const response = await apiClient.get('/classes', { params });
       const classesData = response.data || [];
       if (Array.isArray(classesData) && classesData.length > 0) {
-        setClasses(classesData);
+        // Strict deduplication by class name so "double double" never happens!
+        const uniqueMap = new Map<string, ClassData>();
+        classesData.forEach((c: any) => {
+          const norm = (c.name || '').trim();
+          const key = norm.toLowerCase();
+          if (key && !uniqueMap.has(key)) {
+            uniqueMap.set(key, { id: c.id, name: norm });
+          }
+        });
+        const deduplicated = Array.from(uniqueMap.values());
+        setClasses(deduplicated);
+
         if (userRole === 'teacher' && teacherAssignedGrade) {
           setSelectedGrade(teacherAssignedGrade);
-        } else if (!selectedGrade) {
-          setSelectedGrade(classesData[0].name);
+        } else if (!selectedGrade || !deduplicated.some(d => d.name.toLowerCase() === selectedGrade.toLowerCase())) {
+          setSelectedGrade(deduplicated[0]?.name || 'Nursery');
         }
       } else {
-        // Fallback default classes
-        setClasses(PRESET_CLASSES.map((c, i) => ({ id: String(i + 1), name: c.name })));
+        setClasses(PRESET_CLASSES.slice(0, 5).map((c, i) => ({ id: String(i + 1), name: c.name })));
       }
     } catch (error) {
       console.error('Failed to fetch classes', error);
-      setClasses(PRESET_CLASSES.map((c, i) => ({ id: String(i + 1), name: c.name })));
+      setClasses(PRESET_CLASSES.slice(0, 5).map((c, i) => ({ id: String(i + 1), name: c.name })));
     }
-  };
+  }, [dbBranches, selectedBranchFilter, selectedGrade, userRole, teacherAssignedGrade, loggedUser?.school_id]);
 
   useEffect(() => {
-    fetchStaff();
-  }, []);
+    fetchClasses();
+  }, [fetchClasses]);
 
-  const fetchStaff = async () => {
+  const fetchTimetable = useCallback(async () => {
+    if (!selectedGrade) {
+      setTimetable([]);
+      return;
+    }
+    setLoading(true);
     try {
-      const response = await apiClient.get('/admin/staff');
+      const selectedBranchObj = dbBranches.find(b => b.name === selectedBranchFilter || b.name?.toLowerCase().includes(selectedBranchFilter.toLowerCase().replace(' branch', '')));
+      const schoolId = selectedBranchObj?.id || (selectedBranchFilter !== 'All' ? loggedUser?.school_id : null);
+      const params = (selectedBranchFilter !== 'All' && schoolId) ? { school_id: schoolId } : {};
+
+      const response = await apiClient.get(`/timetable/${encodeURIComponent(selectedGrade)}`, { params });
+      setTimetable(response.data?.data || []);
+    } catch (error) {
+      console.error('Failed to fetch timetable', error);
+      setTimetable([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [dbBranches, selectedBranchFilter, selectedGrade, loggedUser?.school_id]);
+
+  useEffect(() => {
+    fetchTimetable();
+  }, [fetchTimetable]);
+
+  const fetchStaff = useCallback(async () => {
+    try {
+      const selectedBranchObj = dbBranches.find(b => b.name === selectedBranchFilter || b.name?.toLowerCase().includes(selectedBranchFilter.toLowerCase().replace(' branch', '')));
+      const schoolId = selectedBranchObj?.id || (selectedBranchFilter !== 'All' ? loggedUser?.school_id : null);
+      const params: any = { role: 'teacher' };
+      if (selectedBranchFilter !== 'All' && schoolId) {
+        params.school_id = schoolId;
+      }
+      const response = await apiClient.get('/admin/staff', { params });
       setStaffList(Array.isArray(response.data) ? response.data : (response.data?.data || []));
     } catch (err) {
       console.error(err);
     }
-  };
+  }, [dbBranches, selectedBranchFilter, loggedUser?.school_id]);
+
+  useEffect(() => {
+    fetchStaff();
+  }, [fetchStaff]);
 
   const fetchTeacherSubjects = async () => {
     if (!selectedGrade) return;
@@ -308,19 +365,6 @@ const TimetableManagement: React.FC = () => {
       fetchTeacherSubjects();
     } catch (err) {
       console.error(err);
-    }
-  };
-
-  const fetchTimetable = async () => {
-    setLoading(true);
-    try {
-      const response = await apiClient.get(`/timetable/${encodeURIComponent(selectedGrade)}`);
-      setTimetable(response.data?.data || []);
-    } catch (error) {
-      console.error('Failed to fetch timetable', error);
-      setTimetable([]);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -596,15 +640,22 @@ const TimetableManagement: React.FC = () => {
     weeklyMatrix[d] = timetable.filter(t => t.day_of_week === d).sort((a, b) => a.period_number - b.period_number);
   });
 
-  const allClassesList = classes.length > 0
-    ? classes
-    : PRESET_CLASSES.map(p => ({ id: p.name, name: p.name }));
+  // Strict Deduplication so each class name appears only once
+  const uniqueClassNames = new Set<string>();
+  const deduplicatedClasses: ClassData[] = [];
+  (classes.length > 0 ? classes : PRESET_CLASSES.slice(0, 5).map((p, i) => ({ id: String(i + 1), name: p.name }))).forEach(c => {
+    const key = (c.name || '').trim().toLowerCase();
+    if (key && !uniqueClassNames.has(key)) {
+      uniqueClassNames.add(key);
+      deduplicatedClasses.push(c);
+    }
+  });
 
   const allClassesMerged = (userRole === 'teacher' && teacherAssignedGrade)
-    ? (allClassesList.filter(c => c.name.toLowerCase() === teacherAssignedGrade.toLowerCase()).length > 0 
-        ? allClassesList.filter(c => c.name.toLowerCase() === teacherAssignedGrade.toLowerCase())
+    ? (deduplicatedClasses.filter(c => c.name.toLowerCase() === teacherAssignedGrade.toLowerCase()).length > 0 
+        ? deduplicatedClasses.filter(c => c.name.toLowerCase() === teacherAssignedGrade.toLowerCase())
         : [{ id: teacherAssignedGrade, name: teacherAssignedGrade }])
-    : allClassesList;
+    : deduplicatedClasses;
 
   return (
     <div className="dashboard-layout">
@@ -656,7 +707,7 @@ const TimetableManagement: React.FC = () => {
                 borderRadius: '0.75rem',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
               }}>
-                <span style={{ fontSize: '1rem' }}>👩‍🏫</span>
+                <GraduationCap size={18} color="#15803D" />
                 <div>
                   <span style={{ fontSize: '0.68rem', color: '#15803D', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.4px', display: 'block' }}>
                     Dedicated Class Teacher ({selectedGrade}):
@@ -809,24 +860,31 @@ const TimetableManagement: React.FC = () => {
           
           {/* 1. Class Selection Chips */}
           <div style={{ marginBottom: '1.25rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', flexWrap: 'wrap', gap: '0.75rem' }}>
               <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <Layers size={15} color="#EC4899" /> {userRole === 'teacher' && teacherAssignedGrade ? 'My Assigned Class' : 'Select Class'}
               </span>
-              <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>
-                Active: <strong style={{ color: '#DB2777' }}>{selectedGrade}</strong> ({timetable.length} total periods)
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                <BranchSelector
+                  value={selectedBranchFilter}
+                  onChange={(val) => setSelectedBranchFilter(val)}
+                  branches={dbBranches}
+                  isSuperAdmin={isSuperAdmin}
+                  userBranch={userBranch}
+                />
+                <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>
+                  Active: <strong style={{ color: '#DB2777' }}>{selectedGrade}</strong> ({timetable.length} total periods)
+                </span>
+              </div>
             </div>
 
             <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
               {allClassesMerged.map(cls => {
-                const isSelected = selectedGrade === cls.name;
-                const presetMeta = PRESET_CLASSES.find(p => p.name.toLowerCase() === cls.name.toLowerCase());
-                const icon = presetMeta?.icon || '🎓';
+                const isSelected = selectedGrade.toLowerCase() === cls.name.toLowerCase();
                 
                 return (
                   <button
-                    key={cls.name}
+                    key={cls.id || cls.name}
                     type="button"
                     onClick={() => setSelectedGrade(cls.name)}
                     style={{
@@ -845,11 +903,11 @@ const TimetableManagement: React.FC = () => {
                       boxShadow: isSelected ? '0 4px 10px rgba(219, 39, 119, 0.15)' : 'none'
                     }}
                   >
-                    <span style={{ fontSize: '1.1rem' }}>{icon}</span>
+                    <BookOpen size={15} color={isSelected ? '#BE185D' : '#64748B'} />
                     <span>{cls.name}</span>
                     {isSelected && (
                       <span style={{ background: '#DB2777', color: 'white', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.65rem', fontWeight: 900 }}>
-                        ✓
+                        <Check size={11} strokeWidth={3} />
                       </span>
                     )}
                   </button>
@@ -1437,8 +1495,8 @@ const TimetableManagement: React.FC = () => {
                         cursor: 'pointer'
                       }}
                     >
-                      <div style={{ fontWeight: 900, color: presetTargetScope === 'week' ? '#BE185D' : '#1E293B', fontSize: '0.9rem' }}>
-                        🗓️ Entire Week (Mon-Fri)
+                      <div style={{ fontWeight: 900, color: presetTargetScope === 'week' ? '#BE185D' : '#1E293B', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <Calendar size={16} /> Entire Week (Mon-Fri)
                       </div>
                       <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '2px' }}>
                         Applies routine to all 5 weekdays
@@ -1457,8 +1515,8 @@ const TimetableManagement: React.FC = () => {
                         cursor: 'pointer'
                       }}
                     >
-                      <div style={{ fontWeight: 900, color: presetTargetScope === 'day' ? '#BE185D' : '#1E293B', fontSize: '0.9rem' }}>
-                        📅 {selectedDay} Only
+                      <div style={{ fontWeight: 900, color: presetTargetScope === 'day' ? '#BE185D' : '#1E293B', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <Clock size={16} /> {selectedDay} Only
                       </div>
                       <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '2px' }}>
                         Applies to selected day only
@@ -1543,7 +1601,7 @@ const TimetableManagement: React.FC = () => {
                       type="text" 
                       name="subject"
                       className="input-field" 
-                      placeholder="e.g. 🎨 Drawing & Coloring, 🔤 Phonics" 
+                      placeholder="e.g. Creative Art & Craft, Phonics, Number Concepts" 
                       value={formData.subject} 
                       onChange={handleInputChange} 
                       required 
@@ -1764,7 +1822,7 @@ const TimetableManagement: React.FC = () => {
               <div className="modal-header" style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #E2E8F0', background: 'linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%)' }}>
                 <div>
                   <h2 style={{ fontSize: '1.15rem', color: '#14532D', margin: 0, fontWeight: 900, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    👩‍🏫 Assign Class Teacher for {selectedGrade}
+                    <GraduationCap size={20} color="#15803D" /> Assign Class Teacher for {selectedGrade}
                   </h2>
                   <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#15803D' }}>
                     Dedicated educator managing all daily activity periods for <strong>{selectedGrade}</strong>
