@@ -1,9 +1,9 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiClient from '../../api/client';
-import Sidebar from '../../components/Sidebar';
+import SmartSidebar from '../../components/SmartSidebar';
 import BranchSelector from '../../components/BranchSelector';
-import { Search, Plus, Trash2, Users, ArrowLeft, X, Edit2 } from 'lucide-react';
+import { Search, Plus, Trash2, Users, ArrowLeft, X, Edit2, Building2 } from 'lucide-react';
 import './Directory.css';
 
 interface ClassItem {
@@ -15,6 +15,8 @@ interface ClassItem {
   enrolled_count?: number;
   vacant_seats?: number;
   class_teacher_id?: string;
+  school_id?: string;
+  branch_name?: string;
   teacher_first_name?: string;
   teacher_last_name?: string;
 }
@@ -29,7 +31,7 @@ const ClassesManagement: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', section: 'A', capacity: 30, description: '', class_teacher_id: '' });
   
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [editingClassId, setEditingClassId] = useState<string | null>(null);
+  const [editingClass, setEditingClass] = useState<ClassItem | null>(null);
   const [editFormData, setEditFormData] = useState({ name: '', section: 'A', capacity: 30, description: '', class_teacher_id: '' });
 
   const loggedUser = (() => {
@@ -62,11 +64,29 @@ const ClassesManagement: React.FC = () => {
     });
   }, []);
 
+  const getTeachersForBranch = (schoolId?: string | null) => {
+    let targetId = schoolId;
+    if (!targetId && selectedBranchFilter !== 'All') {
+      const bObj = dbBranches.find(b => b.name === selectedBranchFilter || b.name?.toLowerCase().includes(selectedBranchFilter.toLowerCase().replace(' branch', '')));
+      targetId = bObj?.id || loggedUser?.school_id;
+    }
+
+    return teachersList.filter((t: any) => {
+      // Exclude administrators (super admin, school admin)
+      if (t.role !== 'teacher') return false;
+      // If branch is specified, match school_id
+      if (targetId) {
+        return t.school_id === targetId;
+      }
+      return true;
+    });
+  };
+
   const fetchClasses = useCallback(async () => {
     try {
       const selectedBranchObj = dbBranches.find(b => b.name === selectedBranchFilter || b.name?.toLowerCase().includes(selectedBranchFilter.toLowerCase().replace(' branch', '')));
-      let schoolId = selectedBranchObj?.id || loggedUser?.school_id;
-      const params = (selectedBranchFilter !== 'All' || !isSuperAdmin) ? (schoolId ? { school_id: schoolId } : {}) : {};
+      let schoolId = selectedBranchObj?.id || (selectedBranchFilter !== 'All' ? loggedUser?.school_id : null);
+      const params = (selectedBranchFilter !== 'All' && schoolId) ? { school_id: schoolId } : {};
 
       const response = await apiClient.get('/classes', { params });
       setClasses(response.data || []);
@@ -82,7 +102,7 @@ const ClassesManagement: React.FC = () => {
   }, [fetchClasses]);
 
   const filteredClasses = classes.filter(c => 
-    `${c.name} ${c.section || ''} ${c.description || ''}`.toLowerCase().includes(search.toLowerCase())
+    `${c.name} ${c.section || ''} ${c.description || ''} ${c.branch_name || ''}`.toLowerCase().includes(search.toLowerCase())
   );
 
   const totalCapacity = classes.reduce((sum, c) => sum + (c.capacity || 30), 0);
@@ -96,7 +116,13 @@ const ClassesManagement: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await apiClient.post('/classes', formData);
+      const selectedBranchObj = dbBranches.find(b => b.name === selectedBranchFilter || b.name?.toLowerCase().includes(selectedBranchFilter.toLowerCase().replace(' branch', '')));
+      const schoolId = selectedBranchObj?.id || loggedUser?.school_id;
+
+      await apiClient.post('/classes', {
+        ...formData,
+        school_id: schoolId
+      });
       setIsAddModalOpen(false);
       setFormData({ name: '', section: 'A', capacity: 30, description: '', class_teacher_id: '' });
       fetchClasses();
@@ -107,7 +133,7 @@ const ClassesManagement: React.FC = () => {
   };
 
   const handleOpenEdit = (cls: ClassItem) => {
-    setEditingClassId(cls.id);
+    setEditingClass(cls);
     setEditFormData({
       name: cls.name || '',
       section: cls.section || 'A',
@@ -124,11 +150,11 @@ const ClassesManagement: React.FC = () => {
 
   const handleUpdateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingClassId) return;
+    if (!editingClass) return;
     try {
-      await apiClient.put(`/classes/${editingClassId}`, editFormData);
+      await apiClient.put(`/classes/${editingClass.id}`, editFormData);
       setIsEditModalOpen(false);
-      setEditingClassId(null);
+      setEditingClass(null);
       fetchClasses();
     } catch (error) {
       console.error('Failed to update class', error);
@@ -149,7 +175,7 @@ const ClassesManagement: React.FC = () => {
 
   return (
     <div className="dashboard-layout">
-      <Sidebar />
+      <SmartSidebar />
       <main className="main-content" style={{ position: "relative", zIndex: 10 }}>
         <header className="header" style={{ marginBottom: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -192,7 +218,7 @@ const ClassesManagement: React.FC = () => {
             </div>
             <div>
               <p style={{ margin: 0, color: '#16A34A', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase' }}>Vacant Seats for Admission</p>
-              <h3 style={{ margin: '0.2rem 0 0 0', color: '#15803D', fontSize: '1.6rem', fontWeight: 900 }}>{totalVacant} Seats Available 🟢</h3>
+              <h3 style={{ margin: '0.2rem 0 0 0', color: '#15803D', fontSize: '1.6rem', fontWeight: 900 }}>{totalVacant} Seats Available</h3>
             </div>
           </div>
         </div>
@@ -246,8 +272,13 @@ const ClassesManagement: React.FC = () => {
                     return (
                       <tr key={cls.id}>
                         <td>
-                          <div className="font-bold text-main" style={{ fontSize: '1.1rem', color: '#0F172A' }}>
+                          <div className="font-bold text-main" style={{ fontSize: '1.05rem', color: '#0F172A', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                             {cls.name}
+                            {cls.branch_name && selectedBranchFilter === 'All' && (
+                              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#2563EB', background: '#EFF6FF', border: '1px solid #DBEAFE', padding: '0.15rem 0.5rem', borderRadius: '999px', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                                <Building2 size={11} /> {cls.branch_name}
+                              </span>
+                            )}
                           </div>
                           {cls.description && (
                             <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px' }}>
@@ -334,7 +365,7 @@ const ClassesManagement: React.FC = () => {
                   })
                 ) : (
                   <tr>
-                    <td colSpan={7} className="text-center py-8 text-muted">
+                    <td colSpan={8} className="text-center py-8 text-muted">
                       No classes found matching search criteria.
                     </td>
                   </tr>
@@ -371,9 +402,9 @@ const ClassesManagement: React.FC = () => {
                     onChange={handleInputChange as any}
                   >
                     <option value="">-- No Teacher Assigned --</option>
-                    {teachersList.map((t: any) => (
+                    {getTeachersForBranch().map((t: any) => (
                       <option key={t.id} value={t.id}>
-                        {t.first_name} {t.last_name || ''} ({t.email || t.role || 'Teacher'})
+                        {t.first_name} {t.last_name || ''} {t.branch_name ? `(${t.branch_name})` : ''}
                       </option>
                     ))}
                   </select>
@@ -396,12 +427,19 @@ const ClassesManagement: React.FC = () => {
           </div>
         )}
 
-        {isEditModalOpen && (
+        {isEditModalOpen && editingClass && (
           <div className="modal-overlay">
             <div className="modal-content">
               <div className="modal-header">
-                <h2>Edit Class & Available Seats</h2>
-                <button className="icon-btn" onClick={() => setIsEditModalOpen(false)}>
+                <div>
+                  <h2 style={{ margin: 0 }}>Edit Class & Available Seats</h2>
+                  {editingClass.branch_name && (
+                    <p style={{ margin: '4px 0 0 0', fontSize: '0.8rem', color: '#64748B' }}>
+                      Branch: <strong>{editingClass.branch_name}</strong>
+                    </p>
+                  )}
+                </div>
+                <button className="icon-btn" onClick={() => { setIsEditModalOpen(false); setEditingClass(null); }}>
                   <X size={20} />
                 </button>
               </div>
@@ -439,12 +477,17 @@ const ClassesManagement: React.FC = () => {
                     onChange={handleEditInputChange}
                   >
                     <option value="">-- No Teacher Assigned --</option>
-                    {teachersList.map((t: any) => (
+                    {getTeachersForBranch(editingClass.school_id).map((t: any) => (
                       <option key={t.id} value={t.id}>
-                        {t.first_name} {t.last_name || ''} ({t.email || t.role || 'Teacher'})
+                        {t.first_name} {t.last_name || ''} {t.branch_name ? `(${t.branch_name})` : ''}
                       </option>
                     ))}
                   </select>
+                  {getTeachersForBranch(editingClass.school_id).length === 0 && (
+                    <p style={{ margin: '4px 0 0 0', fontSize: '0.75rem', color: '#94A3B8' }}>
+                      Note: No teaching staff added in this branch yet. You can add teachers in Staff Directory.
+                    </p>
+                  )}
                 </div>
                 <div className="form-group">
                   <label>Total Seats Capacity</label>
@@ -473,7 +516,7 @@ const ClassesManagement: React.FC = () => {
                 </div>
                 
                 <div className="modal-actions">
-                  <button type="button" className="btn-secondary" onClick={() => setIsEditModalOpen(false)}>Cancel</button>
+                  <button type="button" className="btn-secondary" onClick={() => { setIsEditModalOpen(false); setEditingClass(null); }}>Cancel</button>
                   <button type="submit" className="btn-primary" style={{ background: '#2563EB' }}>Update Class Details</button>
                 </div>
               </form>

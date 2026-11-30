@@ -17,28 +17,32 @@ const getClasses = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
         const tenantSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req);
         // Delete any legacy standalone 'Kg' or 'KG' entry if present
         yield database_1.pool.query(`DELETE FROM classes WHERE LOWER(TRIM(name)) = 'kg'`).catch(() => null);
-        // Auto-seed standard preschool classes if empty
-        const checkCount = yield database_1.pool.query('SELECT COUNT(*) FROM classes');
-        if (parseInt(checkCount.rows[0].count || '0') === 0) {
-            yield database_1.pool.query(`
-        INSERT INTO classes (name, section, capacity, description) VALUES
-        ('Playgroup', 'A', 30, 'Playgroup (1.5 - 2.5 yrs)'),
-        ('Nursery', 'A', 30, 'Nursery (2.5 - 3.5 yrs)'),
-        ('Jr KG', 'A', 30, 'Junior KG / LKG (3.5 - 4.5 yrs)'),
-        ('Sr KG', 'A', 30, 'Senior KG / UKG (4.5 - 6 yrs)'),
-        ('Daycare', 'A', 20, 'Full Day & Half Daycare Services')
-      `).catch(() => null);
+        // If specific branch is requested or non-super-admin, ensure standard classes exist for that branch
+        if (tenantSchoolId) {
+            const checkCount = yield database_1.pool.query('SELECT COUNT(*) FROM classes WHERE school_id = $1', [tenantSchoolId]);
+            if (parseInt(checkCount.rows[0].count || '0') === 0) {
+                yield database_1.pool.query(`
+          INSERT INTO classes (school_id, name, section, capacity, description) VALUES
+          ($1, 'Playgroup', 'A', 30, 'Playgroup (1.5 - 2.5 yrs)'),
+          ($1, 'Nursery', 'A', 30, 'Nursery (2.5 - 3.5 yrs)'),
+          ($1, 'LKG', 'A', 30, 'Junior KG / LKG (3.5 - 4.5 yrs)'),
+          ($1, 'UKG', 'A', 30, 'Senior KG / UKG (4.5 - 6 yrs)'),
+          ($1, 'Daycare', 'A', 20, 'Daycare Full Day Care')
+        `, [tenantSchoolId]).catch(() => null);
+            }
         }
         const result = yield database_1.pool.query(`SELECT c.id, c.name, COALESCE(c.section, 'A') AS section, COALESCE(c.capacity, 30) AS capacity,
-              c.description, c.created_at, c.class_teacher_id, 
+              c.description, c.created_at, c.class_teacher_id, c.school_id,
+              s.name AS branch_name,
               u.first_name AS teacher_first_name, u.last_name AS teacher_last_name,
               COUNT(st.id)::int AS enrolled_count,
               GREATEST(COALESCE(c.capacity, 30) - COUNT(st.id)::int, 0)::int AS vacant_seats
        FROM classes c
+       LEFT JOIN schools s ON c.school_id = s.id
        LEFT JOIN users u ON c.class_teacher_id = u.id
        LEFT JOIN students st ON (
          st.is_active = true 
-         AND ($1::uuid IS NULL OR st.school_id = $1)
+         AND (st.school_id = c.school_id OR (c.school_id IS NULL AND ($1::uuid IS NULL OR st.school_id = $1)))
          AND (
            LOWER(TRIM(st.grade)) = LOWER(TRIM(c.name))
            OR LOWER(TRIM(st.grade)) LIKE LOWER(TRIM(c.name)) || '%'
@@ -49,9 +53,9 @@ const getClasses = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
            OR (LOWER(c.name) LIKE '%daycare%' AND LOWER(st.grade) LIKE '%daycare%')
          )
        )
-       WHERE ($1::uuid IS NULL OR c.school_id = $1 OR c.school_id IS NULL)
-       GROUP BY c.id, u.first_name, u.last_name
-       ORDER BY c.created_at ASC, c.name ASC`, [tenantSchoolId || null]);
+       WHERE ($1::uuid IS NULL OR c.school_id = $1)
+       GROUP BY c.id, s.name, u.first_name, u.last_name
+       ORDER BY s.name ASC, c.created_at ASC, c.name ASC`, [tenantSchoolId || null]);
         res.json(result.rows);
     }
     catch (error) {
@@ -61,20 +65,21 @@ const getClasses = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
 });
 exports.getClasses = getClasses;
 const createClass = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const { name, section, capacity, description, class_teacher_id } = req.body;
+    const { name, section, capacity, description, class_teacher_id, school_id } = req.body;
     if (!name) {
         res.status(400).json({ error: 'Class name is required' });
         return;
     }
+    const resolvedSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req) || school_id || null;
     try {
-        const result = yield database_1.pool.query(`INSERT INTO classes (name, section, capacity, description, class_teacher_id) 
-       VALUES ($1, $2, $3, $4, $5) RETURNING *`, [name, section || 'A', capacity ? parseInt(capacity) : 30, description || null, class_teacher_id || null]);
+        const result = yield database_1.pool.query(`INSERT INTO classes (name, section, capacity, description, class_teacher_id, school_id) 
+       VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`, [name, section || 'A', capacity ? parseInt(capacity) : 30, description || null, class_teacher_id || null, resolvedSchoolId]);
         res.status(201).json(result.rows[0]);
     }
     catch (error) {
         console.error('Create class error:', error);
         if (error.code === '23505') {
-            res.status(400).json({ error: 'A class with this name already exists' });
+            res.status(400).json({ error: 'A class with this name already exists in this branch' });
         }
         else {
             res.status(500).json({ error: 'Internal server error' });
