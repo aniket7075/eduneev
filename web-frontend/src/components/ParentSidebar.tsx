@@ -10,6 +10,26 @@ import './ParentSidebar.css';
 const ParentSidebar: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const navContainerRef = React.useRef<HTMLDivElement>(null);
+
+  // Restore scroll position so sidebar doesn't jump back to top on click/navigation
+  React.useEffect(() => {
+    const savedScroll = sessionStorage.getItem('parent_sidebar_scroll');
+    if (navContainerRef.current) {
+      if (savedScroll !== null) {
+        navContainerRef.current.scrollTop = Number(savedScroll);
+      } else {
+        const activeLink = navContainerRef.current.querySelector('.parent-nav-link.active');
+        if (activeLink) {
+          activeLink.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+        }
+      }
+    }
+  }, []);
+
+  const handleNavScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    sessionStorage.setItem('parent_sidebar_scroll', String(e.currentTarget.scrollTop));
+  };
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -49,7 +69,7 @@ const ParentSidebar: React.FC = () => {
         </div>
       </div>
 
-      <div className="parent-nav-links">
+      <div className="parent-nav-links" ref={navContainerRef} onScroll={handleNavScroll}>
         {navItems.map((item, index) => {
           const IconComponent = item.icon;
           return (

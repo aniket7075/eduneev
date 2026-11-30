@@ -22,6 +22,26 @@ interface NavSection {
 const Sidebar: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const navContainerRef = React.useRef<HTMLDivElement>(null);
+
+  // Restore scroll position so sidebar doesn't jump back to top on click/navigation
+  React.useEffect(() => {
+    const savedScroll = sessionStorage.getItem('admin_sidebar_scroll');
+    if (navContainerRef.current) {
+      if (savedScroll !== null) {
+        navContainerRef.current.scrollTop = Number(savedScroll);
+      } else {
+        const activeLink = navContainerRef.current.querySelector('.nav-link.active');
+        if (activeLink) {
+          activeLink.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+        }
+      }
+    }
+  }, []);
+
+  const handleNavScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    sessionStorage.setItem('admin_sidebar_scroll', String(e.currentTarget.scrollTop));
+  };
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -147,7 +167,7 @@ const Sidebar: React.FC = () => {
         />
       </div>
 
-      <div className="nav-links">
+      <div className="nav-links" ref={navContainerRef} onScroll={handleNavScroll}>
         {navSections.map((section, sIdx) => (
           <div key={sIdx}>
             {section.titleKey && <div className="nav-section-title">{t(section.titleKey)}</div>}
