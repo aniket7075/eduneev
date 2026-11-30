@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import apiClient from '../../api/client';
 import Sidebar from '../../components/Sidebar';
 import BranchSelector from '../../components/BranchSelector';
-import { Search, Plus, Edit2, Trash2, ArrowLeft, Users, Briefcase, UserCheck, ShieldCheck, Key, CheckSquare, Square, X } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, ArrowLeft, Users, Briefcase, UserCheck, ShieldCheck, Key, CheckSquare, Square, X, RefreshCw } from 'lucide-react';
 import './Directory.css';
 
 interface Staff {
@@ -376,7 +376,7 @@ const StaffDirectory: React.FC = () => {
               title="Auto-Assign and Standardize all Employee IDs per branch"
               style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: '#F8FAFC', border: '1px solid #CBD5E1', color: '#1E293B', fontWeight: 800, padding: '0.6rem 1rem', borderRadius: '0.75rem', cursor: 'pointer', fontSize: '0.85rem' }}
             >
-              🔄 Standardize Employee IDs
+              <RefreshCw size={15} /> Standardize Employee IDs
             </button>
             <button 
               className="btn-primary" 
