@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiClient from '../../api/client';
 import SmartSidebar from '../../components/SmartSidebar';
+import BranchSelector from '../../components/BranchSelector';
 import { Search, Plus, ArrowLeft, Receipt, CheckCircle, Wallet, Users, User, LayoutList, Printer, X, FileText, Phone, Download, AlertTriangle, Bell } from 'lucide-react';
 import EduneevInvoiceModal, { type EduneevInvoiceData } from '../../components/EduneevInvoiceModal';
 import { formatDateToDDMMYYYY } from '../../utils/dateUtils';
@@ -1325,25 +1326,13 @@ const FeesManagement: React.FC = () => {
               </div>
 
               {/* Branch Isolation Selector */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: '#F8FAFC', padding: '0.45rem 0.8rem', borderRadius: '0.75rem', border: '1px solid #CBD5E1' }}>
-                <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 800 }}>BRANCH:</span>
-                <select 
-                  value={selectedBranchFilter}
-                  onChange={(e) => setSelectedBranchFilter(e.target.value)}
-                  disabled={!isSuperAdmin}
-                  style={{ border: 'none', background: 'transparent', fontWeight: 800, color: '#1E293B', outline: 'none', cursor: isSuperAdmin ? 'pointer' : 'not-allowed', fontSize: '0.85rem' }}
-                >
-                  <option value="Chinchwad Branch">Chinchwad Branch (Main Branch)</option>
-                  {dbBranches.length > 0 ? (
-                    dbBranches
-                      .filter((b: any) => !b.name?.toLowerCase().includes('chinchwad'))
-                      .map((b: any) => (
-                        <option key={b.id} value={b.name}>{b.name} (Franchise)</option>
-                      ))
-                  ) : null}
-                  {isSuperAdmin && <option value="All">All Branches (HQ + Franchises)</option>}
-                </select>
-              </div>
+              <BranchSelector
+                value={selectedBranchFilter}
+                onChange={(val) => setSelectedBranchFilter(val)}
+                branches={dbBranches}
+                isSuperAdmin={isSuperAdmin}
+                userBranch={userBranch}
+              />
             </div>
             
             <div style={{ display: 'flex', gap: '0.4rem', overflowX: 'auto', paddingBottom: '0.25rem' }}>

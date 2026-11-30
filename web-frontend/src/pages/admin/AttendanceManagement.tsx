@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiClient from '../../api/client';
 import SmartSidebar from '../../components/SmartSidebar';
+import BranchSelector from '../../components/BranchSelector';
 import { 
   ArrowLeft, ScanFace, QrCode, User, LayoutDashboard, CheckSquare, Save, 
   Calendar, Printer, Plus, Search, X, Download, FileSpreadsheet, FileText, Layers,
@@ -1263,30 +1264,13 @@ const AttendanceManagement: React.FC = () => {
                 </button>
               )}
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: 'white', padding: '0.45rem 0.9rem', borderRadius: '0.85rem', border: '1px solid #CBD5E1', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B' }}>BRANCH:</span>
-                <select 
-                  value={selectedBranch} 
-                  onChange={(e) => setSelectedBranch(e.target.value)}
-                  disabled={!isSuperAdmin}
-                  style={{ border: 'none', background: 'transparent', fontWeight: 800, color: '#1E293B', outline: 'none', cursor: isSuperAdmin ? 'pointer' : 'not-allowed', fontSize: '0.85rem' }}
-                >
-                  {isSuperAdmin && <option value="All">All Franchise Branches</option>}
-                  {dbBranches.length > 0 ? (
-                    dbBranches
-                      .filter((b: any) => isSuperAdmin || b.name?.toLowerCase().includes(userBranch.toLowerCase().replace(' branch', '')))
-                      .map((b: any) => (
-                        <option key={b.id} value={b.name}>{b.name}</option>
-                      ))
-                  ) : (
-                    userBranch !== 'All' ? (
-                      <option value={userBranch}>{userBranch}</option>
-                    ) : (
-                      <option value="All">Loading Branches...</option>
-                    )
-                  )}
-                </select>
-              </div>
+              <BranchSelector
+                value={selectedBranch}
+                onChange={(val) => setSelectedBranch(val)}
+                branches={dbBranches}
+                isSuperAdmin={isSuperAdmin}
+                userBranch={userBranch}
+              />
 
               {!isTeacher && (
                 <button 

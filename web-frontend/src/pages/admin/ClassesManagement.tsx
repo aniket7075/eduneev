@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiClient from '../../api/client';
 import Sidebar from '../../components/Sidebar';
+import BranchSelector from '../../components/BranchSelector';
 import { Search, Plus, Trash2, Users, ArrowLeft, X, Edit2 } from 'lucide-react';
 import './Directory.css';
 
@@ -209,30 +210,13 @@ const ClassesManagement: React.FC = () => {
             </div>
 
             {/* Branch Isolation Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: '#F8FAFC', padding: '0.4rem 0.8rem', borderRadius: '0.85rem', border: '1px solid #CBD5E1' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748B' }}>BRANCH:</span>
-              <select 
-                value={selectedBranchFilter} 
-                onChange={(e) => setSelectedBranchFilter(e.target.value)}
-                disabled={!isSuperAdmin}
-                style={{ border: 'none', background: 'transparent', fontWeight: 800, color: '#1E293B', outline: 'none', cursor: isSuperAdmin ? 'pointer' : 'not-allowed', fontSize: '0.85rem' }}
-              >
-                {isSuperAdmin && <option value="All">All Franchise Branches</option>}
-                {dbBranches.length > 0 ? (
-                  dbBranches
-                    .filter((b: any) => isSuperAdmin || b.name?.toLowerCase().includes(userBranch.toLowerCase().replace(' branch', '')))
-                    .map((b: any) => (
-                      <option key={b.id} value={b.name}>{b.name}</option>
-                    ))
-                ) : (
-                  userBranch !== 'All' ? (
-                    <option value={userBranch}>{userBranch}</option>
-                  ) : (
-                    <option value="All">Loading Branches...</option>
-                  )
-                )}
-              </select>
-            </div>
+            <BranchSelector
+              value={selectedBranchFilter}
+              onChange={(val) => setSelectedBranchFilter(val)}
+              branches={dbBranches}
+              isSuperAdmin={isSuperAdmin}
+              userBranch={userBranch}
+            />
           </div>
 
           {loading ? (
