@@ -764,26 +764,30 @@ const FranchiseManagement: React.FC = () => {
               </div>
             </div>
 
-            {!isSuperAdmin && (
+            {!isSuperAdmin && (() => {
+              const b = displayBranches[0];
+              const rev = b?.monthly_revenue ? parseFloat(b.monthly_revenue) : 0;
+              const pct = b?.royalty_percentage !== undefined && b?.royalty_percentage !== null ? parseFloat(b.royalty_percentage) : 10;
+              const royaltyDue = Math.round((rev * pct) / 100);
+              return (
               <div style={{ background: 'linear-gradient(135deg, #EEF2FF, #E0E7FF)', border: '1px solid #C7D2FE', borderRadius: '1rem', padding: '1.25rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', fontWeight: 900, color: '#4338CA', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                     Super Admin Franchise Agreement
                   </span>
-                  <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#1E1B4B', margin: '0.2rem 0' }}>
-                    Your Branch Royalty Share: <span style={{ color: '#4F46E5' }}>{displayBranches[0]?.royalty_percentage || 10}%</span>
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#1E1B4B', margin: '0.2rem 0', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                    <span>Your Branch Royalty Share: <span style={{ color: '#4F46E5' }}>{pct}%</span></span>
+                    <span style={{ background: '#FFFFFF', color: '#4338CA', padding: '0.2rem 0.75rem', borderRadius: '999px', fontSize: '0.95rem', border: '1px solid #C7D2FE' }}>
+                      Payable Amount: ₹ {royaltyDue.toLocaleString('en-IN')}
+                    </span>
                   </h3>
                   <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
-                    This royalty percentage is set by Super Admin. Monthly royalty amount is calculated automatically from student fee collections.
+                    This royalty percentage is set by Super Admin. Monthly royalty amount (₹ {royaltyDue.toLocaleString('en-IN')}) is calculated automatically from your branch&apos;s fee collections (₹ {rev.toLocaleString('en-IN')}).
                   </p>
                 </div>
                 <button 
                   className="btn-primary"
                   onClick={() => {
-                    const b = displayBranches[0];
-                    const rev = b?.monthly_revenue ? parseFloat(b.monthly_revenue) : 0;
-                    const pct = b?.royalty_percentage ? parseFloat(b.royalty_percentage) : 10;
-                    const royaltyDue = Math.round((rev * pct) / 100);
                     setUploadProofForm(prev => ({
                       ...prev,
                       branch_name: b?.name || userBranchName,
@@ -797,7 +801,8 @@ const FranchiseManagement: React.FC = () => {
                   Submit Royalty Payment Proof
                 </button>
               </div>
-            )}
+              );
+            })()}
 
             <table className="data-table">
               <thead>
