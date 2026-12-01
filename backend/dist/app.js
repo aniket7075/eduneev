@@ -52,7 +52,7 @@ const app = (0, express_1.default)();
 // CORS – allow configured origins or reflect request origin safely
 const rawCorsOrigin = process.env.CORS_ORIGIN;
 const configuredOrigins = rawCorsOrigin ? rawCorsOrigin.split(',').map((o) => o.trim()) : ['*'];
-app.use((0, cors_1.default)({
+const corsOptions = {
     origin: (origin, callback) => {
         if (!origin || configuredOrigins.includes('*') || configuredOrigins.includes(origin)) {
             return callback(null, true);
@@ -67,9 +67,10 @@ app.use((0, cors_1.default)({
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin'],
     exposedHeaders: ['Content-Range', 'X-Content-Range'],
     optionsSuccessStatus: 204,
-}));
+};
+app.use((0, cors_1.default)(corsOptions));
 // Preflight handler
-app.options(/(.*)/, (0, cors_1.default)());
+app.options(/(.*)/, (0, cors_1.default)(corsOptions));
 // Body parsers
 app.use(express_1.default.json({ limit: '100mb' }));
 app.use(express_1.default.urlencoded({ extended: true, limit: '100mb' }));
