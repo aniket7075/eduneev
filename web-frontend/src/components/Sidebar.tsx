@@ -80,7 +80,7 @@ const Sidebar: React.FC = () => {
         { nameKey: 'studentsDirectory', path: '/admin/students', icon: Users },
         ...(!isTeacher ? [
           { nameKey: 'staffDirectory', path: '/admin/staff', icon: GraduationCap },
-          ...(isSuperAdmin ? [{ nameKey: 'branchAdmins', label: 'Branch Admins', path: '/admin/branch-admins', icon: ShieldCheck }] : []),
+          ...(isSuperAdmin ? [{ nameKey: 'branchAdmins', path: '/admin/branch-admins', icon: ShieldCheck }] : []),
           { nameKey: 'classesManagement', path: '/admin/classes', icon: BookOpen },
           { nameKey: 'certificates', path: '/admin/certificates', icon: Ribbon },
         ] : []),
