@@ -1412,7 +1412,7 @@ const FeesManagement: React.FC = () => {
                           <div style={{ fontSize: '1.05rem' }}>₹ {balanceNum.toLocaleString()}</div>
                           {balanceNum > 0 && (
                             <div style={{ fontSize: '0.72rem', fontWeight: 800, color: fee.earliest_due_date && new Date(fee.earliest_due_date) < new Date() ? '#DC2626' : '#D97706', marginTop: '2px' }}>
-                              {fee.earliest_due_date ? (new Date(fee.earliest_due_date) < new Date() ? `🔴 Overdue: ${formatDateToDDMMYYYY(fee.earliest_due_date)}` : `📅 Due: ${formatDateToDDMMYYYY(fee.earliest_due_date)}`) : '⚠️ Installment Due'}
+                              {fee.earliest_due_date ? (new Date(fee.earliest_due_date) < new Date() ? `Overdue: ${formatDateToDDMMYYYY(fee.earliest_due_date)}` : `Due: ${formatDateToDDMMYYYY(fee.earliest_due_date)}`) : 'Installment Due'}
                             </div>
                           )}
                         </td>
@@ -2605,12 +2605,12 @@ const FeesManagement: React.FC = () => {
                   }
                 }
               `}</style>
-              <div className="modal-content" style={{ maxWidth: '980px', width: '95%', maxHeight: '90vh', display: 'flex', flexDirection: 'column', background: 'white' }}>
+              <div className="modal-content" style={{ maxWidth: '1000px', width: '94%', maxHeight: '90vh', display: 'flex', flexDirection: 'column', background: 'white', margin: 'auto', borderRadius: '1rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
                 {/* Modal Top Control Header */}
                 <div className="modal-header no-print" style={{ borderBottom: '2px solid #E2E8F0', paddingBottom: '0.85rem' }}>
                   <div>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0F172A', display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
-                      📊 Pending Fees & Defaulters Statement Report
+                      Pending Fees &amp; Defaulters Statement Report
                     </h2>
                     <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748B' }}>
                       Branch: <strong>{selectedBranchFilter}</strong> | Prepared By: <strong>{getLoggedInAdminAttribution()}</strong>
@@ -2771,7 +2771,7 @@ const FeesManagement: React.FC = () => {
                                     color: isOverdue ? '#DC2626' : '#92400E',
                                     padding: '2px 8px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 800
                                   }}>
-                                    {isOverdue ? '🔴 Overdue: ' : '📅 Due: '} {formatDateToDDMMYYYY(s.earliest_due_date)}
+                                    {isOverdue ? 'Overdue: ' : 'Due: '} {formatDateToDDMMYYYY(s.earliest_due_date)}
                                   </span>
                                 ) : (
                                   <span style={{ background: '#F1F5F9', color: '#475569', padding: '2px 8px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700 }}>
