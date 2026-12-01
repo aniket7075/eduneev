@@ -7,10 +7,15 @@ const express_1 = require("express");
 const admin_controller_1 = require("../controllers/admin.controller");
 const multer_1 = __importDefault(require("multer"));
 const fs_1 = __importDefault(require("fs"));
-// Ensure uploads directory exists
-const uploadDir = 'uploads/';
-if (!fs_1.default.existsSync(uploadDir)) {
-    fs_1.default.mkdirSync(uploadDir, { recursive: true });
+// Ensure uploads directory exists (use /tmp/uploads on Vercel read-only filesystem)
+const uploadDir = process.env.VERCEL ? '/tmp/uploads' : 'uploads/';
+try {
+    if (!fs_1.default.existsSync(uploadDir)) {
+        fs_1.default.mkdirSync(uploadDir, { recursive: true });
+    }
+}
+catch (err) {
+    console.warn('Could not create uploadDir:', uploadDir);
 }
 const storage = multer_1.default.diskStorage({
     destination: (req, file, cb) => {

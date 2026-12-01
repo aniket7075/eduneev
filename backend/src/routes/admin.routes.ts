@@ -3,10 +3,14 @@ import { getAllStaff, createStaff, updateStaff, deleteStaff, getAllStudents, add
 import multer from 'multer';
 import fs from 'fs';
 
-// Ensure uploads directory exists
-const uploadDir = 'uploads/';
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
+// Ensure uploads directory exists (use /tmp/uploads on Vercel read-only filesystem)
+const uploadDir = process.env.VERCEL ? '/tmp/uploads' : 'uploads/';
+try {
+  if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+  }
+} catch (err) {
+  console.warn('Could not create uploadDir:', uploadDir);
 }
 
 const storage = multer.diskStorage({
