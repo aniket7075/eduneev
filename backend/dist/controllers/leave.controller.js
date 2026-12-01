@@ -11,6 +11,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deleteLeave = exports.updateLeave = exports.updateLeaveStatus = exports.getLeaves = exports.applyLeave = void 0;
 const database_1 = require("../config/database");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
 const notification_service_1 = require("../services/notification.service");
 const applyLeave = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     var _a, _b, _c;
@@ -73,19 +74,30 @@ const getLeaves = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
             queryParams = [userEmail];
         }
         else {
-            // Teacher or Admin sees all
+            const tenantSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req);
+            const isSuper = (0, auth_middleware_1.isSuperAdminUser)(req);
+            if (!tenantSchoolId && !isSuper) {
+                res.status(200).json({ data: [] });
+                return;
+            }
+            // Teacher or Admin sees only their branch's leaves (super admin can see all or filtered)
             query = `
         SELECT la.*, 
                s.first_name || ' ' || s.last_name AS student_name, 
                s.grade,
                s.admission_number,
+               s.school_id,
                p.name AS parent_name,
                p.contact_number
         FROM leave_applications la
         JOIN students s ON la.student_id = s.id
         LEFT JOIN parents p ON s.parent_id = p.id
+        ${tenantSchoolId ? 'WHERE s.school_id = $1' : ''}
         ORDER BY la.created_at DESC
       `;
+            if (tenantSchoolId) {
+                queryParams = [tenantSchoolId];
+            }
         }
         const result = yield database_1.pool.query(query, queryParams);
         res.status(200).json({ data: result.rows });

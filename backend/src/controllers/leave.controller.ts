@@ -1,6 +1,6 @@
 import { Response } from 'express';
 import { pool } from '../config/database';
-import { AuthRequest } from '../middlewares/auth.middleware';
+import { AuthRequest, getTenantSchoolId, isSuperAdminUser } from '../middlewares/auth.middleware';
 import { notifyLeaveStatus } from '../services/notification.service';
 
 export const applyLeave = async (req: AuthRequest, res: Response): Promise<void> => {
@@ -76,19 +76,32 @@ export const getLeaves = async (req: AuthRequest, res: Response): Promise<void> 
       `;
       queryParams = [userEmail];
     } else {
-      // Teacher or Admin sees all
+      const tenantSchoolId = getTenantSchoolId(req);
+      const isSuper = isSuperAdminUser(req);
+
+      if (!tenantSchoolId && !isSuper) {
+        res.status(200).json({ data: [] });
+        return;
+      }
+
+      // Teacher or Admin sees only their branch's leaves (super admin can see all or filtered)
       query = `
         SELECT la.*, 
                s.first_name || ' ' || s.last_name AS student_name, 
                s.grade,
                s.admission_number,
+               s.school_id,
                p.name AS parent_name,
                p.contact_number
         FROM leave_applications la
         JOIN students s ON la.student_id = s.id
         LEFT JOIN parents p ON s.parent_id = p.id
+        ${tenantSchoolId ? 'WHERE s.school_id = $1' : ''}
         ORDER BY la.created_at DESC
       `;
+      if (tenantSchoolId) {
+        queryParams = [tenantSchoolId];
+      }
     }
 
     const result = await pool.query(query, queryParams);

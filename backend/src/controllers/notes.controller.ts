@@ -1,6 +1,6 @@
 import { Response } from 'express';
 import { pool } from '../config/database';
-import { AuthRequest } from '../middlewares/auth.middleware';
+import { AuthRequest, getTenantSchoolId, isSuperAdminUser } from '../middlewares/auth.middleware';
 
 export const getNotes = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
@@ -28,15 +28,27 @@ export const getNotes = async (req: AuthRequest, res: Response): Promise<void> =
         OR ($1 = 'parent@eduneev.com')
       )`;
       params.push(userEmail, userId);
-    } else if (userRole === 'teacher') {
-      query += ` AND (
-        sn.teacher_id = $1 
-        OR LOWER(s.grade) IN (SELECT LOWER(name) FROM classes WHERE class_teacher_id = $1)
-      )`;
-      params.push(userId);
-    } else if (student_id) {
-      query += ` AND sn.student_id = $1`;
-      params.push(student_id);
+    } else {
+      const tenantSchoolId = getTenantSchoolId(req);
+      const isSuper = isSuperAdminUser(req);
+      if (!tenantSchoolId && !isSuper) {
+        res.status(200).json({ data: [] });
+        return;
+      }
+      if (tenantSchoolId) {
+        params.push(tenantSchoolId);
+        query += ` AND s.school_id = $${params.length}`;
+      }
+      if (userRole === 'teacher') {
+        params.push(userId);
+        query += ` AND (
+          sn.teacher_id = $${params.length} 
+          OR LOWER(s.grade) IN (SELECT LOWER(name) FROM classes WHERE class_teacher_id = $${params.length})
+        )`;
+      } else if (student_id) {
+        params.push(student_id);
+        query += ` AND sn.student_id = $${params.length}`;
+      }
     }
 
     query += ' ORDER BY sn.created_at DESC';

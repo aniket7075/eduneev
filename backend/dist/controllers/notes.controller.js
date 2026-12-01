@@ -11,6 +11,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deleteNote = exports.createNote = exports.getNotes = void 0;
 const database_1 = require("../config/database");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
 const getNotes = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     var _a, _b, _c, _d;
     try {
@@ -37,16 +38,28 @@ const getNotes = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
       )`;
             params.push(userEmail, userId);
         }
-        else if (userRole === 'teacher') {
-            query += ` AND (
-        sn.teacher_id = $1 
-        OR LOWER(s.grade) IN (SELECT LOWER(name) FROM classes WHERE class_teacher_id = $1)
-      )`;
-            params.push(userId);
-        }
-        else if (student_id) {
-            query += ` AND sn.student_id = $1`;
-            params.push(student_id);
+        else {
+            const tenantSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req);
+            const isSuper = (0, auth_middleware_1.isSuperAdminUser)(req);
+            if (!tenantSchoolId && !isSuper) {
+                res.status(200).json({ data: [] });
+                return;
+            }
+            if (tenantSchoolId) {
+                params.push(tenantSchoolId);
+                query += ` AND s.school_id = $${params.length}`;
+            }
+            if (userRole === 'teacher') {
+                params.push(userId);
+                query += ` AND (
+          sn.teacher_id = $${params.length} 
+          OR LOWER(s.grade) IN (SELECT LOWER(name) FROM classes WHERE class_teacher_id = $${params.length})
+        )`;
+            }
+            else if (student_id) {
+                params.push(student_id);
+                query += ` AND sn.student_id = $${params.length}`;
+            }
         }
         query += ' ORDER BY sn.created_at DESC';
         const result = yield database_1.pool.query(query, params).catch(() => ({ rows: [] }));
