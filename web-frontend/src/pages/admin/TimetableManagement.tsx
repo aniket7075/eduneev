@@ -23,6 +23,9 @@ interface TimetableEntry {
 interface ClassData {
   id: string;
   name: string;
+  class_teacher_id?: string;
+  teacher_first_name?: string;
+  teacher_last_name?: string;
 }
 
 const PRESET_CLASSES = [
@@ -260,7 +263,13 @@ const TimetableManagement: React.FC = () => {
           const norm = (c.name || '').trim();
           const key = norm.toLowerCase();
           if (key && !uniqueMap.has(key)) {
-            uniqueMap.set(key, { id: c.id, name: norm });
+            uniqueMap.set(key, {
+              id: c.id,
+              name: norm,
+              class_teacher_id: c.class_teacher_id,
+              teacher_first_name: c.teacher_first_name,
+              teacher_last_name: c.teacher_last_name,
+            });
           }
         });
         const deduplicated = Array.from(uniqueMap.values());
@@ -713,7 +722,13 @@ const TimetableManagement: React.FC = () => {
                     Dedicated Class Teacher ({selectedGrade}):
                   </span>
                   <span style={{ fontSize: '0.88rem', fontWeight: 900, color: '#14532D' }}>
-                    {classTeachers[selectedGrade] || 'Mrs. Ananya Sharma'}
+                    {(() => {
+                      const clsObj = classes.find(c => c.name.toLowerCase() === selectedGrade.toLowerCase());
+                      if (clsObj?.teacher_first_name) {
+                        return `${clsObj.teacher_first_name} ${clsObj.teacher_last_name || ''}`.trim();
+                      }
+                      return classTeachers[selectedGrade] || 'Not Assigned';
+                    })()}
                   </span>
                 </div>
                 {isAdminOrSuperAdmin && (
