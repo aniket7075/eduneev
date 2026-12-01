@@ -239,54 +239,73 @@ const getChatRooms = (req, res) => __awaiter(void 0, void 0, void 0, function* (
 });
 exports.getChatRooms = getChatRooms;
 const getChatStudents = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    var _a, _b;
+    var _a, _b, _c, _d, _e;
     try {
         const userId = (_a = req.user) === null || _a === void 0 ? void 0 : _a.id;
         const role = (_b = req.user) === null || _b === void 0 ? void 0 : _b.role;
+        const userEmail = ((_c = req.user) === null || _c === void 0 ? void 0 : _c.email) || '';
+        let tenantSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req) || ((_d = req.user) === null || _d === void 0 ? void 0 : _d.school_id) || null;
+        if (role === 'parent' && !tenantSchoolId) {
+            const stSchool = yield database_1.pool.query(`SELECT s.school_id FROM students s
+         LEFT JOIN parents p ON s.parent_id = p.id
+         WHERE s.parent_id = $1 OR LOWER(p.email) = LOWER($2)
+         LIMIT 1`, [userId, userEmail]);
+            tenantSchoolId = ((_e = stSchool.rows[0]) === null || _e === void 0 ? void 0 : _e.school_id) || null;
+        }
         if (role === 'teacher') {
             // Teacher can only see:
-            // 1) Students/Parents in their own assigned class
-            // 2) Other Staff members & Admins
+            // 1) Students/Parents in their own assigned class & branch
+            // 2) Other Staff members & Admins in their own branch
             const studentsRes = yield database_1.pool.query(`SELECT s.id, s.first_name, s.last_name, s.grade, s.profile_image_url, s.parent_id,
                 p.name AS parent_name, 'student' AS contact_type
          FROM students s
          LEFT JOIN parents p ON s.parent_id = p.id
          LEFT JOIN classes c ON (LOWER(s.grade) = LOWER(c.name))
-         WHERE s.is_active = true AND (c.class_teacher_id = $1 OR s.grade IN (SELECT name FROM classes WHERE class_teacher_id = $1))
-         ORDER BY s.first_name ASC`, [userId]);
+         WHERE s.is_active = true
+           AND ($2::uuid IS NULL OR s.school_id = $2)
+           AND (c.class_teacher_id = $1 OR s.grade IN (SELECT name FROM classes WHERE class_teacher_id = $1))
+         ORDER BY s.first_name ASC`, [userId, tenantSchoolId]);
             const staffRes = yield database_1.pool.query(`SELECT u.id, u.first_name, u.last_name, u.role, u.designation, 'staff' AS contact_type
          FROM users u
-         WHERE u.id != $1 AND u.role IN ('teacher', 'non_teaching_staff', 'school_admin', 'super_admin') AND u.is_active = true
-         ORDER BY u.first_name ASC`, [userId]);
+         WHERE u.id != $1
+           AND u.role IN ('teacher', 'non_teaching_staff', 'school_admin')
+           AND u.is_active = true
+           AND ($2::uuid IS NULL OR u.school_id = $2)
+         ORDER BY u.first_name ASC`, [userId, tenantSchoolId]);
             let studentList = studentsRes.rows;
-            // Fallback to all students if teacher doesn't have an assigned class row yet
             if (studentList.length === 0) {
                 const fallback = yield database_1.pool.query(`SELECT s.id, s.first_name, s.last_name, s.grade, s.profile_image_url, s.parent_id, p.name AS parent_name, 'student' AS contact_type
-           FROM students s LEFT JOIN parents p ON s.parent_id = p.id WHERE s.is_active = true ORDER BY s.first_name ASC`);
+           FROM students s LEFT JOIN parents p ON s.parent_id = p.id
+           WHERE s.is_active = true AND ($1::uuid IS NULL OR s.school_id = $1)
+           ORDER BY s.first_name ASC`, [tenantSchoolId]);
                 studentList = fallback.rows;
             }
             res.json({ data: [...studentList, ...staffRes.rows] });
         }
         else if (role === 'parent') {
-            // Parent CANNOT see other parents! Only their student's Class Teacher and Principal/School Admin
+            // Parent can ONLY chat with teachers and branch admin of their OWN branch
             const contacts = yield database_1.pool.query(`SELECT u.id, u.first_name, u.last_name, u.role, u.designation, 'staff' AS contact_type
          FROM users u
-         WHERE u.role IN ('teacher', 'school_admin', 'super_admin') AND u.is_active = true
-         ORDER BY u.role DESC, u.first_name ASC`);
+         WHERE u.role IN ('teacher', 'school_admin')
+           AND u.is_active = true
+           AND ($1::uuid IS NULL OR u.school_id = $1)
+         ORDER BY u.role DESC, u.first_name ASC`, [tenantSchoolId]);
             res.json({ data: contacts.rows });
         }
         else {
-            // Admin sees all students/parents & staff
+            // Admin sees students/parents & staff of their branch (or selected branch for super_admin)
             const students = yield database_1.pool.query(`SELECT s.id, s.first_name, s.last_name, s.grade, s.profile_image_url, s.parent_id,
                 p.name AS parent_name, 'student' AS contact_type
          FROM students s
          LEFT JOIN parents p ON s.parent_id = p.id
-         WHERE s.is_active = true
-         ORDER BY s.first_name ASC`);
+         WHERE s.is_active = true AND ($1::uuid IS NULL OR s.school_id = $1)
+         ORDER BY s.first_name ASC`, [tenantSchoolId]);
             const staff = yield database_1.pool.query(`SELECT u.id, u.first_name, u.last_name, u.role, u.designation, 'staff' AS contact_type
          FROM users u
-         WHERE u.id != $1 AND u.role IN ('teacher', 'non_teaching_staff', 'school_admin', 'super_admin') AND u.is_active = true
-         ORDER BY u.first_name ASC`, [userId]);
+         WHERE u.id != $1 AND u.role IN ('teacher', 'non_teaching_staff', 'school_admin', 'super_admin')
+           AND u.is_active = true
+           AND ($2::uuid IS NULL OR u.school_id = $2)
+         ORDER BY u.first_name ASC`, [userId, tenantSchoolId]);
             res.json({ data: [...students.rows, ...staff.rows] });
         }
     }
