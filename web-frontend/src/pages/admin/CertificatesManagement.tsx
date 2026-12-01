@@ -106,11 +106,11 @@ const CertificatesManagement: React.FC = () => {
         gender: s.gender || 'male'
       }));
 
-      setStudents(normalizedStudents.length > 0 ? normalizedStudents : defaultStudents);
+      setStudents(normalizedStudents);
       setCertificates(certRes.data?.data || certRes.data || []);
     } catch (error) {
       console.error('Failed to fetch data', error);
-      setStudents(defaultStudents);
+      setStudents([]);
     } finally {
       setLoading(false);
     }
