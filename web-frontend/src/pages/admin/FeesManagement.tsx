@@ -1170,7 +1170,7 @@ const FeesManagement: React.FC = () => {
 
         {/* Installment Dues Alert Banner */}
         {computedSummary.defaultersCount > 0 && (
-          <div style={{
+          <div className="no-print" style={{
             background: '#FFFBEB',
             border: '1.5px solid #FCD34D',
             padding: '0.85rem 1.25rem',
@@ -1187,7 +1187,7 @@ const FeesManagement: React.FC = () => {
               <AlertTriangle size={24} color="#D97706" style={{ flexShrink: 0 }} />
               <div>
                 <span style={{ fontWeight: 900, color: '#92400E', fontSize: '0.92rem' }}>
-                  📢 Installment Alert: {computedSummary.defaultersCount} Students have pending fee installments (Total Pending: ₹ {computedSummary.totalPending.toLocaleString()})
+                  Installment Alert: {computedSummary.defaultersCount} Students have pending fee installments (Total Pending: ₹ {computedSummary.totalPending.toLocaleString()})
                 </span>
                 <span style={{ display: 'block', fontSize: '0.78rem', color: '#B45309', marginTop: '2px' }}>
                   Admin and Finance team can filter below, view due dates, call parents directly or download the full statement report.
