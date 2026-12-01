@@ -11,6 +11,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.updateCertificateStatus = exports.applyCertificate = exports.getCertificates = void 0;
 const database_1 = require("../config/database");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
 const getCertificates = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     var _a, _b, _c;
     try {
@@ -48,10 +49,16 @@ const getCertificates = (req, res) => __awaiter(void 0, void 0, void 0, function
             queryParams = [parentId, email];
         }
         else {
+            const tenantSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req);
+            const isSuper = (0, auth_middleware_1.isSuperAdminUser)(req);
+            if (!tenantSchoolId && !isSuper) {
+                res.status(200).json({ data: [] });
+                return;
+            }
             query = `
         SELECT c.*, 
                COALESCE(s.first_name || ' ' || s.last_name, 'General Request') as student_name, 
-               s.grade, s.date_of_birth, s.admission_number, s.gender,
+               s.grade, s.date_of_birth, s.admission_number, s.gender, s.school_id,
                COALESCE(p.name, s.emergency_contact_name, 'Parent / Guardian') as parent_name,
                COALESCE(p.address, 'Pune, Maharashtra') as address,
                COALESCE(sc.name, 'Chinchwad Branch') as school_name
@@ -59,8 +66,12 @@ const getCertificates = (req, res) => __awaiter(void 0, void 0, void 0, function
         LEFT JOIN students s ON c.student_id = s.id
         LEFT JOIN parents p ON s.parent_id = p.id
         LEFT JOIN schools sc ON s.school_id = sc.id
+        ${tenantSchoolId ? 'WHERE s.school_id = $1' : ''}
         ORDER BY c.created_at DESC
       `;
+            if (tenantSchoolId) {
+                queryParams = [tenantSchoolId];
+            }
         }
         const result = yield database_1.pool.query(query, queryParams);
         res.status(200).json({ data: result.rows });

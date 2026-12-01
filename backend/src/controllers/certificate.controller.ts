@@ -1,6 +1,6 @@
 import { Response } from 'express';
 import { pool } from '../config/database';
-import { AuthRequest } from '../middlewares/auth.middleware';
+import { AuthRequest, getTenantSchoolId, isSuperAdminUser } from '../middlewares/auth.middleware';
 
 export const getCertificates = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
@@ -42,10 +42,18 @@ export const getCertificates = async (req: AuthRequest, res: Response): Promise<
       `;
       queryParams = [parentId, email];
     } else {
+      const tenantSchoolId = getTenantSchoolId(req);
+      const isSuper = isSuperAdminUser(req);
+
+      if (!tenantSchoolId && !isSuper) {
+        res.status(200).json({ data: [] });
+        return;
+      }
+
       query = `
         SELECT c.*, 
                COALESCE(s.first_name || ' ' || s.last_name, 'General Request') as student_name, 
-               s.grade, s.date_of_birth, s.admission_number, s.gender,
+               s.grade, s.date_of_birth, s.admission_number, s.gender, s.school_id,
                COALESCE(p.name, s.emergency_contact_name, 'Parent / Guardian') as parent_name,
                COALESCE(p.address, 'Pune, Maharashtra') as address,
                COALESCE(sc.name, 'Chinchwad Branch') as school_name
@@ -53,8 +61,12 @@ export const getCertificates = async (req: AuthRequest, res: Response): Promise<
         LEFT JOIN students s ON c.student_id = s.id
         LEFT JOIN parents p ON s.parent_id = p.id
         LEFT JOIN schools sc ON s.school_id = sc.id
+        ${tenantSchoolId ? 'WHERE s.school_id = $1' : ''}
         ORDER BY c.created_at DESC
       `;
+      if (tenantSchoolId) {
+        queryParams = [tenantSchoolId];
+      }
     }
 
     const result = await pool.query(query, queryParams);
