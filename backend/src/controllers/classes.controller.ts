@@ -24,13 +24,29 @@ export const getClasses = async (req: AuthRequest, res: Response): Promise<void>
       }
     }
 
+    const isDistinct = req.query.distinct === 'true' || req.query.distinct === 'name';
+
+    const selectClause = isDistinct
+      ? `SELECT DISTINCT ON (LOWER(TRIM(c.name)))
+                c.id, c.name, COALESCE(c.section, 'A') AS section, COALESCE(c.capacity, 30) AS capacity,
+                c.description, c.created_at, c.class_teacher_id, c.school_id,
+                s.name AS branch_name,
+                u.first_name AS teacher_first_name, u.last_name AS teacher_last_name,
+                COUNT(st.id)::int AS enrolled_count,
+                GREATEST(COALESCE(c.capacity, 30) - COUNT(st.id)::int, 0)::int AS vacant_seats`
+      : `SELECT c.id, c.name, COALESCE(c.section, 'A') AS section, COALESCE(c.capacity, 30) AS capacity,
+                c.description, c.created_at, c.class_teacher_id, c.school_id,
+                s.name AS branch_name,
+                u.first_name AS teacher_first_name, u.last_name AS teacher_last_name,
+                COUNT(st.id)::int AS enrolled_count,
+                GREATEST(COALESCE(c.capacity, 30) - COUNT(st.id)::int, 0)::int AS vacant_seats`;
+
+    const orderByClause = isDistinct
+      ? `ORDER BY LOWER(TRIM(c.name)) ASC, c.created_at ASC`
+      : `ORDER BY s.name ASC, c.created_at ASC, c.name ASC`;
+
     const result = await pool.query(
-      `SELECT c.id, c.name, COALESCE(c.section, 'A') AS section, COALESCE(c.capacity, 30) AS capacity,
-              c.description, c.created_at, c.class_teacher_id, c.school_id,
-              s.name AS branch_name,
-              u.first_name AS teacher_first_name, u.last_name AS teacher_last_name,
-              COUNT(st.id)::int AS enrolled_count,
-              GREATEST(COALESCE(c.capacity, 30) - COUNT(st.id)::int, 0)::int AS vacant_seats
+      `${selectClause}
        FROM classes c
        LEFT JOIN schools s ON c.school_id = s.id
        LEFT JOIN users u ON c.class_teacher_id = u.id
@@ -49,7 +65,7 @@ export const getClasses = async (req: AuthRequest, res: Response): Promise<void>
        )
        WHERE ($1::uuid IS NULL OR c.school_id = $1)
        GROUP BY c.id, s.name, u.first_name, u.last_name
-       ORDER BY s.name ASC, c.created_at ASC, c.name ASC`,
+       ${orderByClause}`,
       [tenantSchoolId || null]
     );
     res.json(result.rows);

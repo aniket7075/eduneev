@@ -141,7 +141,7 @@ const HomeworkManagement: React.FC = () => {
       try {
         const res = await apiClient.get('/classes');
         if (Array.isArray(res.data) && res.data.length > 0) {
-          const names = res.data.map((c: any) => c.name).filter(Boolean);
+          const names = Array.from(new Set(res.data.map((c: any) => (c.name || '').trim()).filter(Boolean)));
           if (isTeacher && teacherAssignedGrade) {
             setAvailableClasses([teacherAssignedGrade]);
             setSelectedGrade(teacherAssignedGrade);
