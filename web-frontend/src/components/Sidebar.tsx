@@ -5,7 +5,7 @@ import {
   IndianRupee, Bus, Megaphone, CalendarDays, Baby, FileQuestion,
   Clock, Ribbon, FileText, Receipt, Box,
   Building2, Briefcase, ScanLine, Images, MessageSquare,
-  Image, FileOutput, Video, Activity, TrendingUp, Info, UtensilsCrossed
+  Image, FileOutput, Video, Activity, TrendingUp, Info, UtensilsCrossed, ShieldCheck
 } from 'lucide-react';
 import { useLanguage } from '../utils/LanguageContext';
 import './Sidebar.css';
