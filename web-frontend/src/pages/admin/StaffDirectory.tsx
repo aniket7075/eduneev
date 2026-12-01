@@ -312,8 +312,7 @@ const StaffDirectory: React.FC = () => {
   })();
 
   const [selectedBranchFilter, setSelectedBranchFilter] = useState<string>(() => {
-    if (isSuperAdmin) return 'All';
-    return userBranch;
+    return userBranch || 'Chinchwad Branch';
   });
 
   const [dbBranches, setDbBranches] = useState<any[]>([]);
@@ -325,8 +324,8 @@ const StaffDirectory: React.FC = () => {
   }, []);
 
   const filteredStaff = staffList.filter(s => {
-    // Exclude super_admin explicitly
-    if (s.role === 'super_admin' || (s.email && s.email.toLowerCase().includes('admin@prescole.com'))) return false;
+    // Exclude super_admin and branch/school admins (Branch Admins have their own dedicated section)
+    if (s.role === 'super_admin' || s.role === 'school_admin' || s.role === 'admin' || (s.email && s.email.toLowerCase().includes('admin@prescole.com'))) return false;
 
     const matchesSearch = `${s.first_name} ${s.last_name} ${s.employee_id || ''} ${s.email || ''}`.toLowerCase().includes(search.toLowerCase());
     const matchesRole = roleFilter === 'All' || s.role === roleFilter;

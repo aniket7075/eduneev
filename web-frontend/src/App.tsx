@@ -28,6 +28,7 @@ const TeacherDashboard = lazy(() => import('./pages/teacher/TeacherDashboard'));
 const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
 const StudentsDirectory = lazy(() => import('./pages/admin/StudentsDirectory'));
 const StaffDirectory = lazy(() => import('./pages/admin/StaffDirectory'));
+const BranchAdmins = lazy(() => import('./pages/admin/BranchAdmins'));
 const ClassesManagement = lazy(() => import('./pages/admin/ClassesManagement'));
 const EnquiriesManagement = lazy(() => import('./pages/admin/EnquiriesManagement'));
 const DaycareManagement = lazy(() => import('./pages/admin/DaycareManagement'));
@@ -164,6 +165,7 @@ function App() {
             <Route path="/admin/dashboard" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><Dashboard /></ProtectedRoute>} />
             <Route path="/admin/students" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><StudentsDirectory /></ProtectedRoute>} />
             <Route path="/admin/staff" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><StaffDirectory /></ProtectedRoute>} />
+            <Route path="/admin/branch-admins" element={<ProtectedRoute allowedRoles={['super_admin', 'owner']}><BranchAdmins /></ProtectedRoute>} />
             <Route path="/admin/classes" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><ClassesManagement /></ProtectedRoute>} />
             <Route path="/admin/homework" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><HomeworkManagement /></ProtectedRoute>} />
             <Route path="/admin/timetable" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><TimetableManagement /></ProtectedRoute>} />
