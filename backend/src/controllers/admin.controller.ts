@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { pool } from '../config/database';
 import { AuthRequest, getTenantSchoolId, isSuperAdminUser } from '../middlewares/auth.middleware';
+import { sendWelcomeEmail } from '../services/email.service';
 import bcrypt from 'bcrypt';
 import fs from 'fs';
 
@@ -137,6 +138,16 @@ export const createStaff = async (req: AuthRequest, res: Response): Promise<void
     ).catch(() => null);
 
     newStaff.employee_id = employeeId;
+
+    // Send welcome email with login credentials (non-blocking)
+    sendWelcomeEmail({
+      to: email,
+      name: `${firstName || ''} ${lastName || ''}`.trim(),
+      roleLabel: role === 'school_admin' ? 'Branch Admin' : (role === 'teacher' ? 'Teacher' : 'Staff'),
+      email,
+      password,
+    }).catch(() => {});
+
     res.status(201).json(newStaff);
   } catch (error: any) {
     if (error.code === '23505') {
@@ -396,6 +407,15 @@ export const addFamily = async (req: AuthRequest, res: Response): Promise<void> 
     }
 
     await client.query('COMMIT');
+
+    // Send welcome email to parent with login credentials (non-blocking)
+    sendWelcomeEmail({
+      to: email,
+      name: parentName,
+      roleLabel: 'Parent',
+      email,
+      password: password || 'Password@123',
+    }).catch(() => {});
 
     // Auto-assign roll numbers alphabetically (A-Z) for each child's grade strictly within this branch
     for (const child of children) {

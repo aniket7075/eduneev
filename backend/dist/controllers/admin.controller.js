@@ -15,6 +15,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.getNextAdmissionNumber = exports.promoteStudents = exports.assignRollNumbers = exports.getDashboardStats = exports.deleteStudent = exports.updateStudent = exports.addFamily = exports.getAllStudents = exports.deleteStaff = exports.updateStaff = exports.createStaff = exports.getAllStaff = exports.uploadImage = void 0;
 const database_1 = require("../config/database");
 const auth_middleware_1 = require("../middlewares/auth.middleware");
+const email_service_1 = require("../services/email.service");
 const bcrypt_1 = __importDefault(require("bcrypt"));
 const hr_controller_1 = require("./hr.controller");
 // ─── Upload Image ────────────────────────────────────────────────────────────
@@ -130,6 +131,14 @@ const createStaff = (req, res) => __awaiter(void 0, void 0, void 0, function* ()
          department  = EXCLUDED.department,
          designation = EXCLUDED.designation`, [newStaff.id, schoolId, employeeId, department || 'Teaching', designation || null, req.body.base_salary || '25000']).catch(() => null);
         newStaff.employee_id = employeeId;
+        // Send welcome email with login credentials (non-blocking)
+        (0, email_service_1.sendWelcomeEmail)({
+            to: email,
+            name: `${firstName || ''} ${lastName || ''}`.trim(),
+            roleLabel: role === 'school_admin' ? 'Branch Admin' : (role === 'teacher' ? 'Teacher' : 'Staff'),
+            email,
+            password,
+        }).catch(() => { });
         res.status(201).json(newStaff);
     }
     catch (error) {
@@ -346,6 +355,14 @@ const addFamily = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
             insertedChildren.push(childResult.rows[0]);
         }
         yield client.query('COMMIT');
+        // Send welcome email to parent with login credentials (non-blocking)
+        (0, email_service_1.sendWelcomeEmail)({
+            to: email,
+            name: parentName,
+            roleLabel: 'Parent',
+            email,
+            password: password || 'Password@123',
+        }).catch(() => { });
         // Auto-assign roll numbers alphabetically (A-Z) for each child's grade strictly within this branch
         for (const child of children) {
             if (child.grade && resolvedSchoolId) {
