@@ -12,7 +12,7 @@ const getBaseUrl = () => {
   if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
     return 'http://localhost:5000/api';
   }
-  return 'https://backend-mu-orpin-66.vercel.app/api';//backend-1-jet.vercel.app
+  return 'https://eduneev.vercel.app/api';
 };
 
 const BASE_URL = getBaseUrl();
