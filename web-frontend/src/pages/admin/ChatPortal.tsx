@@ -105,6 +105,14 @@ const ChatPortal: React.FC = () => {
   };
 
   const [selectedTargetClass, setSelectedTargetClass] = useState('Nursery');
+  const [dbClasses, setDbClasses] = useState<{ id?: string; name: string }[]>([]);
+
+  useEffect(() => {
+    apiClient.get('/classes', { params: { distinct: 'true' } }).then(res => {
+      const list = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+      if (list.length > 0) setDbClasses(list);
+    }).catch(() => {});
+  }, []);
 
   const handleCreateGroup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1295,13 +1303,9 @@ const ChatPortal: React.FC = () => {
                   className="input-field"
                   style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '0.5rem', border: '1px solid #CBD5E1', outline: 'none', fontWeight: 600 }}
                 >
-                  <option value="Playgroup">Playgroup</option>
-                  <option value="Nursery">Nursery</option>
-                  <option value="LKG">LKG</option>
-                  <option value="UKG">UKG</option>
-                  <option value="Daycare">Daycare</option>
-                  <option value="PG + Nursery">PG + Nursery (Combined)</option>
-                  <option value="LKG + UKG">LKG + UKG (Combined)</option>
+                  {dbClasses.map(cls => (
+                    <option key={cls.id || cls.name} value={cls.name}>{cls.name}</option>
+                  ))}
                   <option value="All Staff">All School Staff &amp; Teachers</option>
                 </select>
               </div>
