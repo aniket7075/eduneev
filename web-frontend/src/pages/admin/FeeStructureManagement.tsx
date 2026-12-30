@@ -194,7 +194,7 @@ export const FeeStructureManagement: React.FC = () => {
       daycare_fee: 0,
       installments: [],
     };
-    setEditFormData({ ...baseStructure });
+    setEditFormData({ ...baseStructure } as FeeStructureItem);
     setIsEditModalOpen(true);
   };
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SmartSidebar from '../../components/SmartSidebar';
+import apiClient from '../../api/client';
 import { MessageSquare, Search, Send, MoreVertical, Phone, Video, ArrowLeft, Plus, X, Users, ShieldAlert, FileText, BellRing, BookOpen, Mic, MicOff, VideoOff, PhoneOff, PhoneCall, PhoneIncoming, MonitorUp, Hand, Maximize2, Minimize2, Grid, Trash2, Pencil, EyeOff } from 'lucide-react';
 import './Dashboard.css';
 
@@ -108,7 +109,7 @@ const ChatPortal: React.FC = () => {
   const [dbClasses, setDbClasses] = useState<{ id?: string; name: string }[]>([]);
 
   useEffect(() => {
-    apiClient.get('/classes', { params: { distinct: 'true' } }).then(res => {
+    apiClient.get('/classes', { params: { distinct: 'true' } }).then((res: any) => {
       const list = Array.isArray(res.data) ? res.data : (res.data?.data || []);
       if (list.length > 0) setDbClasses(list);
     }).catch(() => {});
