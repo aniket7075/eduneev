@@ -172,7 +172,7 @@ const StoryFeed: React.FC = () => {
               <p className="text-subtitle">Share daily moments with parents</p>
             </div>
           </div>
-          <button className="btn-kid btn-primary-kid" onClick={() => setIsModalOpen(true)} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <button className="btn-primary" onClick={() => setIsModalOpen(true)}>
             <Plus size={20} />
             Add Story
           </button>
