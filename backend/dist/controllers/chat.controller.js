@@ -256,15 +256,15 @@ const getChatStudents = (req, res) => __awaiter(void 0, void 0, void 0, function
             // Teacher can only see:
             // 1) Students/Parents in their own assigned class & branch
             // 2) Other Staff members & Admins in their own branch
-            const studentsRes = yield database_1.pool.query(`SELECT s.id, s.first_name, s.last_name, s.grade, s.profile_image_url, s.parent_id,
+            const studentsRes = yield database_1.pool.query(`SELECT DISTINCT ON (s.id) s.id, s.first_name, s.last_name, s.grade, s.profile_image_url, s.parent_id,
                 p.name AS parent_name, 'student' AS contact_type
          FROM students s
          LEFT JOIN parents p ON s.parent_id = p.id
-         LEFT JOIN classes c ON (LOWER(s.grade) = LOWER(c.name))
+         LEFT JOIN classes c ON (LOWER(s.grade) = LOWER(c.name) AND (c.school_id = s.school_id OR c.school_id IS NULL))
          WHERE s.is_active = true
            AND ($2::uuid IS NULL OR s.school_id = $2)
            AND (c.class_teacher_id = $1 OR s.grade IN (SELECT name FROM classes WHERE class_teacher_id = $1))
-         ORDER BY s.first_name ASC`, [userId, tenantSchoolId]);
+         ORDER BY s.id, s.first_name ASC`, [userId, tenantSchoolId]);
             const staffRes = yield database_1.pool.query(`SELECT u.id, u.first_name, u.last_name, u.role, u.designation, 'staff' AS contact_type
          FROM users u
          WHERE u.id != $1
