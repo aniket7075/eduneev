@@ -99,9 +99,8 @@ export const getChatRooms = async (req: AuthRequest, res: Response): Promise<voi
 
     // Automatically seed/ensure separate class-wise group chat rooms exist for all classes
     try {
-      const defaultClasses = ['Playgroup', 'Nursery', 'LKG', 'UKG', 'Daycare', 'PG + Nursery', 'LKG + UKG'];
-      const dbClassesRes = await pool.query(`SELECT DISTINCT name FROM classes WHERE name IS NOT NULL`);
-      const allClasses = Array.from(new Set([...defaultClasses, ...dbClassesRes.rows.map(r => r.name)]));
+       const dbClassesRes = await pool.query(`SELECT DISTINCT name FROM classes WHERE name IS NOT NULL`);
+      const allClasses = Array.from(new Set(dbClassesRes.rows.map(r => r.name)));
 
       await pool.query(
         `INSERT INTO chat_rooms (name) SELECT 'General School Discussion' WHERE NOT EXISTS (SELECT 1 FROM chat_rooms WHERE name = 'General School Discussion')`

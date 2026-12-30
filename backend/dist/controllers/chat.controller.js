@@ -92,9 +92,8 @@ const getChatRooms = (req, res) => __awaiter(void 0, void 0, void 0, function* (
         const tenantSchoolId = (0, auth_middleware_1.getTenantSchoolId)(req) || ((_c = req.user) === null || _c === void 0 ? void 0 : _c.school_id) || null;
         // Automatically seed/ensure separate class-wise group chat rooms exist for all classes
         try {
-            const defaultClasses = ['Playgroup', 'Nursery', 'LKG', 'UKG', 'Daycare', 'PG + Nursery', 'LKG + UKG'];
             const dbClassesRes = yield database_1.pool.query(`SELECT DISTINCT name FROM classes WHERE name IS NOT NULL`);
-            const allClasses = Array.from(new Set([...defaultClasses, ...dbClassesRes.rows.map(r => r.name)]));
+            const allClasses = Array.from(new Set(dbClassesRes.rows.map(r => r.name)));
             yield database_1.pool.query(`INSERT INTO chat_rooms (name) SELECT 'General School Discussion' WHERE NOT EXISTS (SELECT 1 FROM chat_rooms WHERE name = 'General School Discussion')`);
             for (const clsName of allClasses) {
                 if (!clsName)
