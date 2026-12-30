@@ -317,17 +317,22 @@ const markFaceQrAttendance = (req, res) => __awaiter(void 0, void 0, void 0, fun
                     return;
                 }
             }
-            // 3. Record Staff Attendance if resolved user exists
+            // 3. Record Staff Attendance (with Selfie photo) if resolved user exists
+            const selfieUrl = req.body.selfie_url || null;
             if (resolvedUserId) {
-                yield database_1.pool.query(`INSERT INTO staff_attendance (user_id, date, status, check_in, school_id, latitude, longitude, distance_meters, verification_method) 
-           VALUES ($1, $2, 'present', CURRENT_TIME, $3, $4, $5, $6, $7)
+                yield database_1.pool.query(`ALTER TABLE staff_attendance ADD COLUMN IF NOT EXISTS selfie_url TEXT`).catch(() => { });
+                yield database_1.pool.query(`INSERT INTO staff_attendance (user_id, date, status, check_in, school_id, latitude, longitude, distance_meters, verification_method, selfie_url) 
+           VALUES ($1, $2, 'present', CURRENT_TIME, $3, $4, $5, $6, $7, $8)
            ON CONFLICT (user_id, date) 
            DO UPDATE SET status = 'present', check_in = CURRENT_TIME,
                          school_id = COALESCE(staff_attendance.school_id, EXCLUDED.school_id),
                          latitude = EXCLUDED.latitude,
                          longitude = EXCLUDED.longitude,
                          distance_meters = EXCLUDED.distance_meters,
-                         verification_method = EXCLUDED.verification_method`, [resolvedUserId, date, resolvedSchoolId, isNaN(userLat) ? null : userLat, isNaN(userLng) ? null : userLng, distanceMeters, method]);
+                         verification_method = EXCLUDED.verification_method,
+                         selfie_url = COALESCE(EXCLUDED.selfie_url, staff_attendance.selfie_url)`, [resolvedUserId, date, resolvedSchoolId, isNaN(userLat) ? null : userLat, isNaN(userLng) ? null : userLng, distanceMeters, method, selfieUrl]);
+                // Auto-delete attendance selfie images older than 3 months
+                database_1.pool.query(`UPDATE staff_attendance SET selfie_url = NULL WHERE date < CURRENT_DATE - INTERVAL '3 months' AND selfie_url IS NOT NULL`).catch(() => { });
             }
             const now = new Date();
             const formattedDate = now.toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
