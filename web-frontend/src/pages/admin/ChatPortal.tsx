@@ -1295,12 +1295,14 @@ const ChatPortal: React.FC = () => {
                   className="input-field"
                   style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '0.5rem', border: '1px solid #CBD5E1', outline: 'none', fontWeight: 600 }}
                 >
-                  <option value="Playgroup">Playgroup (1.5 - 2.5 yrs)</option>
-                  <option value="Nursery">Nursery (2.5 - 3.5 yrs)</option>
-                  <option value="Jr KG">Junior KG (3.5 - 4.5 yrs)</option>
-                  <option value="Sr KG">Senior KG (4.5 - 6 yrs)</option>
-                  <option value="Daycare">Daycare Services</option>
-                  <option value="All Staff">All School Staff & Teachers</option>
+                  <option value="Playgroup">Playgroup</option>
+                  <option value="Nursery">Nursery</option>
+                  <option value="LKG">LKG</option>
+                  <option value="UKG">UKG</option>
+                  <option value="Daycare">Daycare</option>
+                  <option value="PG + Nursery">PG + Nursery (Combined)</option>
+                  <option value="LKG + UKG">LKG + UKG (Combined)</option>
+                  <option value="All Staff">All School Staff &amp; Teachers</option>
                 </select>
               </div>
 
