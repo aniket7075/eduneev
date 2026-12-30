@@ -183,8 +183,18 @@ export const FeeStructureManagement: React.FC = () => {
 
   // Open Edit Modal
   const handleOpenEdit = () => {
-    if (!currentStructure) return;
-    setEditFormData({ ...currentStructure });
+    const baseStructure = currentStructure || {
+      grade: selectedGrade,
+      admission_fee: 5000,
+      tuition_fee: 20000,
+      annual_fee: 3000,
+      uniform_fee: 1500,
+      books_fee: 2000,
+      transport_fee: 0,
+      daycare_fee: 0,
+      installments: [],
+    };
+    setEditFormData({ ...baseStructure });
     setIsEditModalOpen(true);
   };
 
