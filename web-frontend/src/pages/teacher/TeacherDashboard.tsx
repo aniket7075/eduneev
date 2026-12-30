@@ -7,6 +7,7 @@ import {
   TrendingUp, FileOutput, CalendarDays, MessageSquare, Check, X, Search, 
   RefreshCw, Award, CheckCircle2, AlertCircle, Sparkles, Send, CheckCheck, 
   Calendar, Layers, MapPin, Radio, MessageCircle
+  Camera
 } from 'lucide-react';
 import '../admin/Dashboard.css';
 import './TeacherDashboard.css';
@@ -106,11 +107,16 @@ const TeacherDashboard: React.FC = () => {
   const [updatingStudentId, setUpdatingStudentId] = useState<string | null>(null);
   const [bulkUpdating, setBulkUpdating] = useState(false);
 
-  // Self Attendance GPS Punch
+  // Self Attendance GPS + Selfie Punch
   const [punching, setPunching] = useState(false);
   const [lastPunchedTime, setLastPunchedTime] = useState<string | null>(() => {
     return localStorage.getItem(`teacher_punch_${loggedUser?.id || 'today'}`);
   });
+  const [isSelfieModalOpen, setIsSelfieModalOpen] = useState(false);
+  const [capturedSelfie, setCapturedSelfie] = useState<string | null>(null);
+  const [cameraError, setCameraError] = useState<string | null>(null);
+  const videoRef = React.useRef<HTMLVideoElement | null>(null);
+  const streamRef = React.useRef<MediaStream | null>(null);
 
   // Timetable Schedule State
   const [todaySchedule, setTodaySchedule] = useState<TimetablePeriod[]>([]);
@@ -151,8 +157,65 @@ const TeacherDashboard: React.FC = () => {
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const todayDayName = dayNames[currentTime.getDay()];
 
-  // Self Attendance GPS Punch
+  const stopCameraStream = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => track.stop());
+      streamRef.current = null;
+    }
+  };
+
+  const closeSelfieModal = () => {
+    stopCameraStream();
+    setIsSelfieModalOpen(false);
+    setCapturedSelfie(null);
+    setCameraError(null);
+  };
+
+  const openSelfieCamera = async () => {
+    setCapturedSelfie(null);
+    setCameraError(null);
+    setIsSelfieModalOpen(true);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+        audio: false,
+      });
+      streamRef.current = stream;
+      setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      }, 100);
+    } catch (err: any) {
+      console.error('Camera access error:', err);
+      setCameraError('Please allow Camera permission in your browser to take a selfie for attendance.');
+    }
+  };
+
+  const captureSelfie = () => {
+    if (!videoRef.current) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = videoRef.current.videoWidth || 480;
+    canvas.height = videoRef.current.videoHeight || 360;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.drawImage(videoRef.current, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      setCapturedSelfie(dataUrl);
+      stopCameraStream();
+    }
+  };
+
+  // Self Attendance GPS + Selfie Punch
   const handleSelfAttendancePunch = () => {
+    openSelfieCamera();
+  };
+
+  const submitSelfieAttendance = () => {
+    if (!capturedSelfie) {
+      alert('Please capture your selfie first.');
+      return;
+    }
     if (!navigator.geolocation) {
       alert('Geolocation is not supported by your device browser.');
       return;
@@ -171,9 +234,10 @@ const TeacherDashboard: React.FC = () => {
             type: 'staff',
             id: loggedUser?.id || loggedUser?.email || 'teacher-1',
             name: teacherName,
-            method: 'gps_geofence',
+            method: 'selfie_gps_geofence',
             latitude: userLat,
-            longitude: userLng
+            longitude: userLng,
+            selfie_url: capturedSelfie,
           });
 
           const finalDate = res.data?.date || localDateStr;
@@ -182,12 +246,13 @@ const TeacherDashboard: React.FC = () => {
 
           localStorage.setItem(`teacher_punch_${loggedUser?.id || 'today'}`, timeBadge);
           setLastPunchedTime(timeBadge);
+          closeSelfieModal();
 
-          alert(`✅ ATTENDANCE PUNCH SUCCESSFUL!\n\n👩‍🏫 Educator: ${teacherName}\n🎓 Assigned Class: ${assignedClass}\n📅 Date: ${finalDate}\n⏰ Exact Time: ${finalTime}\nGPS Status: Validated within 200m School Geofence\n🟢 Status: PRESENT TODAY`);
+          alert(`ATTENDANCE PUNCH SUCCESSFUL!\n\nEducator: ${teacherName}\nAssigned Class: ${assignedClass}\nDate: ${finalDate}\nExact Time: ${finalTime}\nSelfie & GPS Validated within School Geofence\nStatus: PRESENT TODAY`);
         } catch (err: any) {
           console.error(err);
-          const errMsg = err?.response?.data?.message || err?.response?.data?.error || 'Self Attendance Recorded!';
-          alert(`⚠️ PUNCH NOTICE:\n\n${errMsg}`);
+          const errMsg = err?.response?.data?.message || err?.response?.data?.error || 'Failed to mark attendance';
+          alert(`PUNCH NOTICE:\n\n${errMsg}`);
         } finally {
           setPunching(false);
         }
@@ -195,7 +260,7 @@ const TeacherDashboard: React.FC = () => {
       (err) => {
         setPunching(false);
         console.error(err);
-        alert('Please allow Location / GPS permissions on your mobile/laptop browser to punch attendance within 200m school perimeter.');
+        alert('Please allow Location / GPS permissions on your mobile/laptop browser to punch attendance within school perimeter.');
       },
       { enableHighAccuracy: true, timeout: 10000 }
     );
@@ -1365,6 +1430,69 @@ const TeacherDashboard: React.FC = () => {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* SELFIE CAMERA ATTENDANCE MODAL */}
+      {isSelfieModalOpen && (
+        <div className="modal-overlay" style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '1rem' }}>
+          <div style={{ background: 'white', borderRadius: '1.25rem', maxWidth: '460px', width: '100%', padding: '1.5rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+              <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0F172A', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Camera size={20} color="#2563EB" /> Selfie Camera Attendance
+              </h3>
+              <button onClick={closeSelfieModal} style={{ background: '#F1F5F9', border: 'none', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <X size={18} color="#475569" />
+              </button>
+            </div>
+
+            {cameraError ? (
+              <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#B91C1C', padding: '1rem', borderRadius: '0.75rem', fontSize: '0.85rem', marginBottom: '1rem' }}>
+                {cameraError}
+              </div>
+            ) : !capturedSelfie ? (
+              <div style={{ borderRadius: '0.9rem', overflow: 'hidden', background: '#0F172A', marginBottom: '1rem', position: 'relative' }}>
+                <video ref={videoRef} autoPlay playsInline muted style={{ width: '100%', height: '280px', objectFit: 'cover', transform: 'scaleX(-1)', display: 'block' }} />
+              </div>
+            ) : (
+              <div style={{ borderRadius: '0.9rem', overflow: 'hidden', background: '#0F172A', marginBottom: '1rem' }}>
+                <img src={capturedSelfie} alt="Captured Selfie" style={{ width: '100%', height: '280px', objectFit: 'cover', transform: 'scaleX(-1)', display: 'block' }} />
+              </div>
+            )}
+
+            <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+              <button type="button" onClick={closeSelfieModal} className="btn-secondary" style={{ padding: '0.6rem 1.1rem', borderRadius: '0.75rem' }}>
+                Cancel
+              </button>
+              {!capturedSelfie ? (
+                <button
+                  type="button"
+                  onClick={captureSelfie}
+                  disabled={!!cameraError}
+                  style={{ background: '#2563EB', color: 'white', border: 'none', padding: '0.6rem 1.25rem', borderRadius: '0.75rem', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+                >
+                  <Camera size={16} /> Capture Selfie
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={openSelfieCamera}
+                    style={{ background: '#F1F5F9', color: '#334155', border: '1px solid #CBD5E1', padding: '0.6rem 1rem', borderRadius: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
+                  >
+                    Retake
+                  </button>
+                  <button
+                    type="button"
+                    onClick={submitSelfieAttendance}
+                    disabled={punching}
+                    style={{ background: '#16A34A', color: 'white', border: 'none', padding: '0.6rem 1.25rem', borderRadius: '0.75rem', fontWeight: 800, cursor: 'pointer' }}
+                  >
+                    {punching ? 'Verifying GPS...' : 'Submit Attendance'}
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         </div>
       )}
