@@ -131,6 +131,18 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       }
     }
 
+    let hasParentAccount = false;
+    if (user.role === 'teacher') {
+      const parentCheck = await pool.query(
+        `SELECT 1 FROM parents p
+         JOIN students s ON s.parent_id = p.id
+         WHERE LOWER(p.email) = LOWER($1) AND s.is_active = true
+         LIMIT 1`,
+        [user.email]
+      ).catch(() => ({ rows: [] }));
+      hasParentAccount = parentCheck.rows.length > 0;
+    }
+
     res.json({
       message: 'Login successful',
       token,
@@ -138,6 +150,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         id: user.id,
         email: user.email,
         role: user.role,
+        hasParentAccount,
         firstName: user.first_name,
         lastName: user.last_name,
         childName: childName || (user.first_name ? `${user.first_name}'s Child` : 'My Child'),

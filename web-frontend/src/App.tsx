@@ -92,9 +92,11 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; allowedRoles?: strin
 
   if (allowedRoles && allowedRoles.length > 0) {
     let role = '';
+    let hasParentAccount = false;
     try {
       const user = JSON.parse(localStorage.getItem('user') || '{}');
       role = (user.role || '').toLowerCase();
+      hasParentAccount = Boolean(user.hasParentAccount);
     } catch {
       role = '';
     }
@@ -102,7 +104,8 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; allowedRoles?: strin
     const normalizedAllowed = allowedRoles.map(r => r.toLowerCase());
     // super_admin & owner have access across admin areas
     if (role === 'owner') role = 'super_admin';
-    if (!normalizedAllowed.includes(role) && !normalizedAllowed.includes('*')) {
+    const isTeacherViewingParent = role === 'teacher' && hasParentAccount && normalizedAllowed.includes('parent');
+    if (!normalizedAllowed.includes(role) && !normalizedAllowed.includes('*') && !isTeacherViewingParent) {
       if (role === 'parent') return <Navigate to="/parent/dashboard" replace />;
       if (role === 'teacher') return <Navigate to="/teacher/dashboard" replace />;
       return <Navigate to="/admin/dashboard" replace />;

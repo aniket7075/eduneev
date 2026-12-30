@@ -119,6 +119,14 @@ const login = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
                 className = teacherClassRes.rows[0].name;
             }
         }
+        let hasParentAccount = false;
+        if (user.role === 'teacher') {
+            const parentCheck = yield database_1.pool.query(`SELECT 1 FROM parents p
+         JOIN students s ON s.parent_id = p.id
+         WHERE LOWER(p.email) = LOWER($1) AND s.is_active = true
+         LIMIT 1`, [user.email]).catch(() => ({ rows: [] }));
+            hasParentAccount = parentCheck.rows.length > 0;
+        }
         res.json({
             message: 'Login successful',
             token,
@@ -126,6 +134,7 @@ const login = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
                 id: user.id,
                 email: user.email,
                 role: user.role,
+                hasParentAccount,
                 firstName: user.first_name,
                 lastName: user.last_name,
                 childName: childName || (user.first_name ? `${user.first_name}'s Child` : 'My Child'),

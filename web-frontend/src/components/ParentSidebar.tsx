@@ -92,6 +92,29 @@ const ParentSidebar: React.FC = () => {
           </div>
         </div>
 
+        {loggedUser?.role === 'teacher' && (
+          <button
+            onClick={() => navigate('/teacher/dashboard')}
+            style={{
+              width: '100%',
+              marginBottom: '0.5rem',
+              padding: '0.55rem 0.75rem',
+              borderRadius: '0.65rem',
+              border: '1px solid #BBF7D0',
+              background: '#F0FDF4',
+              color: '#15803D',
+              fontWeight: 700,
+              fontSize: '0.82rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.4rem',
+            }}
+          >
+            Back to Teacher Portal
+          </button>
+        )}
         <button onClick={handleLogout} className="btn-parent-logout">
           <LogOut size={18} />
           {t('logout')}

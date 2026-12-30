@@ -110,6 +110,29 @@ const TeacherSidebar: React.FC = () => {
           </div>
         </div>
 
+        {loggedUser?.hasParentAccount && (
+          <button
+            onClick={() => navigate('/parent/dashboard')}
+            style={{
+              width: '100%',
+              marginBottom: '0.5rem',
+              padding: '0.55rem 0.75rem',
+              borderRadius: '0.65rem',
+              border: '1px solid #C7D2FE',
+              background: '#EEF2FF',
+              color: '#4338CA',
+              fontWeight: 700,
+              fontSize: '0.82rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.4rem',
+            }}
+          >
+            <Users size={15} /> Switch to Parent View
+          </button>
+        )}
         <button onClick={handleLogout} className="btn-teacher-logout">
           <LogOut size={18} />
           {t('logout')}
