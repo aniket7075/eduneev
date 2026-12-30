@@ -107,7 +107,7 @@ const StudentsDirectory: React.FC = () => {
 
   const [promoteData, setPromoteData] = useState({
     fromGrade: 'Nursery',
-    toGrade: 'Jr KG'
+    toGrade: 'LKG'
   });
   const [selectedPromoteStudentIds, setSelectedPromoteStudentIds] = useState<string[]>([]);
   const [promoteSearchQuery, setPromoteSearchQuery] = useState('');
@@ -317,8 +317,8 @@ const StudentsDirectory: React.FC = () => {
   const getNextGradeSuggestion = (grade: string) => {
     const targetNext: Record<string, string> = {
       'Playgroup': 'Nursery',
-      'Nursery': 'Jr KG',
-      'Jr KG': 'Sr KG',
+      'Nursery': 'LKG',
+      'LKG': 'UKG',
       'Sr KG': 'Grade 1 / Passed Out'
     };
     return targetNext[grade] || availableClasses.find(c => c !== grade) || 'Nursery';
@@ -1120,17 +1120,15 @@ const StudentsDirectory: React.FC = () => {
                       className="input-field"
                       style={{ fontWeight: 700 }}
                     >
-                      <optgroup label="Regular Classes">
-                        <option value="Playgroup">Playgroup</option>
-                        <option value="Nursery">Nursery</option>
-                        <option value="Jr KG">Jr KG</option>
-                        <option value="Sr KG">Sr KG</option>
+                      <optgroup label="Branch Classes (Classes Management)">
+                        {availableClasses.filter(c => !c.toLowerCase().includes('daycare')).map(cls => (
+                          <option key={cls} value={cls}>{cls}</option>
+                        ))}
                       </optgroup>
                       <optgroup label="Class + Daycare Both">
-                        <option value="Playgroup + Daycare">Playgroup + Daycare</option>
-                        <option value="Nursery + Daycare">Nursery + Daycare</option>
-                        <option value="Jr KG + Daycare">Jr KG + Daycare</option>
-                        <option value="Sr KG + Daycare">Sr KG + Daycare</option>
+                        {availableClasses.filter(c => !c.toLowerCase().includes('daycare')).map(cls => (
+                          <option key={`${cls} + Daycare`} value={`${cls} + Daycare`}>{cls} + Daycare</option>
+                        ))}
                       </optgroup>
                       <optgroup label="Daycare Only">
                         <option value="Daycare">Daycare</option>
@@ -1510,17 +1508,15 @@ const StudentsDirectory: React.FC = () => {
                       className="input-field"
                       style={{ fontWeight: 700 }}
                     >
-                      <optgroup label="Regular Classes">
-                        <option value="Playgroup">Playgroup</option>
-                        <option value="Nursery">Nursery</option>
-                        <option value="Jr KG">Jr KG</option>
-                        <option value="Sr KG">Sr KG</option>
+                      <optgroup label="Branch Classes (Classes Management)">
+                        {availableClasses.filter(c => !c.toLowerCase().includes('daycare')).map(cls => (
+                          <option key={cls} value={cls}>{cls}</option>
+                        ))}
                       </optgroup>
                       <optgroup label="Class + Daycare Both">
-                        <option value="Playgroup + Daycare">Playgroup + Daycare</option>
-                        <option value="Nursery + Daycare">Nursery + Daycare</option>
-                        <option value="Jr KG + Daycare">Jr KG + Daycare</option>
-                        <option value="Sr KG + Daycare">Sr KG + Daycare</option>
+                        {availableClasses.filter(c => !c.toLowerCase().includes('daycare')).map(cls => (
+                          <option key={`${cls} + Daycare`} value={`${cls} + Daycare`}>{cls} + Daycare</option>
+                        ))}
                       </optgroup>
                       <optgroup label="Daycare Only">
                         <option value="Daycare">Daycare</option>
