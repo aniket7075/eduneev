@@ -2,6 +2,35 @@ import fs from 'fs';
 import path from 'path';
 import { initializeApp, cert, getApps, App } from 'firebase-admin/app';
 import { getMessaging, Messaging } from 'firebase-admin/messaging';
+import { pool } from './database';
+
+const persistNotificationByTokens = async (tokens: string[], title: string, body: string, data?: any) => {
+  try {
+    if (!tokens.length) return;
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS notifications (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+        title TEXT NOT NULL,
+        body TEXT,
+        type VARCHAR(50) DEFAULT 'general',
+        data JSONB,
+        is_read BOOLEAN DEFAULT FALSE,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+    const usersRes = await pool.query(`SELECT DISTINCT id FROM users WHERE fcm_token = ANY($1::text[])`, [tokens]);
+    const type = data?.type || 'general';
+    for (const row of usersRes.rows) {
+      await pool.query(
+        `INSERT INTO notifications (user_id, title, body, type, data) VALUES ($1, $2, $3, $4, $5)`,
+        [row.id, title, body, type, data ? JSON.stringify(data) : null]
+      );
+    }
+  } catch (e) {
+    console.error('Persist notification error:', e);
+  }
+};
 
 let app: App | null = null;
 let messagingInstance: Messaging | null = null;
@@ -78,6 +107,7 @@ export const sendNotification = async (fcmToken: string, title: string, body: st
   };
 
   try {
+    persistNotificationByTokens([fcmToken], title, body, data).catch(() => {});
     const response = await messagingInstance.send(message);
     console.log(`Notification sent successfully to ${fcmToken.slice(0, 10)}...: ${response}`);
     return response;
@@ -100,6 +130,7 @@ export const sendMulticastNotification = async (fcmTokens: string[], title: stri
   }
 
   try {
+    persistNotificationByTokens(validTokens, title, body, data).catch(() => {});
     const response = await messagingInstance.sendEachForMulticast({
       tokens: validTokens,
       notification: { title, body },

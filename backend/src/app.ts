@@ -126,6 +126,8 @@ app.use('/api/certificates', certificateRoutes);
 app.use('/api/classes', classesRoutes);
 
 import notesRoutes from './routes/notes.routes';
+import notificationRoutes from './routes/notification.routes';
+app.use('/api/notifications', notificationRoutes);
 
 // ── New Modules ────────────────────────────────────────────────────────────────
 

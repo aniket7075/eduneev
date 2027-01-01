@@ -57,6 +57,7 @@ const ProgressDashboardManagement = lazy(() => import('./pages/admin/ProgressDas
 const CCTVManagement = lazy(() => import('./pages/admin/CCTVManagement'));
 const HomeworkManagement = lazy(() => import('./pages/admin/HomeworkManagement'));
 const AboutUs = lazy(() => import('./pages/admin/AboutUs'));
+const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
 
 // Page loading animation fallback
 const PageLoader: React.FC = () => (
@@ -158,6 +159,7 @@ function App() {
             <Route path="/teacher/notes" element={<ProtectedRoute allowedRoles={['teacher', 'super_admin', 'school_admin']}><StudentNotesManagement /></ProtectedRoute>} />
             <Route path="/teacher/stories" element={<ProtectedRoute allowedRoles={['teacher', 'super_admin', 'school_admin']}><StoryFeed /></ProtectedRoute>} />
             <Route path="/teacher/notices" element={<ProtectedRoute allowedRoles={['teacher', 'super_admin', 'school_admin']}><NoticesManagement /></ProtectedRoute>} />
+            <Route path="/teacher/notifications" element={<ProtectedRoute allowedRoles={['teacher', 'super_admin', 'school_admin']}><NotificationsPage /></ProtectedRoute>} />
             <Route path="/teacher/chat" element={<ProtectedRoute allowedRoles={['teacher', 'super_admin', 'school_admin']}><ChatPortal /></ProtectedRoute>} />
             <Route path="/teacher/progress" element={<ProtectedRoute allowedRoles={['teacher', 'super_admin', 'school_admin']}><ProgressDashboardManagement /></ProtectedRoute>} />
             <Route path="/teacher/leaves" element={<ProtectedRoute allowedRoles={['teacher', 'super_admin', 'school_admin']}><LeaveApprovals /></ProtectedRoute>} />
@@ -194,6 +196,7 @@ function App() {
             <Route path="/admin/attendance" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><AttendanceManagement /></ProtectedRoute>} />
             <Route path="/admin/stories" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><StoryFeed /></ProtectedRoute>} />
             <Route path="/admin/notices" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><NoticesManagement /></ProtectedRoute>} />
+            <Route path="/admin/notifications" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><NotificationsPage /></ProtectedRoute>} />
             <Route path="/admin/chat" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><ChatPortal /></ProtectedRoute>} />
             <Route path="/admin/library" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><LibraryManagement /></ProtectedRoute>} />
             <Route path="/admin/gallery" element={<ProtectedRoute allowedRoles={['super_admin', 'school_admin']}><GalleryManagement /></ProtectedRoute>} />
