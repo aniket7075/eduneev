@@ -67,6 +67,14 @@ export const sendNotification = async (fcmToken: string, title: string, body: st
     notification: { title, body },
     data: stringData,
     token: fcmToken,
+    android: {
+      priority: 'high' as const,
+      notification: {
+        channelId: 'default_channel_id',
+        sound: 'default',
+        visibility: 'public' as const,
+      },
+    },
   };
 
   try {
@@ -96,6 +104,14 @@ export const sendMulticastNotification = async (fcmTokens: string[], title: stri
       tokens: validTokens,
       notification: { title, body },
       data: stringData,
+      android: {
+        priority: 'high' as const,
+        notification: {
+          channelId: 'default_channel_id',
+          sound: 'default',
+          visibility: 'public' as const,
+        },
+      },
     });
     console.log(`Multicast sent: ${response.successCount} succeeded, ${response.failureCount} failed`);
     return response;

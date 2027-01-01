@@ -349,7 +349,7 @@ export const markFaceQrAttendance = async (req: AuthRequest, res: Response): Pro
         if (distanceMeters > maxAllowedRadius) {
           res.status(403).json({
             error: 'Geofence Restriction',
-            message: `हजेरी नोंदवता येत नाही: तुम्ही ${schoolName} पासून ${distanceMeters} मीटर लांब आहात. हजेरी फक्त शाळेच्या ${maxAllowedRadius} मीटर परिसरामध्येच नोंदवता येते! (Outside ${maxAllowedRadius}m school perimeter)`,
+            message: `Cannot mark attendance: You are ${distanceMeters} meters away from ${schoolName}. Attendance can only be marked within ${maxAllowedRadius} meters of the school perimeter.`,
             distance: distanceMeters,
             maxRadius: maxAllowedRadius,
             schoolName
